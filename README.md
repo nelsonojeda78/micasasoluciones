@@ -2,24 +2,25 @@
 
 **Soluciones integrales para tu hogar** · La Libertad – Salinas, Santa Elena, Ecuador
 
-Conjunto de herramientas digitales **gratuitas y sin conexión** para cotizar, calcular materiales y
-levantar precios de mercado en obras de construcción, remodelación y mantenimiento. Pensadas para
-maestros y técnicos que trabajan desde el teléfono, en la obra, y necesitan enviar una cotización
-clara al cliente en minutos.
+Conjunto de herramientas digitales **gratuitas y sin conexión** para cotizar, controlar la obra,
+calcular materiales y levantar precios de mercado en obras de construcción, remodelación y
+mantenimiento. Pensadas para maestros, contratistas y técnicos que trabajan desde el teléfono, en la
+obra, y necesitan vender, ejecutar y cobrar con orden.
 
 ---
 
-## Las 5 herramientas
+## Las herramientas
 
 | Herramienta | Qué hace |
 |---|---|
 | 🏠 **Inicio** (`index.html`) | Pantalla de entrada con el acceso a las cinco aplicaciones |
 | 📄 **Cotizador** (`cotizador.html`) | Cotiza en minutos y envía por **WhatsApp** o **PDF**. Desglose transparente de **material + mano de obra + gestión y garantía**, lista de "incluye" y "no incluye", IVA, anticipo y **plazo estimado de obra** con imprevistos |
+| 🏗️ **Gestión de obra** (`obras.html`) | Controla la obra **después de contratarla**: etapas (excavación, cimentación, estructura, mampostería, acabados), avance con fotos, **caja independiente por obra**, ingresos y gastos, **subcontratos a precio cerrado**, contratos con **firmas autenticadas ante notario** y **acta de entrega final**. Cada viernes genera el **informe para el cliente** (PDF o WhatsApp) en versión cliente o interna |
 | 🧮 **Calculadora de materiales** (`calculadora_materiales.html`) | 25 actividades en 6 rubros: obra gris, acabados, carpintería, **estructura metálica**, instalaciones y herramientas. Calcula cuánto comprar antes de empezar |
 | ✂️ **Despiece y corte** (`despiece_melamina.html`) | Optimiza el corte de tableros de melamina: reparte las piezas con el menor sobrante |
 | 📊 **Precios de mercado** (`encuesta_precios.html`) | Encuesta telefónica a proveedores, con análisis por **mediana** y exportación a Excel |
 
-> El catálogo del cotizador incluye **252 partidas** organizadas por rubro (agua, luz, metal,
+> El catálogo del cotizador incluye **263 partidas** organizadas por rubro (agua, luz, metal,
 > diseño, madera, color, gypsum, albañilería con **concreto armado**, materiales, mano de obra y
 > servicios), y **107 materiales** con precio de referencia del mercado ecuatoriano.
 
@@ -27,6 +28,14 @@ clara al cliente en minutos.
 
 ## Qué lo hace distinto
 
+- **De la cotización a la entrega.** El Cotizador vende; **Gestión de obra** convierte esa cotización
+  guardada en un proyecto con etapas, presupuesto por etapa, contratos y control semanal. Desde cada
+  cotización guardada hay un botón **🏗️ Gestionar obra**.
+- **Cada etapa con su plata.** Un problema en una etapa no se come la ganancia de toda la obra: cada
+  etapa tiene valor, costo, avance, gasto real y utilidad. La cartera avisa si una obra está usando
+  dinero de otra y permite registrar transferencias entre obras.
+- **El cliente deja de perseguirte.** El **informe del viernes** muestra avance por etapa, fotos y
+  valores; la versión para el cliente no enseña los costos internos ni la utilidad.
 - **Cotización transparente de tres líneas**: el cliente ve cuánto es material, cuánto mano de
   obra y cuánto gestión y garantía. Así se vende por *resultados* y no por "precio por hora".
 - **Con base normativa ecuatoriana**: las partidas de estructura metálica citan la **NEC-SE-AC**,
@@ -36,7 +45,7 @@ clara al cliente en minutos.
 - **Funciona sin internet**: cada aplicación es un solo archivo que se instala en el teléfono como
   cualquier app (PWA) y guarda los datos en el propio dispositivo.
 - **Los datos son del maestro**: clientes, cotizaciones y precios quedan guardados en su teléfono,
-  con respaldo exportable en un solo toque.
+  con respaldo exportable en un solo toque (JSON y CSV en Gestión de obra).
 
 ---
 
@@ -46,6 +55,11 @@ clara al cliente en minutos.
 2. Pulsa la herramienta que necesitas.
 3. Para usarla **sin internet**, usa "Agregar a la pantalla de inicio" del navegador: cada
    herramienta queda instalada con su propio ícono.
+
+**Flujo recomendado:** cotiza y guarda en el Cotizador → pulsa **Gestionar obra** → revisa las etapas
+y costos → registra ingresos y gastos → cada viernes crea el **informe** con fotos → al terminar,
+registra el **acta de entrega final** y marca la obra como entregada. Respalda en **Datos** una vez por
+semana.
 
 ---
 
@@ -62,7 +76,7 @@ Todo el sistema son **archivos estáticos**: no necesita servidor ni base de dat
 **Opción B — Netlify Drop (la más rápida):**
 
 1. Entra a <https://app.netlify.com/drop>.
-2. Arrastra la carpeta `sistema/` completa.
+2. Arrastra **todos los archivos de este repositorio** (o la carpeta `sistema/` completa) a la zona que indica la página.
 3. Netlify te da una dirección al instante.
 
 > Los archivos van **todos juntos en la misma carpeta**, con el nombre exacto y sin subcarpetas.
@@ -72,22 +86,26 @@ Todo el sistema son **archivos estáticos**: no necesita servidor ni base de dat
 ## Estructura del repositorio
 
 ```
-sistema/                     # las 5 aplicaciones + íconos + manifiestos + service worker
-  index.html                 # pantalla de entrada
-  cotizador.html
-  calculadora_materiales.html
-  despiece_melamina.html
-  encuesta_precios.html
-  sw.js                      # service worker (permite usarlas sin internet)
-  manifest*.webmanifest      # instalación como app
-  icono-*.png                # íconos de cada herramienta
+index.html                   # pantalla de entrada (launcher)
+cotizador.html               # Cotizador
+obras.html                   # Gestión de obra (nueva)
+calculadora_materiales.html
+despiece_melamina.html
+encuesta_precios.html
+sw.js                        # service worker (permite usarlas sin internet; caché v8)
+manifest.webmanifest         # lanzador
+manifest-cotizador.webmanifest, manifest-obras.webmanifest, ...
+icono-*.png                  # íconos de cada herramienta (incluye icono-obras-192/512.png)
+README.md
 ```
 
 ---
 
 ## Pruebas
 
-El sistema trae pruebas automáticas que se ejecutan con Node.js, sin internet:
+El sistema trae pruebas automáticas que se ejecutan con Node.js, sin internet. Las pruebas viven en
+el proyecto de trabajo (`Plan_Mi_Casa_Soluciones/_herramientas/pruebas/`) y leen los archivos de la
+carpeta `sistema/`.
 
 ```
 cd Plan_Mi_Casa_Soluciones
@@ -95,12 +113,25 @@ node _herramientas/pruebas/test_cotizador.js
 node _herramientas/pruebas/test_calculadora.js
 node _herramientas/pruebas/test_despiece.js
 node _herramientas/pruebas/test_encuesta.js
+node _herramientas/pruebas/test_obras.js
 node _herramientas/pruebas/revisar_aplicaciones.js
+node _herramientas/pruebas/probar_obras_navegador.js    # necesita Edge o Chrome
 ```
 
-**Total: 400 pruebas** (133 cotizador · 160 calculadora · 29 despiece · 78 encuesta) más **201
-referencias de cableado**, todas en verde. La verificación incluye navegador real a 360 px y la
-comparación del Excel con la aplicación.
+**Total: 637 comprobaciones de lógica y cálculo** (184 cotizador · 167 calculadora · 68 despiece ·
+78 encuesta · 140 Gestión de obra), **298 referencias de cableado** en las seis páginas y **71
+comprobaciones en navegador real** para Gestión de obra, todas en verde.
+
+---
+
+## Advertencias
+
+- Los contratos, subcontratos y actas que genera la app son **modelos orientativos**: revísalos con
+  un abogado y fírmalos (con autenticación ante notario cuando corresponda).
+- Los datos se guardan **solo en el dispositivo**. Si no se exporta el respaldo y se pierde el
+  teléfono, se pierde la información.
+- La aplicación no hace diseño estructural ni eléctrico; no reemplaza la contabilidad ni la
+  asesoría tributaria.
 
 ---
 

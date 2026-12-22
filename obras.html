@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#393536">
+<title>Gestión de Obra — Mi Casa Soluciones</title>
+<link rel="manifest" href="manifest-obras.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MCS Obras">
+<link rel="icon" type="image/png" href="icono-obras-192.png">
+<link rel="apple-touch-icon" href="icono-obras-192.png">
+<meta name="description" content="Gestión de obra por etapas para contratistas: avance, fotos, costos, caja por obra, subcontratos a precio cerrado, contratos e informes de los viernes. Funciona sin internet.">
+<style>
+:root{
+  --ambar:#FFB000; --carbon:#393536; --negro:#100F0D; --blanco:#FFFFFF;
+  --arena:#F4F1EC; --gris:#8A8580; --verde:#1E7B4F; --rojo:#C0392B;
+  --borde:#DCD7D0; --sombra:0 2px 10px rgba(16,15,13,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Lato,Arial,sans-serif;
+  background:var(--arena);color:var(--carbon);font-size:16px;line-height:1.45;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0 0 8px;line-height:1.2}
+h1{font-size:21px}h2{font-size:17px}h3{font-size:15px}
+a{color:var(--carbon)}
+.hdr{background:var(--carbon);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;
+  position:sticky;top:0;z-index:30;box-shadow:var(--sombra)}
+.hdr .t{font-weight:800;font-size:15px;letter-spacing:.3px}
+.hdr .s{font-size:11px;opacity:.75}
+.hdr a.marca{display:flex;gap:10px;align-items:center;color:inherit;text-decoration:none;cursor:pointer;min-width:0}
+.hdr a.marca:hover{opacity:.82}
+.hdr a.marca:focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:8px}
+.hdr .ir{font-size:11px;font-weight:700;opacity:.6;margin-left:auto;white-space:nowrap}
+@media(max-width:430px){.hdr .ir{display:none}}
+.wrap{padding:12px;max-width:980px;margin:0 auto}
+.card{background:#fff;border-radius:14px;padding:14px;box-shadow:var(--sombra);margin-bottom:12px}
+.card h2{margin-top:0}
+label{display:block;font-size:12px;font-weight:700;color:var(--gris);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.4px}
+input,select,textarea,button{font-family:inherit;font-size:16px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--borde);border-radius:10px;background:#fff;color:var(--carbon)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ambar);box-shadow:0 0 0 3px rgba(255,176,0,.22)}
+input[type=checkbox]{width:auto;padding:0;accent-color:var(--ambar)}
+input[type=file]{padding:9px 10px;font-size:14px}
+textarea{resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+.row.acciones>*{min-width:150px}
+@media(max-width:560px){ .row.acciones>*{flex:1 1 100%} }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:11px;
+  padding:12px 14px;font-weight:800;background:var(--carbon);color:#fff;cursor:pointer;text-decoration:none;
+  white-space:normal;text-align:center;line-height:1.25}
+.btn:active{transform:scale(.985)}
+.btn.ambar{background:var(--ambar);color:var(--carbon)}
+.btn.verde{background:var(--verde);color:#fff}
+.btn.gris{background:#fff;color:var(--carbon);border:1.5px solid var(--borde)}
+.btn.rojo{background:#fff;color:var(--rojo);border:1.5px solid #E7C0BA}
+.btn.full{width:100%}
+.btn.sm{padding:9px 11px;font-size:14px;border-radius:9px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.view{display:none}.view.on{display:block}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--borde);
+  display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;border:0;background:none;padding:9px 2px 8px;font-size:10.5px;font-weight:700;color:var(--gris);
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tabs button.on{color:var(--carbon)}
+.tabs button.on .ic{background:var(--ambar);color:var(--carbon)}
+.tabs .ic{width:28px;height:28px;border-radius:8px;background:var(--arena);display:grid;place-items:center;font-size:14px}
+.otabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 -2px}
+.otabs button{flex:0 0 auto;border:1.5px solid var(--borde);background:#fff;border-radius:999px;padding:8px 13px;
+  font-weight:800;font-size:13px;cursor:pointer;color:var(--carbon);white-space:nowrap}
+.otabs button.on{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+.item{border:1.5px solid var(--borde);border-radius:12px;padding:10px;margin-bottom:8px;background:#fff}
+.item .nm{font-weight:800;font-size:14.5px;margin-bottom:2px}
+.item .meta{font-size:12px;color:var(--gris);margin-bottom:4px}
+.pill{display:inline-block;background:var(--arena);border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:700;color:var(--gris);white-space:nowrap}
+.pill.ambar{background:#FFF3D6;color:#8A5E00}
+.pill.verde{background:#E4F3EA;color:var(--verde)}
+.pill.rojo{background:#FBEAE7;color:var(--rojo)}
+.pill.carbon{background:var(--carbon);color:#fff}
+.hint{font-size:12px;color:var(--gris);margin:6px 0 0;line-height:1.45}
+.small{font-size:12.5px;color:var(--gris)}
+.warn{background:#FFF3D6;border-left:4px solid var(--ambar);padding:9px 11px;border-radius:8px;font-size:13px;margin:10px 0}
+.err{background:#FBEAE7;border-left:4px solid var(--rojo);padding:9px 11px;border-radius:8px;font-size:13px;margin:10px 0}
+.ok{background:#E4F3EA;border-left:4px solid var(--verde);padding:9px 11px;border-radius:8px;font-size:13px;margin:10px 0}
+.srch{position:sticky;top:0;background:#fff;padding-bottom:8px;z-index:5}
+.list{border:1.5px solid var(--borde);border-radius:12px;overflow:hidden;max-height:56vh;overflow-y:auto}
+.list .li{padding:10px 12px;border-bottom:1px solid var(--borde);cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.list .li:last-child{border-bottom:0}
+.list .li:active{background:var(--arena)}
+.list .li .d{font-size:13.5px;font-weight:600}
+.list .li .c{font-size:11px;color:var(--gris)}
+.list .li .p{font-weight:800;font-size:13.5px;white-space:nowrap}
+.empty{text-align:center;color:var(--gris);padding:24px 10px;font-size:14px;line-height:1.5}
+.mask{position:fixed;inset:0;background:rgba(16,15,13,.45);display:none;z-index:50;align-items:flex-end}
+.mask.on{display:flex}
+.sheet{background:#fff;width:100%;max-height:92vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:14px}
+@media(min-width:700px){.mask{align-items:center;justify-content:center}.sheet{max-width:700px;border-radius:18px}}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+.kpi{background:var(--arena);border-radius:11px;padding:9px 10px;min-width:0}
+.kpi span{display:block;font-size:10.5px;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.kpi b{font-size:16.5px;font-weight:900;display:block;margin-top:2px;overflow-wrap:anywhere}
+@media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.pos{color:var(--verde)!important}.neg{color:var(--rojo)!important}
+.bar{height:10px;background:#E9E5DF;border-radius:999px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--ambar);border-radius:999px;min-width:0}
+.bar.verde i{background:var(--verde)}.bar.rojo i{background:var(--rojo)}
+.alerta{border-radius:9px;padding:9px 11px;font-size:13px;margin:8px 0;line-height:1.45;border-left:4px solid var(--ambar);background:#FFF3D6}
+.alerta.rojo{border-color:var(--rojo);background:#FBEAE7}
+.alerta.verde{border-color:var(--verde);background:#E4F3EA}
+.alerta.ambar{border-color:var(--ambar);background:#FFF3D6}
+.obra{background:#fff;border-radius:14px;padding:13px;box-shadow:var(--sombra);margin-bottom:11px;cursor:pointer;border:2px solid transparent}
+.obra:active{border-color:var(--ambar)}
+.obra-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.obra-h .nm{font-weight:900;font-size:16px;line-height:1.25}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.num{background:var(--arena);border-radius:8px;padding:6px 7px;min-width:0}
+.num span{display:block;font-size:9.5px;color:var(--gris);text-transform:uppercase;font-weight:700;letter-spacing:.2px}
+.num b{font-size:13px;display:block;overflow-wrap:anywhere}
+.et{border:1.5px solid var(--borde);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}
+.et-h{display:flex;gap:9px;align-items:flex-start}
+.etico{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--arena);display:grid;place-items:center;font-size:17px}
+.et-tit{font-weight:900;font-size:14.5px;letter-spacing:.2px}
+.rango{padding:0;border:0;background:none;accent-color:var(--ambar);height:30px}
+.mini-et{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dashed var(--borde);cursor:pointer;font-size:13px}
+.mini-et:last-child{border-bottom:0}
+.mini-et .mn{flex:1;min-width:0;font-weight:700}
+.mini-et .bar{flex:2;margin:0}
+.subbox{background:#F7F7F6;border-left:3px solid var(--carbon);border-radius:0 9px 9px 0;padding:8px 10px;font-size:12.5px;margin:6px 0;line-height:1.5}
+.mov{display:flex;gap:9px;justify-content:space-between;align-items:center;padding:10px 2px;border-bottom:1px solid var(--borde);cursor:pointer}
+.mov:last-child{border-bottom:0}
+.mov .mi{flex:1;min-width:0}
+.mov .mi b{font-size:13.5px;display:block;overflow-wrap:anywhere}
+.mov .mi span{font-size:11.5px;color:var(--gris);display:block}
+.mov .mm{font-weight:900;font-size:14.5px;white-space:nowrap;text-align:right}
+.mov .mm small{display:block;font-size:10px;color:var(--gris);font-weight:700}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.foto{position:relative;border-radius:9px;overflow:hidden;aspect-ratio:4/3;background:var(--arena)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(16,15,13,.75);color:#fff;font-weight:900;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.hr{height:0;border:0;border-top:1px solid var(--borde);margin:14px 0}
+.mt0{margin-top:0}.mb0{margin-bottom:0}
+.cod{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+/* ============ IMPRESIÓN / PDF ============ */
+#print{display:none}
+@media print{
+  body{background:#fff;padding:0;font-size:11px}
+  .hdr,.tabs,.wrap{display:none!important}
+  #print{display:block!important;padding:0}
+  @page{size:A4;margin:12mm}
+}
+#print{ -webkit-print-color-adjust:exact; print-color-adjust:exact; color:#111 }
+#print .ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #FFB000;padding-bottom:8px;margin-bottom:10px}
+#print .ph .lg{display:flex;gap:10px;align-items:center}
+#print .ph .nm{font-size:19px;font-weight:900;letter-spacing:.4px;line-height:1.05}
+#print .ph .lm{font-size:9.5px;color:#777}
+#print .ph .cx{font-size:9.5px;text-align:right;line-height:1.5}
+#print h1.pt{font-size:16px;margin:8px 0 4px;letter-spacing:.6px}
+#print h2.st{font-size:13px;margin:12px 0 5px;border-bottom:2px solid #393536;padding-bottom:2px;letter-spacing:.4px}
+#print .box{border:1px solid #C9C4BE;border-radius:6px;padding:6px 8px;font-size:10px;line-height:1.5}
+#print .grid2{display:flex;gap:8px;margin:8px 0}
+#print .grid2>*{flex:1}
+#print table{width:100%;border-collapse:collapse;margin-top:6px;font-size:9.8px}
+#print th{background:#FFB000;color:#000;text-align:left;padding:5px 6px;border:1px solid #C9C4BE;font-size:9px;text-transform:uppercase;letter-spacing:.3px}
+#print td{border:1px solid #C9C4BE;padding:4.5px 6px;vertical-align:top}
+#print td.n,#print th.n{text-align:right;white-space:nowrap}
+#print td.c,#print th.c{text-align:center;white-space:nowrap}
+#print tfoot td{font-weight:800;background:#F4F1EC}
+#print tbody tr{page-break-inside:avoid}
+#print .tc{margin-top:10px;font-size:8.8px;line-height:1.5;color:#333}
+#print .firma{margin-top:22px;display:flex;gap:26px}
+#print .firma div{flex:1;border-top:1px solid #555;padding-top:3px;font-size:9px;text-align:center}
+#print .foot{margin-top:14px;border-top:2px solid #FFB000;padding-top:5px;font-size:8.5px;color:#777;text-align:center}
+#print .fotos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+#print .fotos figure{margin:0;page-break-inside:avoid}
+#print .fotos img{width:100%;border-radius:4px;border:1px solid #C9C4BE;display:block}
+#print .barra{height:10px;background:#E9E5DF;border-radius:999px;overflow:hidden}
+#print .barra i{display:block;height:100%;background:#FFB000}
+#print .kk{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+#print .kk div{flex:1;border:1px solid #C9C4BE;border-radius:6px;padding:6px 8px;font-size:9.5px;min-width:110px}
+#print .kk span{display:block;font-size:8px;color:#777;text-transform:uppercase}
+#print .kk b{font-size:11.5px}
+#print .doc{font-size:10.3px;line-height:1.55;color:#111}
+#print .doc p{margin:4px 0;text-align:justify}
+#print .doc .cl{margin:6px 0;page-break-inside:avoid}
+#print .doc .cl b{font-weight:700}
+#print .doc .cl b.ct{display:block;font-size:10px;margin-bottom:1px}
+#print .doc h1{font-size:16px;text-align:center;margin:12px 0 2px;letter-spacing:.5px}
+#print .doc .sub{text-align:center;font-size:10.5px;color:#555;margin-bottom:10px}
+#print .doc .firmas{display:flex;gap:18px;margin-top:24px;page-break-inside:avoid}
+#print .doc .firmas div{flex:1;border-top:1px solid #333;padding-top:4px;font-size:9px;text-align:center}
+#print .doc .notaria{margin-top:14px;border:1px dashed #888;padding:8px;font-size:9.3px;page-break-inside:avoid}
+#print .doc .notaria .firmas{margin-top:14px}
+#print .avisoLegal{font-size:8px;color:#777;margin-top:12px;line-height:1.45}
+#print .notas{font-size:10px;line-height:1.55;white-space:pre-wrap;border:1px solid #C9C4BE;border-radius:6px;padding:7px 9px;margin:4px 0 8px}
+#print .interna{display:inline-block;background:#C0392B;color:#fff;font-size:8.5px;font-weight:800;padding:2px 8px;border-radius:4px;letter-spacing:.4px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="hdr"><a class="marca" href="index.html" title="Ir a la pantalla principal de las herramientas">
+  <span id="hdrlogo"></span>
+  <span><span class="t">GESTIÓN DE OBRA</span><br><span class="s">Mi Casa Soluciones · v1.0</span></span>
+<span class="ir">⌂ Inicio</span></a></div>
+
+<div class="wrap">
+  <div id="aviso"></div>
+  <section class="view on" id="v-cartera"><div id="cartera"></div></section>
+  <section class="view" id="v-obra"><div id="obra"></div></section>
+  <section class="view" id="v-informes"><div id="informes"></div></section>
+  <section class="view" id="v-inedit"><div id="inedit"></div></section>
+  <section class="view" id="v-ajustes"><div id="ajustes"></div></section>
+</div>
+
+<nav class="tabs">
+  <button class="on" id="tb-cartera" onclick="irCartera()"><span class="ic">🏗️</span>Cartera</button>
+  <button id="tb-informes" onclick="irInformes()"><span class="ic">📸</span>Viernes</button>
+  <button id="tb-ajustes" onclick="irAjustes()"><span class="ic">⚙️</span>Datos</button>
+</nav>
+
+<div class="mask" id="mask" onclick="if(event.target===this)cerrarModal()">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<div id="print"></div>
+
+<script>
+/* =====================================================================
+   MI CASA OBRAS — GESTIÓN DE PROYECTOS DE CONSTRUCCIÓN
+   Funciona sin internet. Los datos se guardan en este dispositivo.
+   Primer bloque: MOTOR DE CÁLCULO (funciones puras, sin interfaz).
+   ===================================================================== */
+//==ENGINE-START==
+
+/* ---------- Catálogos base ---------- */
+var OBRA_ESTADOS = ["cotizada","contratada","en_ejecucion","entregada","pausada"];
+var TIPOS_INGRESO = ["anticipo","planilla","saldo","imprevisto","otro"];
+var TIPOS_GASTO = ["material","mano_obra","subcontrato","herramienta","transporte","permiso","imprevisto","otro"];
+var ETAPAS_BASE = [
+  {clave:"excavacion", nombre:"EXCAVACIÓN", icono:"⛏️", descripcion:"Replanteo, excavación, relleno, compactado y eliminación de escombro."},
+  {clave:"cimentacion", nombre:"CIMENTACIÓN", icono:"🧱", descripcion:"Zapatas, cimiento corrido, vigas de riostra, acero y contrapiso."},
+  {clave:"estructura", nombre:"ESTRUCTURA", icono:"🏗️", descripcion:"Columnas, vigas, losas, escaleras, encofrado y acero de refuerzo."},
+  {clave:"mamposteria", nombre:"MAMPOSTERÍA", icono:"🧱", descripcion:"Muros de bloque o ladrillo, tarrajeo, enlucidos, filos y remates."},
+  {clave:"acabados", nombre:"ACABADOS", icono:"🎨", descripcion:"Instalaciones, pisos, puertas, ventanas, pintura, limpieza y entrega final."}
+];
+
+/* ---------- Utilidades ---------- */
+function oNum(v){ var n=Number(v); return isFinite(n)? n : 0; }
+function oR2(n){ return Math.round((Number(n)||0)*100)/100; }
+function oClamp(n,a,b){ n=oNum(n); if(n<a) return a; if(n>b) return b; return n; }
+var _oSeq = 0;
+function oId(pref){ _oSeq++; return (pref||"id") + Date.now().toString(36) + _oSeq.toString(36) + Math.random().toString(36).slice(2,6); }
+function oHoyISO(){ var d=new Date(); return oFechaISO(d); }
+function oFechaISO(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function oFechaDe(iso){ var p=String(iso||"").split("-"); if(p.length!==3) return new Date(); var d=new Date(+p[0], +p[1]-1, +p[2]); return isNaN(d.getTime())? new Date() : d; }
+function oSumarDias(iso, dias){ var d=oFechaDe(iso); d.setDate(d.getDate()+Math.round(oNum(dias))); return oFechaISO(d); }
+function oAnio(iso){ return String(iso||"").slice(0,4) || String(new Date().getFullYear()); }
+/* El viernes de la semana (lunes a domingo) a la que pertenece la fecha. */
+function oViernesDe(iso){
+  var d=oFechaDe(iso||oHoyISO()); var dow=(d.getDay()+6)%7; /* 0=lunes ... 6=domingo */
+  d.setDate(d.getDate()+(4-dow)); return oFechaISO(d);
+}
+function oFechaLatina(iso){ if(!iso) return ""; var p=String(iso).split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : String(iso); }
+var _MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+function oFechaLarga(iso){ var p=String(iso||"").split("-"); if(p.length!==3) return String(iso||""); var m=_MESES[(+p[1])-1]||""; return (+p[2])+" de "+m+" de "+p[0]; }
+function oEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function oSinAcentos(s){ return String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function oDinero(n){
+  var v=oNum(n), s=v<0?"-":"", x=Math.abs(v).toFixed(2).split(".");
+  x[0]=x[0].replace(/\B(?=(\d{3})+(?!\d))/g,",");
+  return s+"$"+x[0]+"."+x[1];
+}
+function oPct(n){ var v=Math.round(oNum(n)*10)/10; return String(v).replace(".",",")+" %"; }
+
+/* ---------- Etapas, partidas y subcontratos ---------- */
+function oEtapaDef(clave){ var l=ETAPAS_BASE.filter(function(e){ return e.clave===clave; }); return l.length? l[0] : null; }
+function oSubcontratoVacio(retencionPct){
+  return {nombre:"", cedula:"", telefono:"", monto:0, incluyeMateriales:true, retencionPct:(retencionPct===undefined?5:oNum(retencionPct)),
+          plazoDias:0, fechaFirma:"", estado:"sin_firmar", alcance:"", nota:"", formaPago:""};
+}
+function oNuevaEtapa(def, retencionPct){
+  def=def||{};
+  return { id:oId("et"), clave:def.clave||"", nombre:def.nombre||"ETAPA", icono:def.icono||"🔨",
+    descripcion:def.descripcion||"", partidas:[], valorManual:0, costoManual:0, avanceManual:0,
+    modalidad:"propia", subcontrato:oSubcontratoVacio(retencionPct), fechaInicio:"", fechaFin:"" };
+}
+function oEntregaVacia(d){
+  d=d||{};
+  return {fecha:d.fecha||"", observaciones:d.observaciones||"", firmada:!!d.firmada, recibidoPor:d.recibidoPor||""};
+}
+function oContratoVacio(d){
+  d=d||{};
+  return { numero:d.numero||"", fecha:d.fecha||"", ciudad:d.ciudad||"", notaria:d.notaria||"", notario:d.notario||"",
+           protocolo:d.protocolo||"", firmado:!!d.firmado, nota:d.nota||"" };
+}
+function oNuevaObra(datos){
+  datos=datos||{}; var c=datos.cliente||{};
+  var base=(datos.etapas && datos.etapas.length)? datos.etapas : ETAPAS_BASE;
+  var ret=datos.retencionSubPct===undefined? 5 : oNum(datos.retencionSubPct);
+  var etapas=base.map(function(e){ return oNuevaEtapa(e, ret); });
+  return {
+    id: oId("ob"), codigo: datos.codigo||"", nombre: datos.nombre||"",
+    cliente:{nombre:c.nombre||"", cedula:c.cedula||"", telefono:c.telefono||"", email:c.email||""},
+    ubicacion: datos.ubicacion||"", m2: oNum(datos.m2), tipo: datos.tipo||"Vivienda",
+    fechaInicio: datos.fechaInicio||oHoyISO(), plazoDias:oNum(datos.plazoDias), estado:datos.estado||"contratada",
+    ivaPct: (datos.ivaPct===undefined?15:oNum(datos.ivaPct)), descuento:oNum(datos.descuento),
+    anticipoPct:oNum(datos.anticipoPct), imprevistoPct:(datos.imprevistoPct===undefined?5:oNum(datos.imprevistoPct)),
+    etapas:etapas, ingresos:[], gastos:[], contrato:oContratoVacio(datos.contrato), entrega:oEntregaVacia(datos.entrega),
+    origen:datos.origen||null, obs:datos.obs||"", creadoEn:new Date().toISOString()
+  };
+}
+
+/* ---------- Ubicar cada partida en su etapa ---------- */
+var _MAPA_CODIGOS = {
+  "ALB-01":"excavacion","ALB-02":"excavacion","ALB-03":"excavacion","ALB-04":"excavacion","ALB-05":"excavacion",
+  "ALB-09":"cimentacion","ALB-20":"cimentacion","ALB-21":"cimentacion","ALB-23":"cimentacion",
+  "ALB-10":"estructura","ALB-11":"estructura","ALB-12":"estructura","ALB-13":"estructura","ALB-15":"estructura",
+  "ALB-16":"estructura","ALB-17":"estructura","ALB-18":"estructura","ALB-19":"estructura","ALB-22":"estructura",
+  "ALB-06":"mamposteria","ALB-07":"mamposteria","ALB-08":"mamposteria","ALB-14":"mamposteria"
+};
+var _REGLAS_ETAPA = [
+  {clave:"excavacion", re:/excav|replanteo|desalojo|eliminacion de material|relleno|compactad|demolicion/},
+  {clave:"cimentacion", re:/cimient|zapata|ciclopeo|riostra|contrapiso|solado|radier/},
+  {clave:"estructura", re:/columna|viga|losa|escalera|acero de refuerzo|encofrado|dala|entrepiso|dintel|estructura metalica|hormigon armado/},
+  {clave:"mamposteria", re:/mamposter|muro de bloque|muro de ladrillo|bloque|ladrillo|tarrajeo|enlucido|panete|filos|brunas/}
+];
+function oEtapaDePartida(it){
+  it=it||{}; var cod=String(it.codigo||"").toUpperCase();
+  if(_MAPA_CODIGOS[cod]) return _MAPA_CODIGOS[cod];
+  if(/^MET-(10|11|12|13)$/.test(cod)) return "estructura";
+  if(/^(AGU|LUZ|GYP|CAR|CER|PIS|PIN|PUE|VEN|MAT|MO|REF|DES|MET)/.test(cod)) return "acabados";
+  var t=oSinAcentos((it.descripcion||"")+" "+(it.capitulo||"")).toLowerCase();
+  for(var i=0;i<_REGLAS_ETAPA.length;i++){ if(_REGLAS_ETAPA[i].re.test(t)) return _REGLAS_ETAPA[i].clave; }
+  return "acabados";
+}
+/* Reparto del precio de una partida: material + mano de obra + gestión (igual que el Cotizador). */
+function oRepartoItem(it, gestionPct){
+  it=it||{}; var precio=oNum(it.precio), g=Math.max(0,oNum(gestionPct===undefined?10:gestionPct))/100;
+  var cap=String(it.capitulo||"");
+  if(cap==="Materiales") return {material:precio, mano:0, gestion:0};
+  if(cap==="Mano de obra") return {material:0, mano:precio, gestion:0};
+  var mat=Math.min(Math.max(0,oNum(it.mat)), Math.max(0,precio));
+  var mo;
+  if(it.mo!==undefined && it.mo!==null) mo=oNum(it.mo); else mo=oR2(precio/(1+g)-mat);
+  if(mo<0) mo=0;
+  if(mat+mo>precio && precio>0) mo=oR2(Math.max(0,precio-mat));
+  return {material:oR2(mat), mano:oR2(mo), gestion:oR2(precio-mat-mo)};
+}
+/* Convierte una cotización guardada del Cotizador en una obra por etapas. */
+function oObraDesdeCotizacion(cot, op){
+  if(!cot) return null; op=op||{}; var cl=cot.cliente||{};
+  var obra=oNuevaObra({
+    codigo:op.codigo||"", nombre:op.nombre||("Obra de "+(cl.nombre||"cliente")), cliente:cl,
+    ubicacion:op.ubicacion||cl.direccion||"", m2:op.m2, tipo:op.tipo||"Vivienda",
+    fechaInicio:op.fechaInicio||oHoyISO(), estado:op.estado||"contratada",
+    ivaPct:(cot.iva===undefined?15:cot.iva), descuento:cot.descuento, anticipoPct:cot.anticipo,
+    imprevistoPct:(op.imprevistoPct===undefined?5:op.imprevistoPct), retencionSubPct:op.retencionSubPct,
+    etapas:ETAPAS_BASE, contrato:op.contrato, obs:cot.obs||"",
+    origen:{demo:false, cotizacionId:cot.id||"", numero:cot.numero||"", fecha:cot.fecha||"", importadaEn:new Date().toISOString()}
+  });
+  var porClave={}; obra.etapas.forEach(function(e){ porClave[e.clave]=e; });
+  var gestionPct=(op.gestionPct===undefined?10:oNum(op.gestionPct));
+  (cot.items||[]).forEach(function(it){
+    var clave=oEtapaDePartida(it); var et=porClave[clave]||obra.etapas[obra.etapas.length-1]; if(!et) return;
+    var rep=oRepartoItem(it, gestionPct);
+    et.partidas.push({id:oId("pa"), codigo:it.codigo||"", descripcion:it.descripcion||"", unidad:it.unidad||"unidad",
+      cantidad:oNum(it.cantidad), precio:oNum(it.precio), costoMaterial:rep.material, costoManoObra:rep.mano, avance:0});
+  });
+  return obra;
+}
+
+/* ---------- Avance y presupuesto por etapa ---------- */
+function oVentaEtapa(et){
+  et=et||{};
+  if(et.partidas && et.partidas.length){ var s=0; et.partidas.forEach(function(p){ s+=oNum(p.cantidad)*oNum(p.precio); }); return oR2(s); }
+  return oR2(oNum(et.valorManual));
+}
+function oCostoPresupuestoEtapa(et){
+  et=et||{};
+  if(et.modalidad==="subcontrato"){
+    var sub=et.subcontrato||{}; var s=oNum(sub.monto);
+    if(!sub.incluyeMateriales){ (et.partidas||[]).forEach(function(p){ s+=oNum(p.cantidad)*oNum(p.costoMaterial); }); }
+    return oR2(s);
+  }
+  if(et.partidas && et.partidas.length){
+    var c=0; et.partidas.forEach(function(p){ c+=oNum(p.cantidad)*(oNum(p.costoMaterial)+oNum(p.costoManoObra)); }); return oR2(c);
+  }
+  return oR2(oNum(et.costoManual));
+}
+function oAvanceEtapa(et){
+  et=et||{};
+  if(et.partidas && et.partidas.length){
+    var vt=0, va=0;
+    et.partidas.forEach(function(p){ var v=oNum(p.cantidad)*oNum(p.precio); vt+=v; va+=v*(oClamp(p.avance,0,100)/100); });
+    return vt>0? Math.round(va/vt*1000)/10 : 0;
+  }
+  return Math.round(oClamp(et.avanceManual,0,100)*10)/10;
+}
+/* El avance se fija por etapa: se reparte en todas sus partidas. */
+function oSetAvanceEtapa(et, pct){
+  et=et||{}; var v=oClamp(pct,0,100);
+  et.avanceManual=v;
+  (et.partidas||[]).forEach(function(p){ p.avance=v; });
+}
+
+/* ---------- Dinero de la obra ---------- */
+function oSubcontratoEtapa(et){ return et && et.modalidad==="subcontrato" ? (et.subcontrato||{}) : null; }
+function oSumaObra(lista, campo, filtro){
+  var s=0; (lista||[]).forEach(function(x){ if(!filtro || filtro(x)) s+=oNum(x[campo]); }); return oR2(s);
+}
+function oGastosEtapa(obra, etapaId){
+  return oSumaObra(obra&&obra.gastos, "monto", function(g){ return g.etapaId===etapaId; });
+}
+function oCobradoEtapa(obra, etapaId){
+  return oSumaObra(obra&&obra.ingresos, "monto", function(i){ return i.etapaId===etapaId; });
+}
+function oSubPagadoEtapa(obra, etapaId){
+  return oSumaObra(obra&&obra.gastos, "monto", function(g){ return g.etapaId===etapaId && g.tipo==="subcontrato"; });
+}
+function oTransferenciasObra(obraId, transferencias){
+  var rec=0, env=0;
+  (transferencias||[]).forEach(function(t){ if(t.hacia===obraId) rec+=oNum(t.monto); if(t.desde===obraId) env+=oNum(t.monto); });
+  return {recibido:oR2(rec), enviado:oR2(env)};
+}
+function oCajaObra(obra, transferencias){
+  if(!obra) return 0;
+  var tr=oTransferenciasObra(obra.id, transferencias);
+  return oR2(oSumaObra(obra.ingresos,"monto") - oSumaObra(obra.gastos,"monto") + tr.recibido - tr.enviado);
+}
+
+/* ---------- Resumen de una obra ---------- */
+function oResumenObra(obra, transferencias){
+  obra=obra||{}; var tr=transferencias||[]; var etapas=[];
+  var subtotal=0, costoTotal=0, gastoTotal=0, ejecutadoTotal=0, cobradoEtapas=0, sobrecosto=0;
+  var subContratado=0, subPagado=0, subSaldo=0, subRetencion=0, subExcedido=0;
+  (obra.etapas||[]).forEach(function(et){
+    var valor=oVentaEtapa(et), costo=oCostoPresupuestoEtapa(et), avance=oAvanceEtapa(et);
+    var ejecutado=oR2(valor*avance/100), gasto=oGastosEtapa(obra, et.id), cobrado=oCobradoEtapa(obra, et.id);
+    var sub=oSubcontratoEtapa(et); var pagadoSub=oSubPagadoEtapa(obra, et.id);
+    var utilPres=oR2(valor-costo), util=oR2(ejecutado-gasto);
+    var sobre=oR2(Math.max(0, gasto-costo)); sobrecosto+=sobre;
+    if(sub){
+      var m=oNum(sub.monto); var ret=oR2(m*oNum(sub.retencionPct)/100);
+      subContratado+=m; subPagado+=pagadoSub; subRetencion+=ret;
+      subSaldo+=Math.max(0, m-pagadoSub); subExcedido+=Math.max(0, pagadoSub-m);
+    }
+    etapas.push({ id:et.id, clave:et.clave, nombre:et.nombre, icono:et.icono, avance:avance, valor:valor,
+      costoPresupuesto:costo, ejecutado:ejecutado, gasto:gasto, cobrado:cobrado,
+      utilidad:util, utilidadPresupuestada:utilPres, margenPct:(valor>0? oR2(utilPres/valor*100):0),
+      subcontratado:!!sub, subMonto:(sub?oNum(sub.monto):0), subPagado:oR2(pagadoSub),
+      subSaldo:(sub?oR2(Math.max(0,oNum(sub.monto)-pagadoSub)):0), subRetencion:(sub?oR2(oNum(sub.monto)*oNum(sub.retencionPct)/100):0),
+      sobrecosto:sobre, fechaInicio:et.fechaInicio||"", fechaFin:et.fechaFin||"" });
+    subtotal+=valor; costoTotal+=costo; gastoTotal+=gasto; ejecutadoTotal+=ejecutado; cobradoEtapas+=cobrado;
+  });
+  subtotal=oR2(subtotal); costoTotal=oR2(costoTotal); gastoTotal=oR2(gastoTotal); ejecutadoTotal=oR2(ejecutadoTotal);
+  var descuento=oR2(Math.min(oNum(obra.descuento), subtotal));
+  var neto=oR2(subtotal-descuento);
+  var iva=oR2(neto*oNum(obra.ivaPct)/100);
+  var total=oR2(neto+iva);
+  var cobrado=oSumaObra(obra.ingresos,"monto");
+  var gastado=oSumaObra(obra.gastos,"monto");
+  var gastoGeneral=oR2(gastado - gastoTotal);
+  var mov=oTransferenciasObra(obra.id, tr);
+  var caja=oR2(cobrado - gastado + mov.recibido - mov.enviado);
+  var costoProyectado=oR2(costoTotal + sobrecosto + gastoGeneral);
+  var utilidadProyectada=oR2(neto - costoProyectado);
+  var utilidadEjecutada=oR2(ejecutadoTotal - gastado);
+  var imprevistos=oR2(neto*oNum(obra.imprevistoPct)/100);
+  var porCobrar=oR2(Math.max(0, total-cobrado));
+  var porEjecutar=oR2(Math.max(0, neto-ejecutadoTotal));
+  var avance=(subtotal>0? Math.round(ejecutadoTotal/subtotal*1000)/10 : 0);
+  return {
+    etapas:etapas, subtotal:subtotal, descuento:descuento, neto:neto, iva:iva, total:total,
+    valorContrato:total, cobrado:cobrado, gastado:gastado, caja:caja, porCobrar:porCobrar,
+    ejecutado:ejecutadoTotal, avance:avance, porEjecutar:porEjecutar,
+    costoPresupuestado:costoTotal, costoProyectado:costoProyectado, sobrecosto:oR2(sobrecosto),
+    gastoGeneral:gastoGeneral, gastoEnEtapas:gastoTotal, ingresoSinEtapa:oR2(cobrado-cobradoEtapas),
+    utilidadProyectada:utilidadProyectada, utilidadEjecutada:utilidadEjecutada,
+    margenProyectado:(neto>0? oR2(utilidadProyectada/neto*100):0),
+    imprevistos:imprevistos, imprevistoPct:oNum(obra.imprevistoPct),
+    subContratado:oR2(subContratado), subPagado:oR2(subPagado), subSaldo:oR2(subSaldo), subRetencion:oR2(subRetencion),
+    subExcedido:oR2(subExcedido), transferido:mov.recibido, recibido:mov.recibido, enviado:mov.enviado,
+    anticipo:oR2(total*oNum(obra.anticipoPct)/100)
+  };
+}
+
+/* ---------- Alertas de una obra ---------- */
+function oAlertasObra(obra, transferencias){
+  var al=[]; if(!obra) return al; var r=oResumenObra(obra, transferencias);
+  if(r.caja < -0.5){
+    al.push({tipo:"caja_negativa", nivel:"rojo", texto:"Esta obra está usando "+oDinero(-r.caja)+" de la caja de otras obras. Registra una transferencia o cobra al cliente para dejarla en cero."});
+  }
+  r.etapas.forEach(function(e){
+    if(e.costoPresupuesto>0 && e.gasto > e.costoPresupuesto+0.5){
+      al.push({tipo:"sobrecosto_etapa", nivel:"rojo", etapaId:e.id, texto:"En "+e.nombre+" llevas gastado "+oDinero(e.gasto)+": "+oDinero(e.gasto-e.costoPresupuesto)+" más que su costo presupuestado ("+oDinero(e.costoPresupuesto)+")."});
+    }
+  });
+  if(obra.etapas){
+    obra.etapas.forEach(function(et){
+      if(et.modalidad==="subcontrato"){
+        var m=oNum(et.subcontrato&&et.subcontrato.monto), p=oSubPagadoEtapa(obra, et.id);
+        if(m>0 && p > m+0.5){ al.push({tipo:"subcontrato_excedido", nivel:"rojo", etapaId:et.id, texto:"Has pagado "+oDinero(p)+" al subcontratista de "+et.nombre+", más que el precio cerrado ("+oDinero(m)+"). Exige la justificación o descuéntalo."}); }
+      }
+    });
+  }
+  if((obra.estado==="contratada" || obra.estado==="en_ejecucion") && !(obra.contrato && obra.contrato.firmado)){
+    al.push({tipo:"contrato_sin_firmar", nivel:"ambar", texto:"El contrato con el cliente aún no consta firmado ante notario. Regístralo en Contratos."});
+  }
+  if(r.subtotal>0 && r.costoPresupuestado<=0.5){
+    al.push({tipo:"sin_costos", nivel:"ambar", texto:"No has cargado el costo presupuestado de las etapas: la utilidad todavía no es confiable."});
+  }
+  if(r.caja < -0.5 && r.cobrado < 0.5 && r.ejecutado > 0.5){
+    al.push({tipo:"sin_cobros", nivel:"ambar", texto:"Hay avance ejecutado y no has registrado cobros del cliente."});
+  }
+  if(obra.estado==="entregada" && !(obra.entrega && obra.entrega.fecha)){
+    al.push({tipo:"entrega_sin_acta", nivel:"ambar", texto:"La obra está marcada como entregada, pero falta registrar el acta de entrega final."});
+  }
+  if(obra.estado==="entregada" && r.porCobrar>0.5){
+    al.push({tipo:"entrega_con_saldo", nivel:"ambar", texto:"La obra figura entregada con "+oDinero(r.porCobrar)+" por cobrar. Registra el pago o deja constancia del saldo en el acta."});
+  }
+  return al;
+}
+
+/* ---------- Cartera de obras ---------- */
+function oResumenCartera(obras, transferencias){
+  var t={obras:0, activas:0, entregadas:0, valor:0, cobrado:0, gastado:0, caja:0, porCobrar:0, ejecutado:0,
+         utilidadProyectada:0, costoPresupuestado:0, avancePonderado:0, enRiesgo:[], dineroCruzado:0, sinCostos:0, conAlertas:0};
+  var peso=0, av=0;
+  (obras||[]).forEach(function(o){
+    var r=oResumenObra(o, transferencias), al=oAlertasObra(o, transferencias);
+    t.obras++; if(o.estado==="entregada") t.entregadas++; else t.activas++;
+    t.valor+=r.total; t.cobrado+=r.cobrado; t.gastado+=r.gastado; t.caja+=r.caja; t.porCobrar+=r.porCobrar;
+    t.ejecutado+=r.ejecutado; t.utilidadProyectada+=r.utilidadProyectada; t.costoPresupuestado+=r.costoPresupuestado;
+    if(r.caja < -0.5){ t.enRiesgo.push({id:o.id, nombre:o.nombre, caja:r.caja, faltante:oR2(-r.caja)}); t.dineroCruzado+=(-r.caja); }
+    if(r.subtotal>0 && r.costoPresupuestado<=0.5) t.sinCostos++;
+    if(al.length) t.conAlertas++;
+    peso+=r.neto; av+=r.neto*r.avance;
+  });
+  ["valor","cobrado","gastado","caja","porCobrar","ejecutado","utilidadProyectada","costoPresupuestado","dineroCruzado"].forEach(function(k){ t[k]=oR2(t[k]); });
+  t.avancePonderado = peso>0? Math.round(av/peso*10)/10 : 0;
+  return t;
+}
+function oSiguienteCodigoObra(obras, anio){
+  var y=String(anio||new Date().getFullYear()), max=0;
+  (obras||[]).forEach(function(o){ var m=/^OB-(\d{4})-(\d+)/.exec(o.codigo||""); if(m && m[1]===y) max=Math.max(max, Number(m[2])||0); });
+  return "OB-"+y+"-"+String(max+1).padStart(3,"0");
+}
+function oSiguienteNumeroInforme(informes, anio){
+  var y=String(anio||new Date().getFullYear()), max=0;
+  (informes||[]).forEach(function(i){ var m=/^INF-(\d{4})-(\d+)/.exec(i.numero||""); if(m && m[1]===y) max=Math.max(max, Number(m[2])||0); });
+  return "INF-"+y+"-"+String(max+1).padStart(3,"0");
+}
+function oAnioDe(iso){ return String(iso||"").slice(0,4) || String(new Date().getFullYear()); }
+
+/* ---------- Informe de los viernes ---------- */
+function oAplicarAvances(obra, avances){
+  if(!obra) return;
+  (obra.etapas||[]).forEach(function(et){ if(avances && avances[et.id]!==undefined) oSetAvanceEtapa(et, avances[et.id]); });
+}
+function oCrearInforme(obra, datos, transferencias, numero, anterior){
+  datos=datos||{}; var r=oResumenObra(obra, transferencias);
+  var fecha=datos.fecha||oViernesDe(oHoyISO());
+  var snap={ fecha:fecha, avanceGeneral:r.avance, subtotal:r.subtotal, neto:r.neto, iva:r.iva, total:r.total,
+    ejecutado:r.ejecutado, cobrado:r.cobrado, gastado:r.gastado, caja:r.caja, porCobrar:r.porCobrar, porEjecutar:r.porEjecutar,
+    costoPresupuestado:r.costoPresupuestado, costoProyectado:r.costoProyectado,
+    utilidadProyectada:r.utilidadProyectada, utilidadEjecutada:r.utilidadEjecutada,
+    etapas:(r.etapas||[]).map(function(e){ return { id:e.id, nombre:e.nombre, icono:e.icono, avance:e.avance, valor:e.valor, ejecutado:e.ejecutado,
+      gasto:e.gasto, cobrado:e.cobrado, costoPresupuesto:e.costoPresupuesto, utilidad:e.utilidad, subcontratado:e.subcontratado }; }),
+    contratoFirmado:!!(obra.contrato && obra.contrato.firmado),
+    anterior:(anterior && anterior.snapshot)? { fecha:anterior.fecha, avanceGeneral:anterior.snapshot.avanceGeneral,
+      etapas:(anterior.snapshot.etapas||[]).map(function(e){ return {id:e.id, avance:e.avance}; }) } : null
+  };
+  return { id:oId("inf"), obraId:obra.id, obraNombre:obra.nombre, fecha:fecha, numero:numero||"",
+    notas:datos.notas||"", observaciones:datos.observaciones||"", proximaSemana:datos.proximaSemana||"",
+    fotos:(datos.fotos||[]).slice(), version:(datos.version==="interna"?"interna":"cliente"),
+    creadoEn:new Date().toISOString(), snapshot:snap };
+}
+function oInformeAnterior(informes, obraId, fecha){
+  var l=(informes||[]).filter(function(i){ return i.obraId===obraId && String(i.fecha) <= String(fecha); });
+  l.sort(function(a,b){ return String(b.fecha).localeCompare(String(a.fecha)); });
+  return l.length? l[0] : null;
+}
+function oAvanceAnterior(informe, etapaId){
+  if(!informe || !informe.snapshot || !informe.snapshot.anterior) return null;
+  var l=(informe.snapshot.anterior.etapas||[]).filter(function(e){ return e.id===etapaId; });
+  return l.length? l[0].avance : null;
+}
+
+/* ---------- Textos para WhatsApp ---------- */
+function oTextoWhatsAppInforme(inf, obra, empresa, version){
+  var s=inf.snapshot||{}, L=[]; empresa=empresa||{};
+  var ver=(version==="interna"||version==="cliente")? version : inf.version;
+  L.push("*"+String(empresa.nombre||"MI CASA SOLUCIONES").toUpperCase()+"*");
+  L.push("Informe "+(inf.numero||"")+" · viernes "+oFechaLatina(inf.fecha));
+  L.push("Obra: "+(obra?obra.nombre:inf.obraNombre||""));
+  if(obra && obra.cliente && obra.cliente.nombre) L.push("Cliente: "+obra.cliente.nombre);
+  L.push("");
+  L.push("Avance general: "+oPct(s.avanceGeneral));
+  (s.etapas||[]).forEach(function(e){
+    var ant=oAvanceAnterior(inf, e.id);
+    L.push("• "+e.nombre+": "+oPct(e.avance)+(ant!==null && ant!==e.avance? " (antes "+oPct(ant)+")" : ""));
+  });
+  L.push("");
+  if(ver==="interna"){
+    L.push("*USO INTERNO*");
+    L.push("Contrato (con IVA): "+oDinero(s.total));
+    L.push("Ejecutado: "+oDinero(s.ejecutado)+" · Cobrado: "+oDinero(s.cobrado));
+    L.push("Gastado: "+oDinero(s.gastado)+" · Caja de la obra: "+oDinero(s.caja));
+    L.push("Utilidad a la fecha: "+oDinero(s.utilidadEjecutada)+" · Proyectada: "+oDinero(s.utilidadProyectada));
+  } else {
+    L.push("Valor del contrato (con IVA): "+oDinero(s.total));
+    L.push("Ejecutado a la fecha: "+oDinero(s.ejecutado));
+    L.push("Pagado a la fecha: "+oDinero(s.cobrado)+" · Saldo por cobrar: "+oDinero(s.porCobrar));
+    L.push("Saldo por ejecutar: "+oDinero(s.porEjecutar));
+  }
+  if(inf.notas){ L.push(""); L.push("*Trabajos realizados:*"); L.push(inf.notas); }
+  if(inf.proximaSemana){ L.push(""); L.push("*Próxima semana:*"); L.push(inf.proximaSemana); }
+  if(inf.observaciones){ L.push(""); L.push("*Observaciones:*"); L.push(inf.observaciones); }
+  L.push("");
+  L.push("Cualquier duda, escríbeme por aquí.");
+  return L.join("\n");
+}
+
+/* ---------- Obra de ejemplo para conocer la aplicación ---------- */
+function oObraDemo(codigo, fechaBase){
+  var hoy=fechaBase||oHoyISO();
+  var obra=oNuevaObra({ codigo:codigo||"OB-DEMO", nombre:"Casa modelo 96 m² (ejemplo)",
+    cliente:{nombre:"Cliente de ejemplo", cedula:"0900000000000", telefono:"593900000000", email:""},
+    ubicacion:"La Libertad, Santa Elena (ejemplo)", m2:96, tipo:"Vivienda", fechaInicio:oSumarDias(hoy,-36), plazoDias:90,
+    estado:"en_ejecucion", ivaPct:15, anticipoPct:60, imprevistoPct:5, retencionSubPct:5,
+    origen:{demo:true}, contrato:{numero:"CT-EJEMPLO-001", fecha:oSumarDias(hoy,-38), ciudad:"La Libertad",
+      notaria:"Notaría de ejemplo", notario:"Notario de ejemplo", protocolo:"Protocolo de ejemplo", firmado:true,
+      nota:"Datos de ejemplo: reemplázalos por los reales."} });
+  var E={}; obra.etapas.forEach(function(e){ E[e.clave]=e; });
+  function pa(clave, desc, uni, cant, precio, cmat, cmo){
+    var et=E[clave]; if(!et) return;
+    et.partidas.push({id:oId("pa"), codigo:"", descripcion:desc, unidad:uni, cantidad:cant, precio:precio, costoMaterial:cmat, costoManoObra:cmo, avance:0});
+  }
+  pa("excavacion","Replanteo y nivelación","global",1,180,20,100);
+  pa("excavacion","Excavación manual en terreno normal","m3",42,20,0,10);
+  pa("excavacion","Relleno y compactado con material de sitio","m3",16,16,2,4);
+  pa("excavacion","Eliminación de material excedente","m3",22,14,0,8);
+  pa("cimentacion","Zapata aislada de hormigón armado","unidad",12,125,35,25);
+  pa("cimentacion","Cimiento corrido de hormigón ciclópeo","m",36,38,12,8);
+  pa("cimentacion","Contrapiso de hormigón simple","m2",96,12,3,2);
+  pa("cimentacion","Acero de refuerzo fy=4200","kg",600,1.95,1.05,0);
+  pa("cimentacion","Encofrado y desencofrado","m2",40,14,2,4);
+  pa("estructura","Columna de hormigón armado","m",46,52,10,12);
+  pa("estructura","Viga de hormigón armado","m",54,45,9,10);
+  pa("estructura","Losa alivianada de hormigón armado","m2",96,68,18,12);
+  pa("estructura","Acero de refuerzo fy=4200","kg",1400,1.95,1.05,0);
+  pa("estructura","Encofrado y desencofrado","m2",200,14.5,2,4);
+  pa("mamposteria","Muro de bloque o ladrillo","m2",190,16,7,0);
+  pa("mamposteria","Tarrajeo o enlucido de pared","m2",380,9,2.5,0);
+  pa("mamposteria","Enlucido de cielo raso","m2",96,11,3,0);
+  pa("mamposteria","Filos, bruñas y remates","m",140,4,1,0);
+  pa("acabados","Cerámica de piso 60x60","m2",96,22,12,4);
+  pa("acabados","Pintura interior (dos manos)","m2",320,6.5,1.8,2.5);
+  pa("acabados","Puerta entamborada con marco","unidad",5,180,120,30);
+  pa("acabados","Ventana de aluminio y vidrio","unidad",6,150,110,20);
+  pa("acabados","Punto eléctrico (tomacorriente o interruptor)","punto",40,40,8,18);
+  pa("acabados","Punto sanitario de agua o desagüe","punto",12,60,20,25);
+  /* Avances de ejemplo */
+  oSetAvanceEtapa(E.excavacion,100); oSetAvanceEtapa(E.cimentacion,70);
+  oSetAvanceEtapa(E.estructura,30); oSetAvanceEtapa(E.mamposteria,0); oSetAvanceEtapa(E.acabados,0);
+  /* Mampostería subcontratada a precio cerrado (materiales los pone el contratista) */
+  E.mamposteria.modalidad="subcontrato";
+  E.mamposteria.subcontrato={nombre:"Maestro de obra de ejemplo", cedula:"0900000001", telefono:"593900000001", monto:3400,
+    incluyeMateriales:false, retencionPct:5, plazoDias:18, fechaFirma:oSumarDias(hoy,-10), estado:"firmado",
+    alcance:"Muros de bloque, tarrajeo, filos y enlucido de cielo raso de la casa.", nota:"Contrato de ejemplo.", formaPago:""};
+  var r0=oResumenObra(obra, []);
+  var anticipo=oR2(r0.total*0.60);
+  obra.ingresos.push({id:oId("in"), fecha:oSumarDias(hoy,-38), monto:anticipo, tipo:"anticipo", etapaId:"", metodo:"transferencia", nota:"Anticipo 60 % a la firma del contrato (ejemplo)."});
+  obra.ingresos.push({id:oId("in"), fecha:oSumarDias(hoy,-12), monto:4000, tipo:"planilla", etapaId:E.cimentacion.id, metodo:"transferencia", nota:"Planilla de avance de cimentación (ejemplo)."});
+  obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-35), monto:250, tipo:"material", etapaId:E.excavacion.id, proveedor:"Ferretería de ejemplo", nota:"Herramienta y consumibles de excavación."});
+  obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-33), monto:520, tipo:"mano_obra", etapaId:E.excavacion.id, proveedor:"Cuadrilla de ejemplo", nota:"Excavación y relleno."});
+  obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-30), monto:2100, tipo:"material", etapaId:E.cimentacion.id, proveedor:"Ferretería de ejemplo", nota:"Cemento, arena, piedra y acero."});
+  obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-26), monto:500, tipo:"mano_obra", etapaId:E.cimentacion.id, proveedor:"Cuadrilla de ejemplo", nota:"Armado y vaciado de cimentación."});
+  obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-20), monto:3100, tipo:"material", etapaId:E.estructura.id, proveedor:"Ferretería de ejemplo", nota:"Acero, cemento y bloque aligerante para estructura."});
+  obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-10), monto:1000, tipo:"subcontrato", etapaId:E.mamposteria.id, proveedor:"Maestro de obra de ejemplo", nota:"Anticipo al subcontratista de mampostería."});
+  obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-9), monto:500, tipo:"material", etapaId:E.mamposteria.id, proveedor:"Ferretería de ejemplo", nota:"Bloque y mortero para iniciar mampostería."});
+  obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-37), monto:250, tipo:"permiso", etapaId:"", proveedor:"Municipio (ejemplo)", nota:"Tasa de permisos de construcción."});
+  return obra;
+}
+
+
+/* ---------- Contratos (texto listo para imprimir) ---------- */
+function oClausula(titulo, texto){ return "<div class=\"cl\"><b class=\"ct\">"+oEsc(titulo)+"</b>"+texto+"</div>"; }
+function oCabeceraDoc(empresa, logoHTML, titulo, subtitulo){
+  empresa=empresa||{};
+  var contacto = empresa.tel ? ("WhatsApp: +"+oEsc(empresa.tel)) : oEsc(empresa.mail||"");
+  return "<div class=\"ph\"><div class=\"lg\">"+(logoHTML||"")+"<div><div class=\"nm\">"+oEsc(String(empresa.nombre||"MI CASA SOLUCIONES").toUpperCase())+"</div><div class=\"lm\">"+oEsc(empresa.lema||"")+"</div></div></div><div class=\"cx\"><b>"+oEsc(titulo||"")+"</b><br>"+oEsc(subtitulo||"")+(empresa.ruc? "<br>RUC: "+oEsc(empresa.ruc):"")+(contacto? "<br>"+contacto:"")+"</div></div>";
+}
+function oContratoClienteHTML(obra, empresa, logoHTML, res, op){
+  obra=obra||{}; empresa=empresa||{}; res=res||oResumenObra(obra, []); op=op||{};
+  var cl=obra.cliente||{}, c=obra.contrato||{};
+  var numero=c.numero||"S/N", ciudad=c.ciudad||"La Libertad", fecha=c.fecha||oHoyISO();
+  var ruc=empresa.ruc||"_______________", dom=empresa.dir||"_______________";
+  var telEmp=empresa.tel?("+ "+oEsc(empresa.tel)):"_______________";
+  var nombreEmp=empresa.nombre||"MI CASA SOLUCIONES";
+  var garantia=(empresa.garantia===undefined?12:empresa.garantia);
+  var filas="", i;
+  (obra.etapas||[]).forEach(function(et,idx){
+    var e=res.etapas[idx]||{};
+    filas+="<tr><td class=\"c\">"+(idx+1)+"</td><td><b>"+oEsc(et.nombre)+"</b><br><span style=\"font-size:8.5px;color:#555\">"+oEsc(et.descripcion||"")+"</span></td><td class=\"n\">"+oDinero(e.valor||0)+"</td><td class=\"c\">"+(et.fechaInicio?oFechaLatina(et.fechaInicio):"—")+"</td><td class=\"c\">"+(et.fechaFin?oFechaLatina(et.fechaFin):"—")+"</td></tr>";
+  });
+  if(!filas) filas="<tr><td colspan=\"5\">Sin etapas definidas.</td></tr>";
+  var totales = "<tr><td colspan=\"2\" class=\"n\"><b>Subtotal</b></td><td class=\"n\"><b>"+oDinero(res.subtotal)+"</b></td><td colspan=\"2\"></td></tr>";
+  if(res.descuento>0) totales+="<tr><td colspan=\"2\" class=\"n\">Descuento</td><td class=\"n\">-"+oDinero(res.descuento)+"</td><td colspan=\"2\"></td></tr>";
+  totales+="<tr><td colspan=\"2\" class=\"n\">Subtotal neto</td><td class=\"n\">"+oDinero(res.neto)+"</td><td colspan=\"2\"></td></tr>";
+  totales+="<tr><td colspan=\"2\" class=\"n\">IVA "+oNum(obra.ivaPct)+" %</td><td class=\"n\">"+oDinero(res.iva)+"</td><td colspan=\"2\"></td></tr>";
+  totales+="<tr><td colspan=\"2\" class=\"n\"><b>TOTAL DEL CONTRATO</b></td><td class=\"n\"><b>"+oDinero(res.total)+"</b></td><td colspan=\"2\"></td></tr>";
+  var notaria=c.notaria||"______________________", notario=c.notario||"______________________", protocolo=c.protocolo||"__________";
+  var clausulaNotaria;
+  if(c.firmado){
+    clausulaNotaria="Las partes suscribieron el presente contrato con firmas autenticadas ante "+oEsc(notaria)+", a cargo del notario "+oEsc(notario)+", y fue protocolizado con el número "+oEsc(protocolo)+" de fecha "+oFechaLatina(fecha)+". Forman parte de este contrato el presupuesto por etapas, el cronograma y las especificaciones que se adjuntan como anexos.";
+  } else {
+    clausulaNotaria="Las partes declaran que suscribirán el presente contrato con firmas autenticadas ante notario. La autenticación se realizará ante la "+oEsc(notaria)+", a cargo del notario "+oEsc(notario)+", y se protocolizará con el número "+oEsc(protocolo)+". Mientras no conste la autenticación, este documento servirá como acuerdo de voluntades y presupuesto aprobado por las partes.";
+  }
+  var C=[];
+  C.push(oCabeceraDoc(empresa, logoHTML, "CONTRATO N.º "+numero, "Fecha: "+oFechaLatina(fecha)));
+  C.push("<h1>CONTRATO DE OBRA POR ETAPAS A PRECIO CERRADO</h1>");
+  C.push("<div class=\"sub\">"+oEsc(obra.nombre||"Obra")+" · "+oEsc(ciudad)+", "+oFechaLarga(fecha)+"</div>");
+  C.push("<p><b>CONTRATISTA:</b> "+oEsc(nombreEmp)+", RUC "+oEsc(ruc)+", domicilio en "+oEsc(dom)+", teléfono/WhatsApp "+telEmp+".</p>");
+  C.push("<p><b>CLIENTE:</b> "+oEsc(cl.nombre||"_______________")+", cédula/RUC "+oEsc(cl.cedula||"_______________")+", domicilio en "+oEsc(cl.direccion||obra.ubicacion||"_______________")+", teléfono "+oEsc(cl.telefono||"_______________")+(cl.email? ", correo "+oEsc(cl.email):"")+".</p>");
+  C.push("<p>Las partes, libre y voluntariamente, convienen en celebrar el presente contrato de obra, que se regirá por las siguientes cláusulas:</p>");
+  C.push(oClausula("PRIMERA.- OBJETO.", "El CONTRATISTA se obliga a ejecutar la obra <b>"+oEsc(obra.nombre||"")+"</b>"+((obra.m2||0)>0? (" de aproximadamente "+oNum(obra.m2)+" m²"):"")+", ubicada en "+oEsc(obra.ubicacion||"_______________")+", conforme al presupuesto por etapas y a las especificaciones que forman parte de este contrato. El CLIENTE se obliga a pagar el precio en la forma pactada."));
+  C.push(oClausula("SEGUNDA.- VALOR.", "El valor total del contrato es de <b>"+oDinero(res.total)+"</b> (incluido el IVA de "+oNum(obra.ivaPct)+" %, equivalente a "+oDinero(res.iva)+"), que corresponde a un subtotal de "+oDinero(res.subtotal)+(res.descuento>0? (", menos un descuento de "+oDinero(res.descuento)):"")+". El precio comprende materiales, mano de obra, herramientas, gestión y la garantía indicada en este contrato, según el detalle del presupuesto por etapas."));
+  C.push(oClausula("TERCERA.- FORMA DE PAGO.", "El CLIENTE pagará un anticipo del "+oPct(obra.anticipoPct)+" equivalente a <b>"+oDinero(res.anticipo)+"</b> a la firma de este contrato, que se destinará a la compra de materiales y al inicio de los trabajos. El saldo se pagará contra actas de avance por etapa, dentro de los tres (3) días siguientes a la presentación de cada acta, y el saldo final contra la suscripción del acta de entrega. Los pagos se acreditarán en la cuenta que indique el CONTRATISTA."));
+  C.push(oClausula("CUARTA.- PLAZO.", ((oNum(obra.plazoDias)>0)? ("El plazo total estimado de ejecución es de "+oNum(obra.plazoDias)+" días calendario, contados desde la fecha de inicio acordada ("+oFechaLatina(obra.fechaInicio||fecha)+") y el cumplimiento del anticipo. ") : "El plazo de ejecución se fijará en el cronograma por etapas que las partes suscriban. ")+"Cada etapa tendrá el plazo que consta en el presupuesto. Los atrasos imputables al CLIENTE (falta de acceso, de agua, de energía, de permisos o de pagos) ampliarán el plazo en forma proporcional."));
+  C.push(oClausula("QUINTA.- ETAPAS INDEPENDIENTES.", "La obra se divide en las etapas que constan en el presupuesto adjunto (entre ellas excavación, cimentación, estructura, mampostería y acabados). Cada etapa tiene valor propio y se ejecuta, avanza y liquida de manera independiente mediante su respectiva acta. Un atraso, sobrecosto o defecto de una etapa se corrige y soporta dentro de esa etapa, sin afectar la economía de las demás, sin perjuicio de la responsabilidad del CONTRATISTA frente al CLIENTE por el resultado final de la obra."));
+  C.push(oClausula("SEXTA.- IMPREVISTOS.", "Se reconoce un fondo de imprevistos de hasta el <b>"+oPct(obra.imprevistoPct)+"</b> del valor neto del contrato, equivalente a <b>"+oDinero(res.imprevistos)+"</b>. Este fondo solo podrá utilizarse para causas sobrevinientes, ajenas al control del CONTRATISTA y no imputables a su culpa o negligencia, tales como cambios imprevistos del suelo, disposiciones municipales posteriores o alzas extraordinarias debidamente documentadas. Su uso requiere autorización previa y escrita del CLIENTE. El fondo de imprevistos no cubre errores, retrabajos, omisiones ni incumplimientos del CONTRATISTA. Todo trabajo adicional distinto será cotizado y aprobado por escrito antes de ejecutarse."));
+  C.push(oClausula("SÉPTIMA.- SUBCONTRATACIÓN POR ETAPAS A PRECIO CERRADO.", "El CONTRATISTA podrá contratar una o varias etapas con subcontratistas a precio cerrado, bajo su propia cuenta y riesgo, sin que ello lo libere de su responsabilidad frente al CLIENTE. El CLIENTE acepta esta modalidad de organización de la obra. Las relaciones laborales con el personal y los subcontratistas son de exclusiva responsabilidad del CONTRATISTA."));
+  C.push(oClausula("OCTAVA.- OBLIGACIONES DEL CLIENTE.", "El CLIENTE se obliga a: (a) entregar el área y permitir el acceso del personal y de los materiales; (b) facilitar agua y energía eléctrica para la obra; (c) tramitar y pagar los permisos, aprobaciones y tasas municipales que le correspondan; (d) pagar puntualmente los valores pactados; y (e) abstenerse de contratar directamente a los trabajadores o subcontratistas del CONTRATISTA sin su autorización escrita."));
+  C.push(oClausula("NOVENA.- OBLIGACIONES DEL CONTRATISTA.", "El CONTRATISTA se obliga a ejecutar la obra con calidad, conforme a las especificaciones, a la normativa ecuatoriana de construcción aplicable y a las buenas prácticas del oficio; a mantener limpia y ordenada el área; a usar personal y herramientas adecuados; y a informar al CLIENTE del avance mediante actas por etapa e informes con fotografías."));
+  C.push(oClausula("DÉCIMA.- GARANTÍA.", "El CONTRATISTA garantiza la mano de obra por "+garantia+" meses contados desde la suscripción del acta de entrega final. La garantía no cubre el mal uso, la falta de mantenimiento, las intervenciones de terceros, los daños por fuerza mayor ni los materiales suministrados por el CLIENTE. Los materiales adquiridos por el CONTRATISTA se rigen por la garantía de su proveedor."));
+  C.push(oClausula("DÉCIMA PRIMERA.- RECEPCIÓN Y ENTREGA.", "Cada etapa se recibirá mediante acta de avance suscrita por las partes o sus representantes. La obra se recibirá mediante acta de entrega final, en la que constarán las observaciones y el plazo para corregirlas. El saldo final se pagará contra la suscripción del acta de entrega, una vez corregidas las observaciones."));
+  C.push(oClausula("DÉCIMA SEGUNDA.- TERMINACIÓN.", "El contrato puede terminar por mutuo acuerdo, por cumplimiento de su objeto o por incumplimiento grave de una de las partes, declarado por escrito. Si el CLIENTE termina el contrato sin causa imputable al CONTRATISTA, pagará las etapas ejecutadas, los materiales adquiridos y los costos irreversibles debidamente acreditados."));
+  C.push(oClausula("DÉCIMA TERCERA.- FIRMAS AUTENTICADAS ANTE NOTARIO.", clausulaNotaria));
+  C.push(oClausula("DÉCIMA CUARTA.- LEY APLICABLE Y CONTROVERSIAS.", "Este contrato se rige por la ley ecuatoriana. Las partes procurarán resolver de buena fe cualquier controversia; si no lo logran, podrán someterla a mediación o a los jueces competentes del domicilio de la obra, sin perjuicio de las acciones que la ley permite."));
+  C.push("<h2 class=\"st\">PRESUPUESTO POR ETAPAS (ANEXO 1)</h2>");
+  C.push("<table><thead><tr><th class=\"c\">#</th><th>Etapa y alcance</th><th class=\"n\">Valor (USD)</th><th class=\"c\">Inicio</th><th class=\"c\">Fin</th></tr></thead><tbody>"+filas+"</tbody><tfoot>"+totales+"</tfoot></table>");
+  C.push("<p class=\"tc\">El presupuesto detallado por partidas, con cantidades y precios unitarios, se adjunta como anexo y forma parte de este contrato. Los valores están expresados en dólares de los Estados Unidos de América.</p>");
+  C.push("<div class=\"notaria\"><b>AUTENTICACIÓN NOTARIAL</b><br>Notaría: "+oEsc(notaria)+" · Notario: "+oEsc(notario)+" · Protocolo N.º: "+oEsc(protocolo)+" · Fecha: "+oFechaLatina(fecha)+"<div class=\"firmas\"><div>Notario<br>Firma y sello</div><div>CLIENTE<br>"+oEsc(cl.nombre||"")+"<br>CI: "+oEsc(cl.cedula||"")+"</div><div>CONTRATISTA<br>"+oEsc(nombreEmp)+"<br>RUC: "+oEsc(empresa.ruc||"")+"</div></div></div>");
+  C.push("<div class=\"firmas\"><div>CONTRATISTA<br>"+oEsc(nombreEmp)+"<br>RUC: "+oEsc(empresa.ruc||"____________")+"<br>Firma</div><div>CLIENTE<br>"+oEsc(cl.nombre||"____________")+"<br>CI/RUC: "+oEsc(cl.cedula||"____________")+"<br>Firma</div></div>");
+  C.push("<p class=\"avisoLegal\">Modelo orientativo generado por Mi Casa Obras. Antes de firmar, revise el texto con su abogado y confirme los datos en la notaría. La autenticación de firmas se realiza ante notario. Los datos de notaría, notario y protocolo deben coincidir con la certificación notarial.</p>");
+  return "<div class=\"doc\">"+C.join("")+"</div>";
+}
+function oContratoSubHTML(obra, etapa, empresa, logoHTML){
+  obra=obra||{}; etapa=etapa||{}; empresa=empresa||{};
+  var sub=etapa.subcontrato||{}; if(etapa.modalidad!=="subcontrato") return "<div class=\"doc\"><p>Esta etapa no tiene subcontratista asignado.</p></div>";
+  var cl=obra.cliente||{}, c=obra.contrato||{};
+  var fecha=sub.fechaFirma||oHoyISO(), ciudad=c.ciudad||"La Libertad";
+  var nombreEmp=empresa.nombre||"MI CASA SOLUCIONES", ruc=empresa.ruc||"_______________";
+  var monto=oNum(sub.monto), ret=oR2(monto*oNum(sub.retencionPct)/100);
+  var garantia=(empresa.garantia===undefined?12:empresa.garantia);
+  var filas=""; (etapa.partidas||[]).forEach(function(p,idx){
+    filas+="<tr><td class=\"c\">"+(idx+1)+"</td><td>"+oEsc(p.descripcion)+"</td><td class=\"c\">"+oEsc(p.unidad)+"</td><td class=\"n\">"+oNum(p.cantidad)+"</td></tr>";
+  });
+  if(!filas) filas="<tr><td colspan=\"4\">El alcance se describe en la cláusula segunda y en el anexo de especificaciones.</td></tr>";
+  var num="SC-"+String(obra.codigo||"OBRA").replace(/[^A-Za-z0-9-]/g,"")+"-"+String(etapa.clave||"ETAPA").toUpperCase();
+  var C=[];
+  C.push(oCabeceraDoc(empresa, logoHTML, "SUBCONTRATO N.º "+num, "Fecha: "+oFechaLatina(fecha)));
+  C.push("<h1>CONTRATO DE SUBCONTRATO A PRECIO CERRADO</h1>");
+  C.push("<div class=\"sub\">Obra: "+oEsc(obra.nombre||"")+" · Etapa: "+oEsc(etapa.nombre||"")+" · "+oEsc(ciudad)+", "+oFechaLarga(fecha)+"</div>");
+  C.push("<p><b>CONTRATISTA:</b> "+oEsc(nombreEmp)+", RUC "+oEsc(ruc)+", domicilio en "+oEsc(empresa.dir||"_______________")+", teléfono/WhatsApp "+oEsc(empresa.tel?("+ "+empresa.tel):"_______________")+".</p>");
+  C.push("<p><b>SUBCONTRATISTA:</b> "+oEsc(sub.nombre||"_______________")+", cédula/RUC "+oEsc(sub.cedula||"_______________")+", teléfono "+oEsc(sub.telefono||"_______________")+".</p>");
+  C.push("<p>Las partes convienen en celebrar el presente contrato de subcontrato de obra, sujeto a las siguientes cláusulas:</p>");
+  C.push(oClausula("PRIMERA.- OBJETO.", "El SUBCONTRATISTA se obliga a ejecutar la etapa <b>"+oEsc(etapa.nombre||"")+"</b> de la obra <b>"+oEsc(obra.nombre||"")+"</b>, ubicada en "+oEsc(obra.ubicacion||"_______________")+", bajo la dirección y coordinación del CONTRATISTA, conforme al alcance y a las especificaciones de este contrato."));
+  C.push(oClausula("SEGUNDA.- ALCANCE.", "La etapa comprende las siguientes partidas y cantidades:"+(sub.alcance? (" <i>"+oEsc(sub.alcance)+"</i>"):"")+"<table><thead><tr><th class=\"c\">#</th><th>Partida</th><th class=\"c\">Unidad</th><th class=\"n\">Cantidad</th></tr></thead><tbody>"+filas+"</tbody></table>"+(sub.incluyeMateriales? "Los materiales de esta etapa serán suministrados por el SUBCONTRATISTA dentro del precio cerrado." : "Los materiales de esta etapa serán suministrados por el CONTRATISTA; el SUBCONTRATISTA aporta la mano de obra, herramientas y consumibles.")));
+  C.push(oClausula("TERCERA.- PRECIO CERRADO.", "El precio de la etapa es cerrado y único: <b>"+oDinero(monto)+"</b> ("+(sub.incluyeMateriales? "incluidos los materiales":"sin incluir los materiales que suministra el CONTRATISTA")+"). No es un precio por metro cuadrado, por hora ni sujeto a reajuste. El SUBCONTRATISTA asume los costos de su mano de obra, herramientas, desperdicios, retrabajos y rendimiento. No podrá cobrar valores adicionales salvo trabajos adicionales ordenados por escrito por el CONTRATISTA antes de ejecutarse."));
+  C.push(oClausula("CUARTA.- FORMA DE PAGO Y RETENCIÓN.", "El CONTRATISTA pagará contra cortes de avance verificados en obra, según la forma de pago acordada"+(sub.formaPago? (": "+oEsc(sub.formaPago)):"")+". Se retendrá el <b>"+oPct(sub.retencionPct)+"</b> del precio cerrado, equivalente a <b>"+oDinero(ret)+"</b>, en calidad de garantía; este valor se devolverá una vez suscrita el acta de recepción de la etapa y vencido el plazo de garantía de la obra. El SUBCONTRATISTA presentará su cédula, RUC si corresponde y datos de su cuenta para los pagos."));
+  C.push(oClausula("QUINTA.- PLAZO.", ((oNum(sub.plazoDias)>0)? ("El plazo para ejecutar la etapa es de "+oNum(sub.plazoDias)+" días, contados desde la fecha en que el CONTRATISTA entregue el frente de trabajo y los materiales que le correspondan. "):"El plazo se fijará de común acuerdo en el cronograma de la obra. ")+"Los atrasos imputables al CONTRATISTA o al CLIENTE ampliarán el plazo en forma proporcional."));
+  C.push(oClausula("SEXTA.- OBLIGACIONES DEL SUBCONTRATISTA.", "El SUBCONTRATISTA se obliga a: (a) ejecutar el trabajo con calidad, conforme a las especificaciones y a la normativa ecuatoriana aplicable; (b) responder por su personal, afiliarlo al IESS cuando corresponda y cumplir las normas de seguridad y salud en el trabajo; (c) usar sus herramientas y consumibles; (d) mantener limpio el frente de trabajo; y (e) no contratar ni recibir órdenes directas del CLIENTE sin conocimiento del CONTRATISTA."));
+  C.push(oClausula("SÉPTIMA.- IMPREVISTOS Y ADICIONALES.", "El precio cerrado incluye los riesgos propios de la ejecución de la etapa. No habrá reajustes por rendimiento, desperdicios, errores, retrabajos o variaciones de precios de los materiales cuando estos hayan sido asumidos por el SUBCONTRATISTA. Los imprevistos técnicos que afecten el alcance solo se atenderán mediante orden escrita de trabajo adicional, con precio acordado previamente, suscrita por ambas partes."));
+  C.push(oClausula("OCTAVA.- GARANTÍA.", "El SUBCONTRATISTA garantiza su trabajo por "+garantia+" meses, igual que el plazo de garantía de la obra frente al CLIENTE, contados desde el acta de recepción de la etapa. Corregirá sin costo los defectos atribuibles a su ejecución. La garantía no cubre el mal uso, las intervenciones de terceros ni los materiales suministrados por el CONTRATISTA cuando el defecto provenga de ellos."));
+  C.push(oClausula("NOVENA.- TERMINACIÓN E INCUMPLIMIENTO.", "Si el SUBCONTRATISTA abandona la obra, retrasa injustificadamente la etapa o ejecuta con defectos que no corrige, el CONTRATISTA podrá dar por terminado el subcontrato y contratar la ejecución con otro prestador, a costa del SUBCONTRATISTA, sin perjuicio de la retención y de las acciones legales. Si el CONTRATISTA retrasa los pagos acordados, el SUBCONTRATISTA podrá suspender la etapa previa notificación escrita."));
+  C.push(oClausula("DÉCIMA.- FIRMAS.", "Las partes declaran que este documento contiene todo lo acordado sobre la etapa y lo suscriben en dos ejemplares del mismo tenor. Sus firmas podrán ser autenticadas ante notario si las partes lo consideran necesario. Las comunicaciones y órdenes de trabajo se harán por escrito, incluyendo mensajes de WhatsApp dirigidos a los números registrados en este contrato."));
+  C.push("<div class=\"firmas\"><div>CONTRATISTA<br>"+oEsc(nombreEmp)+"<br>RUC: "+oEsc(empresa.ruc||"____________")+"<br>Firma</div><div>SUBCONTRATISTA<br>"+oEsc(sub.nombre||"____________")+"<br>CI/RUC: "+oEsc(sub.cedula||"____________")+"<br>Firma</div></div>");
+  C.push("<p class=\"avisoLegal\">Modelo orientativo generado por Mi Casa Obras. Revise el texto con su abogado antes de firmar. Verifique que el alcance, el precio cerrado, la forma de pago y la retención coincidan con lo acordado con el subcontratista.</p>");
+  return "<div class=\"doc\">"+C.join("")+"</div>";
+}
+
+/* ---------- Acta de entrega final ---------- */
+function oActaEntregaHTML(obra, empresa, logoHTML, res){
+  obra=obra||{}; empresa=empresa||{}; res=res||oResumenObra(obra, []);
+  var e=obra.entrega||oEntregaVacia({}); var cl=obra.cliente||{}, c=obra.contrato||{};
+  var fecha=e.fecha||oHoyISO(), ciudad=c.ciudad||"La Libertad";
+  var nombreEmp=empresa.nombre||"MI CASA SOLUCIONES";
+  var garantia=(empresa.garantia===undefined?12:empresa.garantia);
+  var filas="";
+  (obra.etapas||[]).forEach(function(et,idx){
+    var x=res.etapas[idx]||{};
+    var estado=(oNum(x.avance)>=100? "Recibida" : "Con pendientes ("+oPct(x.avance)+")");
+    filas+="<tr><td class=\"c\">"+(idx+1)+"</td><td><b>"+oEsc(et.nombre)+"</b></td><td class=\"n\">"+oDinero(x.valor||0)+"</td><td class=\"c\">"+oPct(x.avance||0)+"</td><td>"+estado+"</td></tr>";
+  });
+  if(!filas) filas="<tr><td colspan=\"5\">Sin etapas definidas.</td></tr>";
+  var obs=e.observaciones||"Sin observaciones pendientes.";
+  var H=[];
+  H.push(oCabeceraDoc(empresa, logoHTML, "ACTA DE ENTREGA", "Fecha: "+oFechaLatina(fecha)));
+  H.push("<h1>ACTA DE ENTREGA FINAL DE OBRA</h1>");
+  H.push("<div class=\"sub\">"+oEsc(obra.nombre||"Obra")+" · "+oEsc(ciudad)+", "+oFechaLarga(fecha)+"</div>");
+  H.push("<p><b>CONTRATISTA:</b> "+oEsc(nombreEmp)+", RUC "+oEsc(empresa.ruc||"_______________")+", domicilio en "+oEsc(empresa.dir||"_______________")+", teléfono/WhatsApp "+oEsc(empresa.tel?("+ "+empresa.tel):"_______________")+".</p>");
+  H.push("<p><b>CLIENTE:</b> "+oEsc(cl.nombre||"_______________")+", cédula/RUC "+oEsc(cl.cedula||"_______________")+", domicilio en "+oEsc(cl.direccion||obra.ubicacion||"_______________")+", teléfono "+oEsc(cl.telefono||"_______________")+".</p>");
+  H.push("<p>Las partes, en cumplimiento del contrato"+(c.numero? (" N.º "+oEsc(c.numero)):"")+(c.fecha? (" de fecha "+oFechaLatina(c.fecha)):"")+", hacen constar la entrega y recepción de la obra <b>"+oEsc(obra.nombre||"")+"</b>, ubicada en "+oEsc(obra.ubicacion||"_______________")+", en los términos que siguen:</p>");
+  H.push("<div class=\"cl\"><b class=\"ct\">PRIMERA.- OBRA ENTREGADA.</b> El CONTRATISTA entrega la obra ejecutada conforme al contrato y a sus anexos. El detalle de las etapas y su avance final es el siguiente:</div>");
+  H.push("<table><thead><tr><th class=\"c\">#</th><th>Etapa</th><th class=\"n\">Valor (USD)</th><th class=\"c\">Avance final</th><th>Estado de recepción</th></tr></thead><tbody>"+filas+"</tbody><tfoot><tr><td colspan=\"2\">TOTAL DE LAS ETAPAS (sin IVA)</td><td class=\"n\">"+oDinero(res.subtotal)+"</td><td colspan=\"2\"></td></tr></tfoot></table>");
+  H.push("<div class=\"kk\"><div><span>Valor del contrato (con IVA)</span><b>"+oDinero(res.total)+"</b></div><div><span>Pagado por el cliente</span><b>"+oDinero(res.cobrado)+"</b></div><div><span>Saldo por cobrar</span><b>"+oDinero(res.porCobrar)+"</b></div><div><span>Avance final</span><b>"+oPct(res.avance)+"</b></div></div>");
+  H.push("<div class=\"cl\"><b class=\"ct\">SEGUNDA.- RECEPCIÓN.</b> El CLIENTE declara haber recibido la obra y sus etapas en el estado indicado, y se compromete a pagar el saldo pendiente de "+oDinero(res.porCobrar)+" en la forma pactada. Las observaciones y trabajos pendientes se detallan a continuación y deberán ser atendidos por el CONTRATISTA en el plazo que las partes acuerden.</div>");
+  H.push("<h2 class=\"st\">OBSERVACIONES Y PENDIENTES</h2><div class=\"notas\">"+oEsc(obs)+"</div>");
+  H.push("<div class=\"cl\"><b class=\"ct\">TERCERA.- GARANTÍA.</b> El CONTRATISTA garantiza la mano de obra por "+garantia+" meses contados desde el "+oFechaLarga(fecha)+". La garantía no cubre el mal uso, la falta de mantenimiento, las intervenciones de terceros, los daños por fuerza mayor ni los materiales suministrados por el CLIENTE. Los materiales adquiridos por el CONTRATISTA se rigen por la garantía de su proveedor.</div>");
+  H.push("<div class=\"cl\"><b class=\"ct\">CUARTA.- FIRMAS.</b> Las partes suscriben la presente acta en dos ejemplares del mismo tenor, en "+oEsc(ciudad)+", el "+oFechaLarga(fecha)+". La firma del CLIENTE hace constar la recepción de la obra; la del CONTRATISTA, la entrega.</div>");
+  H.push("<div class=\"firmas\"><div>ENTREGA<br><b>"+oEsc(nombreEmp)+"</b><br>RUC: "+oEsc(empresa.ruc||"____________")+"<br>Firma</div><div>RECIBE<br><b>"+oEsc(cl.nombre||"____________")+(e.recibidoPor? ("<br>"+oEsc(e.recibidoPor)):"")+"</b><br>CI/RUC: "+oEsc(cl.cedula||"____________")+"<br>Firma</div></div>");
+  H.push("<p class=\"avisoLegal\">Acta generada con Mi Casa Obras. Revise el texto con su abogado antes de firmar. La autenticación de firmas ante notario es opcional y, si las partes la desean, se hará constar en la notaría correspondiente.</p>");
+  return "<div class=\"doc\">"+H.join("")+"</div>";
+}
+
+//==ENGINE-END==
+</script>
+
+<script>
+/* =====================================================================
+   INTERFAZ (se completa más abajo)
+   ===================================================================== */
+/* =====================================================================
+   INTERFAZ
+   ===================================================================== */
+const PLATE_D = "M 79.09375 132.964844 C 64.039062 132.964844 51.832031 145.171875 51.832031 160.226562 L 51.832031 214.75 C 51.832031 229.804688 64.039062 242.007812 79.09375 242.007812 L 133.617188 242.007812 C 148.671875 242.007812 160.878906 229.804688 160.878906 214.75 L 160.878906 160.226562 C 160.878906 145.171875 148.671875 132.964844 133.617188 132.964844 Z M 79.09375 132.964844";
+const CHECK_D = "M 152.566406 171.191406 L 110.160156 140.382812 C 107.867188 138.71875 104.703125 138.734375 102.460938 140.425781 L 60.113281 171.191406 C 57.214844 173.300781 56.566406 177.375 58.667969 180.273438 C 59.6875 181.683594 61.195312 182.609375 62.914062 182.882812 C 64.628906 183.152344 66.347656 182.742188 67.753906 181.722656 L 71.042969 179.332031 L 71.042969 221.601562 C 71.042969 224.6875 73.554688 227.199219 76.640625 227.199219 L 93.195312 227.199219 L 105.445312 236.003906 C 105.710938 236.195312 106.027344 236.292969 106.339844 236.292969 C 106.652344 236.292969 106.96875 236.195312 107.234375 236.003906 L 119.484375 227.199219 L 136.035156 227.199219 C 139.125 227.199219 141.636719 224.6875 141.636719 221.601562 L 141.636719 179.332031 L 144.925781 181.722656 C 146.046875 182.535156 147.367188 182.964844 148.730469 182.964844 C 149.074219 182.964844 149.421875 182.9375 149.765625 182.882812 C 151.484375 182.609375 152.992188 181.683594 154.011719 180.273438 C 156.113281 177.375 155.464844 173.300781 152.566406 171.191406 Z M 94.660156 217.859375 C 90.6875 215.003906 88.671875 211.078125 88.671875 206.183594 L 88.671875 188.996094 C 101.9375 181.839844 110.742188 181.839844 124.007812 188.996094 L 124.007812 206.183594 C 124.007812 211.078125 121.992188 215.003906 118.019531 217.859375 L 106.339844 226.253906 Z M 138.566406 221.601562 C 138.566406 222.996094 137.429688 224.132812 136.035156 224.132812 L 123.71875 224.132812 C 129.429688 219.695312 132.445312 213.511719 132.445312 206.183594 L 132.445312 184.976562 C 132.445312 184.433594 132.160156 183.933594 131.695312 183.65625 C 121.796875 177.785156 113.976562 175.167969 106.339844 175.167969 C 98.703125 175.167969 90.882812 177.785156 80.984375 183.65625 C 80.519531 183.933594 80.234375 184.433594 80.234375 184.976562 L 80.234375 206.183594 C 80.234375 213.511719 83.246094 219.699219 88.957031 224.132812 L 76.640625 224.132812 C 75.246094 224.132812 74.113281 222.996094 74.113281 221.601562 L 74.113281 177.101562 L 106.339844 153.6875 L 138.566406 177.101562 Z M 119.546875 197.945312 L 105.164062 212.328125 C 104.308594 213.183594 103.164062 213.652344 101.972656 213.652344 C 101.839844 213.652344 101.707031 213.648438 101.570312 213.636719 C 100.25 213.519531 99.054688 212.835938 98.285156 211.761719 L 92.113281 203.992188 C 91.363281 203.046875 91.023438 201.867188 91.160156 200.667969 C 91.296875 199.472656 91.894531 198.398438 92.839844 197.648438 C 93.78125 196.894531 94.960938 196.558594 96.160156 196.695312 C 97.359375 196.832031 98.433594 197.425781 99.183594 198.371094 L 102.347656 202.355469 L 113.152344 191.550781 C 114.914062 189.789062 117.78125 189.789062 119.546875 191.550781 C 121.308594 193.316406 121.308594 196.183594 119.546875 197.945312 Z M 119.546875 197.945312";
+function logoSVG(w, plate, check){
+  return '<svg width="'+w+'" height="'+w+'" viewBox="47 128 119 119" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+       + '<path d="'+PLATE_D+'" fill="'+plate+'"/><path d="'+CHECK_D+'" fill="'+check+'"/></svg>';
+}
+function $(id){ return document.getElementById(id); }
+
+var EMPRESA_DEF_G = {
+  nombre:"Mi Casa Soluciones", lema:"Soluciones integrales para tu hogar", ruc:"",
+  tel:"593963303081", mail:"nelsonojedablog@gmail.com", dir:"La Libertad – Salinas, Santa Elena, Ecuador",
+  banco:"", garantia:12, gestion:10
+};
+var LS = {
+  get:function(k,d){ try{ var v=localStorage.getItem("mcs_"+k); return v? JSON.parse(v) : d; }catch(e){ return d; } },
+  set:function(k,v){ localStorage.setItem("mcs_"+k, JSON.stringify(v)); }
+};
+
+var LBL_ESTADO = {cotizada:"Cotizada", contratada:"Contratada", en_ejecucion:"En ejecución", entregada:"Entregada", pausada:"Pausada"};
+var LBL_ING = {anticipo:"Anticipo", planilla:"Planilla de avance", saldo:"Saldo final", imprevisto:"Imprevisto aprobado", otro:"Otro ingreso"};
+var LBL_GAS = {material:"Materiales", mano_obra:"Mano de obra", subcontrato:"Subcontratista", herramienta:"Herramienta / alquiler", transporte:"Transporte", permiso:"Permisos y tasas", imprevisto:"Imprevisto", otro:"Otro gasto"};
+var LBL_MET = {transferencia:"Transferencia", efectivo:"Efectivo", cheque:"Cheque", otro:"Otro"};
+var UNIDADES = ["m2","m3","m","kg","unidad","punto","global","servicio","hora","jornal","mes"];
+
+function normalizarDB(d){
+  d = (d && typeof d==="object") ? d : {};
+  if(!Array.isArray(d.obras)) d.obras=[];
+  if(!Array.isArray(d.informes)) d.informes=[];
+  if(!Array.isArray(d.transferencias)) d.transferencias=[];
+  d.config = d.config || {};
+  if(d.config.imprevistoPct===undefined) d.config.imprevistoPct=5;
+  if(d.config.retencionSubPct===undefined) d.config.retencionSubPct=5;
+  if(d.contadorObra===undefined) d.contadorObra=0;
+  if(d.contadorInforme===undefined) d.contadorInforme=0;
+  d.obras.forEach(function(o){
+    o.id=o.id||oId("ob"); o.cliente=o.cliente||{}; o.ingresos=o.ingresos||[]; o.gastos=o.gastos||[]; o.etapas=o.etapas||[];
+    o.contrato=Object.assign(oContratoVacio({}), o.contrato||{});
+    o.entrega=Object.assign(oEntregaVacia({}), o.entrega||{});
+    if(o.ivaPct===undefined) o.ivaPct=15; if(o.imprevistoPct===undefined) o.imprevistoPct=5;
+    if(o.descuento===undefined) o.descuento=0; if(o.anticipoPct===undefined) o.anticipoPct=0;
+    o.estado = LBL_ESTADO[o.estado]? o.estado : "contratada";
+    o.etapas.forEach(function(et){
+      et.id=et.id||oId("et"); et.partidas=et.partidas||[]; et.modalidad=et.modalidad||"propia";
+      et.subcontrato=Object.assign(oSubcontratoVacio(), et.subcontrato||{});
+      if(et.avanceManual===undefined) et.avanceManual=0;
+      et.partidas.forEach(function(p){ p.id=p.id||oId("pa"); p.avance=oNum(p.avance); p.cantidad=oNum(p.cantidad);
+        p.precio=oNum(p.precio); p.costoMaterial=oNum(p.costoMaterial); p.costoManoObra=oNum(p.costoManoObra); });
+    });
+  });
+  return d;
+}
+
+var DB = normalizarDB(LS.get("obras", null));
+var empresa = Object.assign({}, EMPRESA_DEF_G, LS.get("empresa", null) || {});
+var OBRA_ID = null, OBRA_TAB = "resumen", INF_EDIT = null, COTS_EXTRA = [];
+
+function aviso(msg,tipo){
+  var t = tipo==="err"?"err":(tipo==="ok"?"ok":"warn");
+  var el = $("aviso"); if(!el) return;
+  el.innerHTML = '<div class="'+t+'">'+msg+'</div>';
+  if(t!=="err") setTimeout(function(){ if($("aviso")) $("aviso").innerHTML=""; }, 6000);
+}
+function guardarDB(){
+  try{ localStorage.setItem("mcs_obras", JSON.stringify(DB)); return true; }
+  catch(e){ aviso("No se pudo guardar: el almacenamiento del teléfono está lleno. Exporta tu respaldo y borra fotos o informes antiguos.","err"); return false; }
+}
+function getObra(id){ var l=DB.obras.filter(function(o){ return o.id===id; }); return l.length? l[0] : null; }
+function obraActual(){ return getObra(OBRA_ID); }
+function etapaDeObra(o,id){ var l=(o&&o.etapas||[]).filter(function(e){ return e.id===id; }); return l.length? l[0] : null; }
+function nombreObra(id){ var o=getObra(id); return o? (o.nombre||"Obra") : "otra obra"; }
+function num(lbl,val,cls){ return '<div class="num"><span>'+lbl+'</span><b'+(cls? ' class="'+cls+'"':"")+'>'+val+'</b></div>'; }
+function kpi(lbl,val,cls){ return '<div class="kpi"><span>'+lbl+'</span><b'+(cls? ' class="'+cls+'"':"")+'>'+val+'</b></div>'; }
+function estadoPill(e){
+  var cls = e==="entregada"?"verde":(e==="en_ejecucion"?"ambar":(e==="pausada"?"rojo":""));
+  return '<span class="pill '+cls+'">'+oEsc(LBL_ESTADO[e]||e||"")+'</span>';
+}
+function verRango(el,id){ var t=document.getElementById(id); if(t) t.textContent = String(el.value).replace(".",",")+" %"; }
+function alertasHTML(lista){
+  var h=""; (lista||[]).forEach(function(a){ h+='<div class="alerta '+(a.nivel==="rojo"?"rojo":(a.nivel==="verde"?"verde":"ambar"))+'">'+oEsc(a.texto)+'</div>'; });
+  return h;
+}
+
+/* ---------- Navegación principal ---------- */
+function mostrarVista(v){
+  var vs=document.querySelectorAll(".view"); for(var i=0;i<vs.length;i++) vs[i].classList.remove("on");
+  var el=document.getElementById(v); if(el) el.classList.add("on");
+  var tb = (v==="v-informes" || v==="v-inedit")? "tb-informes" : (v==="v-ajustes"? "tb-ajustes" : "tb-cartera");
+  ["tb-cartera","tb-informes","tb-ajustes"].forEach(function(id){ var b=document.getElementById(id); if(b) b.classList.toggle("on", id===tb); });
+  window.scrollTo(0,0);
+}
+function irCartera(){ OBRA_ID=null; OBRA_TAB="resumen"; pintarCartera(); mostrarVista("v-cartera"); }
+function irInformes(){ pintarInformes(); mostrarVista("v-informes"); }
+function irAjustes(){ pintarAjustes(); mostrarVista("v-ajustes"); }
+function abrirObra(id){
+  var o=getObra(id); if(!o){ aviso("No encontré esa obra.","err"); return; }
+  OBRA_ID=id; OBRA_TAB="resumen"; pintarObra(); mostrarVista("v-obra");
+}
+function tabObra(t){ OBRA_TAB=t; pintarObra(); }
+
+/* ---------- Cartera de obras ---------- */
+function pintarCartera(){
+  var r=oResumenCartera(DB.obras, DB.transferencias);
+  var h="";
+  h+='<div class="card"><div class="row" style="align-items:flex-start">'
+    +'<div style="flex:1;min-width:190px"><div class="small" style="font-weight:800;letter-spacing:.6px">CARTERA DE OBRAS</div><h1 style="margin:2px 0 0">Tu dinero y tus obras, claros</h1></div>'
+    +'<button class="btn ambar" style="flex:0 0 auto" onclick="abrirNuevaObra()">+ Nueva obra</button></div>';
+  if(DB.obras.length){
+    h+='<div class="kpis">'
+      +kpi("Obras activas", r.activas+(r.entregadas? ' <span style="font-size:11px;font-weight:600;color:var(--gris)">+ '+r.entregadas+' entregada(s)</span>':""))
+      +kpi("Contratos (con IVA)", oDinero(r.valor))
+      +kpi("Cobrado", oDinero(r.cobrado))
+      +kpi("Gastado", oDinero(r.gastado))
+      +kpi("Caja total", oDinero(r.caja), r.caja<-0.5?"neg":"pos")
+      +kpi("Por cobrar", oDinero(r.porCobrar))
+      +kpi("Utilidad proyectada", oDinero(r.utilidadProyectada), r.utilidadProyectada<0?"neg":"")
+      +kpi("Avance de la cartera", oPct(r.avancePonderado))
+      +'</div>';
+    h+='<div class="row acciones" style="margin-top:12px"><button class="btn gris sm" onclick="abrirImportarCotizacion()">📄 Importar cotización</button><button class="btn gris sm" onclick="cargarDemo()">🏠 Cargar ejemplo</button></div>';
+  }
+  h+='</div>';
+  if(r.enRiesgo.length){
+    h+='<div class="alerta rojo"><b>Dinero cruzado:</b> '+r.enRiesgo.length+' obra(s) están usando '+oDinero(r.dineroCruzado)+' de la caja de otras obras ('+r.enRiesgo.map(function(x){ return oEsc(x.nombre)+": "+oDinero(x.faltante); }).join(" · ")+'). Regístralo como transferencia entre obras o cobra al cliente para dejarlo claro.</div>';
+  }
+  if(r.sinCostos>0){
+    h+='<div class="alerta ambar">'+r.sinCostos+' obra(s) no tienen costo presupuestado cargado: su utilidad no es confiable hasta que cargues los costos de las partidas.</div>';
+  }
+  if(!DB.obras.length){
+    h+='<div class="card"><h2>Empieza por una obra</h2>'
+      +'<p class="hint" style="margin-top:0">Una obra nace de una cotización guardada en el Cotizador. La aplicación reparte las partidas en las cinco etapas (excavación, cimentación, estructura, mampostería y acabados) y desde ahí controlas avance, fotos, dinero, contratos y el informe de cada viernes.</p>'
+      +'<button class="btn ambar full" style="margin-top:8px" onclick="abrirImportarCotizacion()">📄 Crear obra desde una cotización</button>'
+      +'<button class="btn gris full" style="margin-top:8px" onclick="formObraManual()">✏️ Crear obra manual</button>'
+      +'<button class="btn gris full" style="margin-top:8px" onclick="cargarDemo()">🏠 Ver una obra de ejemplo</button>'
+      +'<p class="hint">¿No tienes cotizaciones guardadas todavía? Abre el Cotizador y guarda una; luego vuelve aquí. Si la cotización está en otro teléfono, sube el archivo de respaldo del Cotizador.</p></div>';
+  } else {
+    h+='<h2 style="margin:16px 0 8px">Obras</h2>';
+    var lista=DB.obras.slice().sort(function(a,b){
+      var ea=a.estado==="entregada"?1:0, eb=b.estado==="entregada"?1:0; if(ea!==eb) return ea-eb;
+      return String(b.fechaInicio||"").localeCompare(String(a.fechaInicio||""));
+    });
+    lista.forEach(function(o){
+      var res=oResumenObra(o, DB.transferencias), al=oAlertasObra(o, DB.transferencias);
+      var rojo=al.some(function(a){ return a.nivel==="rojo"; });
+      h+='<div class="obra" onclick="abrirObra(\''+o.id+'\')">'
+        +'<div class="obra-h"><div style="min-width:0"><div class="nm">'+oEsc(o.nombre||"Obra sin nombre")+'</div>'
+        +'<div class="small">'+oEsc(o.codigo||"")+(o.codigo?" · ":"")+oEsc((o.cliente&&o.cliente.nombre)||"sin cliente")+(o.ubicacion? " · "+oEsc(o.ubicacion):"")+'</div></div>'
+        +'<div style="text-align:right">'+estadoPill(o.estado)+((o.origen&&o.origen.demo)?' <span class="pill ambar">ejemplo</span>':"")+'</div></div>'
+        +'<div class="bar'+(res.avance>=100?" verde":"")+'"><i style="width:'+oClamp(res.avance,0,100)+'%"></i></div>'
+        +'<div class="small">Avance '+oPct(res.avance)+(o.m2? " · "+oNum(o.m2)+" m²":"")+'</div>'
+        +'<div class="nums">'
+        +num("Contrato", oDinero(res.total))
+        +num("Cobrado", oDinero(res.cobrado))
+        +num("Gastado", oDinero(res.gastado))
+        +num("Caja", oDinero(res.caja), res.caja<-0.5?"neg":"pos")
+        +num("Por cobrar", oDinero(res.porCobrar))
+        +num("Utilidad proyectada", oDinero(res.utilidadProyectada), res.utilidadProyectada<0?"neg":"")
+        +'</div>';
+      if(al.length) h+='<div class="small" style="color:'+(rojo?"var(--rojo)":"#8A5E00")+';font-weight:700">⚠ '+al.length+' aviso'+(al.length>1?"s":"")+'</div>';
+      h+='</div>';
+    });
+  }
+  h+='<div class="small" style="text-align:center;padding:4px 0 14px;line-height:1.6">Los datos viven solo en este dispositivo. Respalda en <b>Datos</b> cada semana.</div>';
+  $("cartera").innerHTML=h;
+}
+
+/* ---------- Ficha de una obra ---------- */
+function pintarObra(){
+  var o=obraActual(); if(!o){ irCartera(); return; }
+  var res=oResumenObra(o, DB.transferencias);
+  var tabs=[["resumen","Resumen"],["etapas","Etapas"],["dinero","Dinero"],["contratos","Contratos"],["informes","Informes"]];
+  var tb=""; tabs.forEach(function(t){ tb+='<button class="'+(OBRA_TAB===t[0]?"on":"")+'" onclick="tabObra(\''+t[0]+'\')">'+t[1]+'</button>'; });
+  var h='<button class="btn gris sm" style="margin-bottom:8px" onclick="irCartera()">‹ Cartera</button>'
+    +'<div class="card"><div class="row" style="align-items:flex-start"><div style="flex:1;min-width:0">'
+    +'<div class="small">'+oEsc(o.codigo||"")+(o.tipo? " · "+oEsc(o.tipo):"")+'</div><h1 style="margin:2px 0 4px">'+oEsc(o.nombre||"Obra sin nombre")+'</h1>'
+    +'<div class="small">'+oEsc((o.cliente&&o.cliente.nombre)||"Sin cliente")+(o.ubicacion? " · "+oEsc(o.ubicacion):"")+'</div></div>'
+    +'<div>'+estadoPill(o.estado)+((o.origen&&o.origen.demo)?' <span class="pill ambar">ejemplo</span>':"")+'</div></div>'
+    +'<div class="bar'+(res.avance>=100?" verde":"")+'" style="margin-top:10px"><i style="width:'+oClamp(res.avance,0,100)+'%"></i></div>'
+    +'<div class="row" style="justify-content:space-between;gap:8px"><span class="small">Avance general <b>'+oPct(res.avance)+'</b></span><span class="small">Contrato (con IVA) <b>'+oDinero(res.total)+'</b></span></div>'
+    +'<div class="row acciones" style="margin-top:10px"><button class="btn gris sm" onclick="abrirEditarObra()">✏️ Editar obra</button><button class="btn gris sm" onclick="abrirEditarContrato()">📄 Firma y notaría</button></div></div>'
+    +'<div class="otabs">'+tb+'</div><div id="obra_tab"></div>';
+  $("obra").innerHTML=h;
+  var body="";
+  if(OBRA_TAB==="etapas") body=pintarEtapasHTML(o);
+  else if(OBRA_TAB==="dinero") body=pintarDineroHTML(o);
+  else if(OBRA_TAB==="contratos") body=pintarContratosHTML(o);
+  else if(OBRA_TAB==="informes") body=pintarInformesObraHTML(o);
+  else body=tabResumenHTML(o);
+  $("obra_tab").innerHTML=body;
+}
+function tabResumenHTML(o){
+  var res=oResumenObra(o, DB.transferencias), al=oAlertasObra(o, DB.transferencias);
+  var h=alertasHTML(al);
+  h+='<div class="card"><h2>Resumen financiero</h2><div class="kpis">'
+    +kpi("Contrato (con IVA)", oDinero(res.total))
+    +kpi("Cobrado", oDinero(res.cobrado))
+    +kpi("Caja de la obra", oDinero(res.caja), res.caja<-0.5?"neg":"pos")
+    +kpi("Utilidad proyectada", oDinero(res.utilidadProyectada), res.utilidadProyectada<0?"neg":"")
+    +kpi("Por cobrar", oDinero(res.porCobrar))
+    +kpi("Gastado real", oDinero(res.gastado))
+    +kpi("Costo presupuestado", oDinero(res.costoPresupuestado))
+    +kpi("Utilidad a la fecha", oDinero(res.utilidadEjecutada), res.utilidadEjecutada<0?"neg":"")
+    +'</div>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn verde sm" onclick="abrirIngreso()">+ Ingreso</button><button class="btn sm" onclick="abrirGasto()">+ Gasto</button><button class="btn ambar sm" onclick="abrirEditorInforme(OBRA_ID)">📸 Informe del viernes</button></div>'
+    +'<p class="hint">La utilidad proyectada descuenta del valor sin IVA el costo presupuestado más los sobrecostos ya gastados y los gastos generales. La utilidad a la fecha compara lo ejecutado con lo gastado.</p></div>';
+  h+='<div class="card"><h3>Avance por etapa</h3>';
+  (o.etapas||[]).forEach(function(et,i){
+    var e=res.etapas[i];
+    h+='<div class="mini-et" onclick="tabObra(\'etapas\')"><span class="mn">'+oEsc(et.icono||"")+' '+oEsc(et.nombre)+'</span><div class="bar'+(e.avance>=100?" verde":"")+'"><i style="width:'+oClamp(e.avance,0,100)+'%"></i></div><b style="flex:0 0 48px;text-align:right">'+oPct(e.avance)+'</b></div>';
+  });
+  h+='</div>';
+  h+='<div class="card"><h3>Ficha de la obra</h3><div class="small" style="line-height:1.85">'
+    +'<b>Cliente:</b> '+oEsc(o.cliente.nombre||"—")+'<br>'
+    +'<b>Teléfono:</b> '+oEsc(o.cliente.telefono||"—")+'<br>'
+    +'<b>Ubicación:</b> '+oEsc(o.ubicacion||"—")+(o.m2? " · "+oNum(o.m2)+" m²":"")+'<br>'
+    +'<b>Inicio:</b> '+(o.fechaInicio?oFechaLatina(o.fechaInicio):"—")+(o.plazoDias? " · Plazo: "+oNum(o.plazoDias)+" días":"")+'<br>'
+    +'<b>Origen:</b> '+((o.origen&&o.origen.numero)? "Cotización "+oEsc(o.origen.numero)+(o.origen.fecha? " del "+oFechaLatina(o.origen.fecha):"") : ((o.origen&&o.origen.demo)? "Obra de ejemplo" : "Obra manual"))+'<br>'
+    +'<b>Anticipo pactado:</b> '+oPct(o.anticipoPct)+' ('+oDinero(res.anticipo)+') · <b>Imprevistos:</b> '+oPct(o.imprevistoPct)+' ('+oDinero(res.imprevistos)+')<br>'
+    +'<b>Contrato:</b> '+((o.contrato&&o.contrato.firmado)? "Firmado ante notario ("+oEsc(o.contrato.notaria||"notaría")+")" : "Pendiente de firma ante notario")
+    +'</div></div>';
+  return h;
+}
+
+/* ---------- Etapas ---------- */
+function pintarEtapasHTML(o){
+  var res=oResumenObra(o, DB.transferencias);
+  var h='<div class="row acciones" style="margin-bottom:10px"><button class="btn ambar sm" onclick="abrirNuevaEtapa()">+ Agregar etapa</button><button class="btn gris sm" onclick="abrirEditorInforme(OBRA_ID)">📸 Informe del viernes</button></div>';
+  if(!(o.etapas||[]).length) h+='<div class="card"><div class="empty">Esta obra no tiene etapas. Agrega una para empezar.</div></div>';
+  (o.etapas||[]).forEach(function(et,idx){
+    var e=res.etapas[idx], av=e.avance, sub=et.modalidad==="subcontrato";
+    var estado = av>=100? "Cerrada" : (av>0? "En curso" : "Pendiente");
+    var pillCls = av>=100? "verde" : (av>0? "ambar" : "");
+    var barCls = ((e.costoPresupuesto>0 && e.gasto>e.costoPresupuesto+0.5) || (sub && e.subMonto>0 && e.subPagado>e.subMonto+0.5))? " rojo" : (av>=100? " verde" : "");
+    h+='<div class="et">'
+      +'<div class="et-h"><span class="etico">'+oEsc(et.icono||"🔨")+'</span><div style="flex:1;min-width:0"><div class="et-tit">'+oEsc(et.nombre)+(sub? ' <span class="pill carbon">subcontratada</span>':"")+'</div><div class="small">'+oEsc(et.descripcion||"")+'</div></div><span class="pill '+pillCls+'">'+estado+'</span></div>'
+      +'<div class="row" style="align-items:center;gap:10px;margin-top:8px"><input class="rango" type="range" min="0" max="100" step="1" value="'+oClamp(av,0,100)+'" aria-label="Avance de '+oEsc(et.nombre)+'" oninput="verRango(this,\'pct_'+et.id+'\')" onchange="cambiarAvance(\''+et.id+'\',this.value)"><b id="pct_'+et.id+'" style="flex:0 0 58px;text-align:right">'+oPct(av)+'</b></div>'
+      +'<div class="bar'+barCls+'"><i style="width:'+oClamp(av,0,100)+'%"></i></div>'
+      +'<div class="nums">'
+      +num("Valor etapa", oDinero(e.valor))
+      +num("Costo presup.", oDinero(e.costoPresupuesto))
+      +num("Gastado real", oDinero(e.gasto), (e.costoPresupuesto>0 && e.gasto>e.costoPresupuesto+0.5)?"neg":"")
+      +num("Ejecutado", oDinero(e.ejecutado))
+      +num("Cobrado imputado", oDinero(e.cobrado))
+      +num("Utilidad a la fecha", oDinero(e.utilidad), e.utilidad<0?"neg":"")
+      +'</div>'
+      +'<div class="small">Utilidad presupuestada de la etapa: <b class="'+(e.utilidadPresupuestada<0?"neg":"")+'">'+oDinero(e.utilidadPresupuestada)+'</b> ('+oPct(e.margenPct)+')</div>';
+    if(sub){
+      h+='<div class="subbox"><b>Subcontratista:</b> '+oEsc(et.subcontrato.nombre||"por definir")+' · <b>Precio cerrado:</b> '+oDinero(et.subcontrato.monto)+'<br>Pagado: '+oDinero(e.subPagado)+' · Saldo: '+oDinero(e.subSaldo)+' · Retención: '+oDinero(e.subRetencion)+(e.subMonto>0 && e.subPagado>e.subMonto+0.5? ' <span class="pill rojo">pagaste más que el precio cerrado</span>':"")+'</div>';
+    }
+    h+='<div class="row acciones" style="margin-top:8px">'
+      +'<button class="btn gris sm" onclick="abrirPartidas(\''+et.id+'\')">🧾 Partidas ('+(et.partidas||[]).length+')</button>'
+      +'<button class="btn gris sm" onclick="abrirSubcontrato(\''+et.id+'\')">👷 '+(sub?"Subcontrato":"Asignar subcontratista")+'</button>'
+      +'<button class="btn gris sm" onclick="abrirEditarEtapa(\''+et.id+'\')">✏️ Editar etapa</button>'
+      +'</div></div>';
+  });
+  return h;
+}
+function cambiarAvance(etapaId,val){
+  var o=obraActual(); if(!o) return; var et=etapaDeObra(o,etapaId); if(!et) return;
+  oSetAvanceEtapa(et, val); guardarDB(); pintarObra();
+}
+
+/* ---------- Ventanas y utilidades de formulario ---------- */
+function abrirModal(html){ $("sheet").innerHTML=html; $("mask").classList.add("on"); var sh=$("sheet"); if(sh) sh.scrollTop=0; }
+function cerrarModal(){ $("mask").classList.remove("on"); }
+function val(id){ var e=document.getElementById(id); return e? String(e.value||"").trim() : ""; }
+function numVal(id){ return oNum(val(id)); }
+function totalCotizacion(cot){
+  var sub=0; (cot.items||[]).forEach(function(it){ sub+=oNum(it.cantidad)*oNum(it.precio); });
+  var neto=Math.max(0, sub-oNum(cot.descuento)); return oR2(neto*(1+oNum(cot.iva)/100));
+}
+function leerCotizaciones(){
+  var locales=LS.get("cotizaciones", []); if(!Array.isArray(locales)) locales=[];
+  var extra=Array.isArray(COTS_EXTRA)? COTS_EXTRA : [];
+  var vistos={}, out=[];
+  locales.concat(extra).forEach(function(c){ if(c && c.id && !vistos[c.id]){ vistos[c.id]=true; out.push(c); } });
+  return out;
+}
+
+/* ---------- Nueva obra ---------- */
+function abrirNuevaObra(){
+  abrirModal('<h2>Nueva obra</h2><p class="hint" style="margin-top:0">Elige de dónde nace la obra. Lo recomendable es partir de una cotización guardada en el Cotizador: así el presupuesto ya viene con cantidades y precios.</p>'
+    +'<button class="btn ambar full" style="margin-top:10px" onclick="abrirImportarCotizacion()">📄 Desde una cotización guardada</button>'
+    +'<button class="btn gris full" style="margin-top:8px" onclick="formObraManual()">✏️ Crear obra manual (sin cotización)</button>'
+    +'<button class="btn gris full" style="margin-top:8px" onclick="cargarDemo()">🏠 Cargar obra de ejemplo</button>'
+    +'<button class="btn gris full" style="margin-top:8px" onclick="cerrarModal()">Cancelar</button>');
+}
+function abrirImportarCotizacion(){
+  var cots=leerCotizaciones();
+  var h='<h2>Importar cotización</h2><p class="hint" style="margin-top:0">La app crea las cinco etapas y ubica cada partida en la suya (excavación, cimentación, estructura, mampostería y acabados). Revisa y ajusta después.</p>';
+  if(!cots.length){
+    h+='<div class="empty">No hay cotizaciones guardadas en este dispositivo.<br>Guarda una en el Cotizador y vuelve aquí. Si la tienes en otro teléfono, sube su archivo de respaldo.</div>';
+  } else {
+    h+='<div class="list">';
+    cots.slice().reverse().forEach(function(c){
+      var cl=c.cliente||{};
+      h+='<div class="li" onclick="elegirCotizacion(\''+c.id+'\')"><div style="min-width:0"><div class="d">'+oEsc(c.numero||"Cotización")+' · '+oEsc(cl.nombre||"sin cliente")+'</div><div class="c">'+oFechaLatina(c.fecha)+' · '+((c.items||[]).length)+' partida(s)'+(cl.direccion? ' · '+oEsc(cl.direccion):"")+'</div></div><div class="p">'+oDinero(totalCotizacion(c))+'</div></div>';
+    });
+    h+='</div>';
+  }
+  h+='<label>¿La cotización está en otro teléfono o en un respaldo?</label><input type="file" id="f_cot" accept=".json,application/json" onchange="leerRespaldoCotizador(event)">'
+    +'<p class="hint">Sube el archivo que genera el botón “Respaldar datos” del Cotizador. Solo se leen las cotizaciones: tus datos actuales no se reemplazan.</p>'
+    +'<button class="btn gris full" style="margin-top:10px" onclick="cerrarModal()">Cerrar</button>';
+  abrirModal(h);
+}
+function leerRespaldoCotizador(ev){
+  var f=ev.target.files && ev.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(Array.isArray(d.obras) && !Array.isArray(d.cotizaciones)){ aviso("Ese archivo es un respaldo de Obra. Impórtalo desde la pestaña Datos → Importar respaldo.","warn"); return; }
+      var cots=Array.isArray(d.cotizaciones)? d.cotizaciones : (Array.isArray(d)? d : null);
+      if(!cots){ aviso("El archivo no tiene cotizaciones del Cotizador.","err"); return; }
+      var existentes=leerCotizaciones(), n=0;
+      cots.forEach(function(c){ if(c && c.id && !existentes.some(function(x){ return x.id===c.id; })){ COTS_EXTRA.push(c); existentes.push(c); n++; } });
+      aviso(n? ("Se agregaron "+n+" cotización(es) del archivo para importar.") : "Las cotizaciones de ese archivo ya estaban disponibles.","ok");
+      abrirImportarCotizacion();
+    }catch(e){ aviso("No pude leer el archivo. Revisa que sea el respaldo JSON del Cotizador.","err"); }
+  };
+  r.readAsText(f);
+}
+function elegirCotizacion(id){
+  var cot=leerCotizaciones().filter(function(c){ return c.id===id; })[0];
+  if(!cot){ aviso("No encontré esa cotización.","err"); return; }
+  var existente=DB.obras.filter(function(o){ return o.origen && o.origen.cotizacionId===id; })[0];
+  if(existente){
+    if(confirm("Esta cotización ya tiene la obra \""+existente.nombre+"\". ¿Abrirla?")){ cerrarModal(); abrirObra(existente.id); }
+    return;
+  }
+  abrirOpcionesCotizacion(cot);
+}
+function abrirOpcionesCotizacion(cot){
+  var cl=cot.cliente||{};
+  abrirModal('<h2>Crear obra desde '+oEsc(cot.numero||"la cotización")+'</h2>'
+    +'<p class="hint" style="margin-top:0">Cliente: '+oEsc(cl.nombre||"—")+' · Total con IVA: '+oDinero(totalCotizacion(cot))+' · '+((cot.items||[]).length)+' partida(s)</p>'
+    +'<label>Nombre de la obra</label><input id="ic_nombre" value="'+oEsc("Casa de "+(cl.nombre||"cliente"))+'">'
+    +'<div class="row"><div><label>Ubicación</label><input id="ic_ubi" value="'+oEsc(cl.direccion||"")+'"></div><div><label>Área (m²)</label><input id="ic_m2" type="number" step="1" min="0" value="0"></div></div>'
+    +'<div class="row"><div><label>Fecha de inicio</label><input id="ic_fecha" type="date" value="'+oHoyISO()+'"></div><div><label>Gestión para separar costos (%)</label><input id="ic_gestion" type="number" step="1" min="0" max="50" value="'+oNum(empresa.gestion===undefined?10:empresa.gestion)+'"></div></div>'
+    +'<p class="hint">Del precio de cada partida se separan los materiales y la mano de obra con tu porcentaje de gestión (el resto es tu gestión y utilidad). Después puedes corregir el costo de cada partida. Si no conoces tu porcentaje, deja 10 %.</p>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="abrirImportarCotizacion()">‹ Volver</button><button class="btn ambar" onclick="crearObraDesdeCotizacion(\''+cot.id+'\')">Crear obra</button></div>');
+}
+function crearObraDesdeCotizacion(id){
+  var cot=leerCotizaciones().filter(function(c){ return c.id===id; })[0]; if(!cot){ aviso("No encontré esa cotización.","err"); return; }
+  var nombre=val("ic_nombre"); if(!nombre){ aviso("Escribe el nombre de la obra.","err"); return; }
+  var obra=oObraDesdeCotizacion(cot,{ codigo:oSiguienteCodigoObra(DB.obras), nombre:nombre, ubicacion:val("ic_ubi"), m2:numVal("ic_m2"),
+    fechaInicio:val("ic_fecha")||oHoyISO(), gestionPct:numVal("ic_gestion"), imprevistoPct:DB.config.imprevistoPct, retencionSubPct:DB.config.retencionSubPct });
+  obra.etapas.forEach(function(et){ et.subcontrato.retencionPct=DB.config.retencionSubPct; });
+  DB.obras.push(obra); DB.contadorObra++;
+  if(!guardarDB()){ DB.obras.pop(); return; }
+  cerrarModal(); aviso("Obra creada desde la cotización. Revisa las etapas y completa los costos que hagan falta.","ok"); abrirObra(obra.id);
+}
+function formObraManual(){
+  abrirModal('<h2>Obra manual</h2><p class="hint" style="margin-top:0">Para cuando todavía no tienes una cotización en el Cotizador. Se crean las cinco etapas vacías y luego agregas las partidas o el valor de cada etapa.</p>'
+    +'<label>Nombre de la obra *</label><input id="om_nombre" placeholder="Ej.: Casa de 120 m² — Familia Pérez">'
+    +'<div class="row"><div><label>Cliente *</label><input id="om_cliente"></div><div><label>Teléfono</label><input id="om_tel" inputmode="tel"></div></div>'
+    +'<div class="row"><div><label>Ubicación</label><input id="om_ubi" placeholder="La Libertad, Santa Elena"></div><div><label>Área (m²)</label><input id="om_m2" type="number" min="0" step="1" value="0"></div></div>'
+    +'<div class="row"><div><label>Tipo</label><select id="om_tipo"><option>Vivienda</option><option>Remodelación</option><option>Ampliación</option><option>Local comercial</option><option>Obra civil</option><option>Otra</option></select></div><div><label>Fecha de inicio</label><input id="om_fecha" type="date" value="'+oHoyISO()+'"></div></div>'
+    +'<div class="row"><div><label>IVA (%)</label><select id="om_iva"><option value="15">15 %</option><option value="0">0 %</option></select></div><div><label>Anticipo (%)</label><input id="om_ant" type="number" min="0" max="100" step="5" value="50"></div></div>'
+    +'<div class="row"><div><label>Imprevistos (%)</label><input id="om_imp" type="number" min="0" max="50" step="1" value="'+oNum(DB.config.imprevistoPct)+'"></div><div><label>Retención a subcontratistas (%)</label><input id="om_ret" type="number" min="0" max="30" step="1" value="'+oNum(DB.config.retencionSubPct)+'"></div></div>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="abrirNuevaObra()">‹ Volver</button><button class="btn ambar" onclick="guardarObraManual()">Crear obra</button></div>');
+}
+function guardarObraManual(){
+  var nombre=val("om_nombre"), cliente=val("om_cliente");
+  if(!nombre){ aviso("Escribe el nombre de la obra.","err"); return; }
+  if(!cliente){ aviso("Escribe el nombre del cliente.","err"); return; }
+  var obra=oNuevaObra({ codigo:oSiguienteCodigoObra(DB.obras), nombre:nombre,
+    cliente:{nombre:cliente, telefono:val("om_tel")}, ubicacion:val("om_ubi"), m2:numVal("om_m2"), tipo:val("om_tipo")||"Vivienda",
+    fechaInicio:val("om_fecha")||oHoyISO(), estado:"contratada", ivaPct:numVal("om_iva"), anticipoPct:numVal("om_ant"),
+    imprevistoPct:numVal("om_imp"), retencionSubPct:numVal("om_ret") });
+  obra.etapas.forEach(function(et){ et.subcontrato.retencionPct=numVal("om_ret"); });
+  DB.obras.push(obra); DB.contadorObra++; if(!guardarDB()){ DB.obras.pop(); return; }
+  cerrarModal(); aviso("Obra creada. Agrega las partidas o el valor de cada etapa en la pestaña Etapas.","ok"); abrirObra(obra.id);
+}
+
+/* ---------- Editar y borrar obra ---------- */
+function opcionesSelect(lista, labels, actual){
+  var h=""; lista.forEach(function(v){ h+='<option value="'+oEsc(v)+'"'+(String(v)===String(actual)? " selected":"")+'>'+oEsc(labels[v]||v)+'</option>'; }); return h;
+}
+function abrirEditarObra(){
+  var o=obraActual(); if(!o) return;
+  var ivaOpts=(oNum(o.ivaPct)===15 || oNum(o.ivaPct)===0)? "": '<option value="'+oNum(o.ivaPct)+'" selected>'+oNum(o.ivaPct)+' %</option>';
+  abrirModal('<h2>Editar obra</h2>'
+    +'<label>Nombre</label><input id="eo_nombre" value="'+oEsc(o.nombre||"")+'">'
+    +'<div class="row"><div><label>Cliente</label><input id="eo_cliente" value="'+oEsc(o.cliente.nombre||"")+'"></div><div><label>Cédula / RUC</label><input id="eo_cedula" value="'+oEsc(o.cliente.cedula||"")+'"></div></div>'
+    +'<div class="row"><div><label>Teléfono</label><input id="eo_tel" value="'+oEsc(o.cliente.telefono||"")+'"></div><div><label>Correo</label><input id="eo_email" value="'+oEsc(o.cliente.email||"")+'"></div></div>'
+    +'<label>Ubicación</label><input id="eo_ubi" value="'+oEsc(o.ubicacion||"")+'">'
+    +'<div class="row"><div><label>Área (m²)</label><input id="eo_m2" type="number" min="0" step="1" value="'+oNum(o.m2)+'"></div><div><label>Tipo</label><input id="eo_tipo" value="'+oEsc(o.tipo||"")+'"></div></div>'
+    +'<div class="row"><div><label>Fecha de inicio</label><input id="eo_fecha" type="date" value="'+oEsc(o.fechaInicio||"")+'"></div><div><label>Plazo (días)</label><input id="eo_plazo" type="number" min="0" step="1" value="'+oNum(o.plazoDias)+'"></div></div>'
+    +'<div class="row"><div><label>Estado</label><select id="eo_estado">'+opcionesSelect(OBRA_ESTADOS, LBL_ESTADO, o.estado)+'</select></div><div><label>IVA (%)</label><select id="eo_iva"><option value="15"'+(oNum(o.ivaPct)===15?" selected":"")+'>15 %</option><option value="0"'+(oNum(o.ivaPct)===0?" selected":"")+'>0 %</option>'+ivaOpts+'</select></div></div>'
+    +'<div class="row"><div><label>Descuento (USD)</label><input id="eo_desc" type="number" step="0.01" min="0" value="'+oNum(o.descuento)+'"></div><div><label>Anticipo (%)</label><input id="eo_ant" type="number" step="5" min="0" max="100" value="'+oNum(o.anticipoPct)+'"></div><div><label>Imprevistos (%)</label><input id="eo_imp" type="number" step="1" min="0" max="50" value="'+oNum(o.imprevistoPct)+'"></div></div>'
+    +'<p class="hint">El valor del contrato (con IVA) se calcula con las partidas de las etapas, el descuento y el IVA.</p>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn ambar" onclick="guardarEditarObra()">Guardar</button></div>'
+    +'<button class="btn rojo full" style="margin-top:10px" onclick="borrarObra()">Borrar esta obra</button>');
+}
+function guardarEditarObra(){
+  var o=obraActual(); if(!o) return; var nombre=val("eo_nombre");
+  if(!nombre){ aviso("El nombre de la obra no puede quedar vacío.","err"); return; }
+  o.nombre=nombre; o.cliente.nombre=val("eo_cliente"); o.cliente.cedula=val("eo_cedula"); o.cliente.telefono=val("eo_tel"); o.cliente.email=val("eo_email");
+  o.ubicacion=val("eo_ubi"); o.m2=numVal("eo_m2"); o.tipo=val("eo_tipo"); o.fechaInicio=val("eo_fecha"); o.plazoDias=numVal("eo_plazo");
+  o.estado=val("eo_estado")||o.estado; o.ivaPct=numVal("eo_iva"); o.descuento=numVal("eo_desc"); o.anticipoPct=numVal("eo_ant"); o.imprevistoPct=numVal("eo_imp");
+  if(!guardarDB()) return; cerrarModal(); aviso("Obra actualizada.","ok"); pintarObra();
+}
+function borrarObra(){
+  var o=obraActual(); if(!o) return;
+  var infs=DB.informes.filter(function(i){ return i.obraId===o.id; }).length;
+  var trans=DB.transferencias.filter(function(t){ return t.desde===o.id || t.hacia===o.id; }).length;
+  if(!confirm("¿Borrar la obra \""+o.nombre+"\"? Se borrarán también "+infs+" informe(s) y "+trans+" transferencia(s) relacionadas. No se puede deshacer.")) return;
+  DB.obras=DB.obras.filter(function(x){ return x.id!==o.id; });
+  DB.informes=DB.informes.filter(function(i){ return i.obraId!==o.id; });
+  DB.transferencias=DB.transferencias.filter(function(t){ return t.desde!==o.id && t.hacia!==o.id; });
+  guardarDB(); cerrarModal(); irCartera(); aviso("Obra borrada.","ok");
+}
+
+/* ---------- Obra de ejemplo ---------- */
+function cargarDemo(){
+  cerrarModal();
+  var existente=DB.obras.filter(function(o){ return o.origen && o.origen.demo; })[0];
+  if(existente){ abrirObra(existente.id); aviso("Ya tienes la obra de ejemplo cargada; la abrí por ti.","ok"); return; }
+  var obra=oObraDemo(oSiguienteCodigoObra(DB.obras), oHoyISO());
+  var inf=oCrearInforme(obra,{ fecha:oViernesDe(oHoyISO()),
+    notas:"Semana de ejemplo: se terminó la excavación y avanzó la cimentación. Se compraron materiales para la estructura.",
+    proximaSemana:"Continuar la estructura y recibir el anticipo de mampostería.",
+    observaciones:"Obra de ejemplo para conocer los informes, el dinero y los contratos. Puedes borrarla cuando quieras.",
+    version:"cliente" }, DB.transferencias, oSiguienteNumeroInforme(DB.informes, oAnioDe(oHoyISO())), null);
+  DB.obras.push(obra); DB.informes.push(inf); DB.contadorObra++; DB.contadorInforme++;
+  if(!guardarDB()){ DB.obras.pop(); DB.informes.pop(); return; }
+  aviso("Cargué una obra de ejemplo. Puedes borrarla desde Editar obra.","ok");
+  abrirObra(obra.id);
+}
+function importarCotizacionPorId(id){
+  var cot=leerCotizaciones().filter(function(c){ return c.id===id; })[0];
+  if(!cot){ aviso("No encontré esa cotización en este dispositivo. Usa “Importar cotización” y sube el respaldo del Cotizador, o crea la obra manualmente.","warn"); irCartera(); return; }
+  var existente=DB.obras.filter(function(o){ return o.origen && o.origen.cotizacionId===id; })[0];
+  if(existente){ abrirObra(existente.id); aviso("Esta cotización ya tiene una obra: la abrí por ti.","ok"); return; }
+  mostrarVista("v-cartera"); pintarCartera(); abrirOpcionesCotizacion(cot);
+}
+
+/* ---------- Editar, agregar y quitar etapas ---------- */
+var SUB_ESTADOS = ["sin_firmar","firmado","en_ejecucion","terminado"];
+var LBL_SUB = {sin_firmar:"Sin firmar", firmado:"Firmado", en_ejecucion:"En ejecución", terminado:"Terminado"};
+function etapaTieneMovimientos(o, etapaId){
+  return (o.gastos||[]).some(function(g){ return g.etapaId===etapaId; }) || (o.ingresos||[]).some(function(i){ return i.etapaId===etapaId; });
+}
+function abrirEditarEtapa(etapaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  var conPartidas=(et.partidas||[]).length>0;
+  var h='<h2>Editar '+oEsc(et.nombre)+'</h2>'
+    +'<label>Nombre de la etapa</label><input id="ee_nombre" value="'+oEsc(et.nombre||"")+'">'
+    +'<div class="row"><div><label>Icono</label><input id="ee_icono" maxlength="4" value="'+oEsc(et.icono||"")+'"></div><div><label>Inicio</label><input id="ee_ini" type="date" value="'+oEsc(et.fechaInicio||"")+'"></div><div><label>Fin</label><input id="ee_fin" type="date" value="'+oEsc(et.fechaFin||"")+'"></div></div>'
+    +'<label>Descripción / alcance</label><textarea id="ee_desc" rows="2">'+oEsc(et.descripcion||"")+'</textarea>';
+  if(!conPartidas){
+    h+='<div class="row"><div><label>Valor de venta (USD)</label><input id="ee_valor" type="number" min="0" step="0.01" value="'+oNum(et.valorManual)+'"></div><div><label>Costo presupuestado (USD)</label><input id="ee_costo" type="number" min="0" step="0.01" value="'+oNum(et.costoManual)+'"></div></div>'
+      +'<p class="hint">Estos montos se usan mientras la etapa no tenga partidas. Si agregas partidas, el valor y el costo se calculan solos.</p>';
+  } else {
+    h+='<p class="hint">El valor y el costo de esta etapa salen de sus '+et.partidas.length+' partida(s). Para cambiarlos usa “Partidas y costos”.</p>';
+  }
+  h+='<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn ambar" onclick="guardarEditarEtapa(\''+etapaId+'\')">Guardar</button></div>';
+  var puedeBorrar = !conPartidas && o.etapas.length>1 && et.modalidad!=="subcontrato" && !etapaTieneMovimientos(o, etapaId);
+  if(puedeBorrar) h+='<button class="btn rojo full" style="margin-top:10px" onclick="borrarEtapa(\''+etapaId+'\')">Quitar esta etapa</button>';
+  else h+='<p class="hint">Para quitar la etapa, primero elimina sus partidas, su subcontrato y sus movimientos de dinero; además debe quedar al menos otra etapa.</p>';
+  abrirModal(h);
+}
+function guardarEditarEtapa(etapaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  var nombre=val("ee_nombre"); if(!nombre){ aviso("La etapa necesita un nombre.","err"); return; }
+  et.nombre=nombre; et.icono=val("ee_icono")||"🔨"; et.fechaInicio=val("ee_ini"); et.fechaFin=val("ee_fin"); et.descripcion=val("ee_desc");
+  if(!(et.partidas||[]).length){ et.valorManual=Math.max(0,numVal("ee_valor")); et.costoManual=Math.max(0,numVal("ee_costo")); }
+  if(!guardarDB()) return; cerrarModal(); aviso("Etapa actualizada.","ok"); pintarObra();
+}
+function borrarEtapa(etapaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  if((et.partidas||[]).length || et.modalidad==="subcontrato" || etapaTieneMovimientos(o, etapaId) || o.etapas.length<=1){ aviso("No se puede quitar la etapa: tiene partidas, subcontrato, movimientos o es la única etapa.","err"); return; }
+  if(!confirm("¿Quitar la etapa \""+et.nombre+"\" de esta obra?")) return;
+  o.etapas=o.etapas.filter(function(e){ return e.id!==etapaId; });
+  guardarDB(); cerrarModal(); aviso("Etapa quitada.","ok"); pintarObra();
+}
+function abrirNuevaEtapa(){
+  abrirModal('<h2>Agregar etapa</h2><p class="hint" style="margin-top:0">Agrega una etapa propia si tu obra lo necesita (por ejemplo, instalaciones o piscina). Entra al final de la lista.</p>'
+    +'<label>Nombre *</label><input id="ne_nombre" placeholder="Ej.: INSTALACIONES">'
+    +'<div class="row"><div><label>Icono</label><input id="ne_icono" maxlength="4" value="🔨"></div><div><label>Inicio</label><input id="ne_ini" type="date"></div><div><label>Fin</label><input id="ne_fin" type="date"></div></div>'
+    +'<label>Descripción / alcance</label><textarea id="ne_desc" rows="2"></textarea>'
+    +'<div class="row"><div><label>Valor de venta (USD)</label><input id="ne_valor" type="number" min="0" step="0.01" value="0"></div><div><label>Costo presupuestado (USD)</label><input id="ne_costo" type="number" min="0" step="0.01" value="0"></div></div>'
+    +'<p class="hint">Puedes dejar los montos en cero y cargar las partidas después.</p>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn ambar" onclick="guardarNuevaEtapa()">Agregar etapa</button></div>');
+}
+function guardarNuevaEtapa(){
+  var o=obraActual(); if(!o) return; var nombre=val("ne_nombre"); if(!nombre){ aviso("Escribe el nombre de la etapa.","err"); return; }
+  var et=oNuevaEtapa({clave:"", nombre:nombre, icono:val("ne_icono")||"🔨", descripcion:val("ne_desc")}, DB.config.retencionSubPct);
+  et.valorManual=Math.max(0,numVal("ne_valor")); et.costoManual=Math.max(0,numVal("ne_costo")); et.fechaInicio=val("ne_ini"); et.fechaFin=val("ne_fin");
+  o.etapas.push(et); if(!guardarDB()){ o.etapas.pop(); return; } cerrarModal(); OBRA_TAB="etapas"; aviso("Etapa agregada.","ok"); pintarObra();
+}
+
+/* ---------- Partidas y costos ---------- */
+function abrirPartidas(etapaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  var res=oResumenObra(o, DB.transferencias); var e=res.etapas.filter(function(x){ return x.id===etapaId; })[0]||{};
+  var h='<h2>'+oEsc(et.icono||"")+' '+oEsc(et.nombre)+'</h2>'
+    +'<div class="kpis">'+kpi("Valor etapa", oDinero(e.valor||0))+kpi("Costo presupuestado", oDinero(e.costoPresupuesto||0))
+    +kpi("Gastado real", oDinero(e.gasto||0), (e.sobrecosto||0)>0.5?"neg":"")+kpi("Utilidad a la fecha", oDinero(e.utilidad||0), (e.utilidad||0)<0?"neg":"")+'</div>';
+  var parts=et.partidas||[];
+  if(!parts.length){ h+='<div class="empty">Esta etapa no tiene partidas.<br>Su valor sale del monto manual de la etapa. Agrega partidas para controlar cantidades, precios y costos por actividad.</div>'; }
+  parts.forEach(function(p,i){
+    var tot=oNum(p.cantidad)*oNum(p.precio), cu=oNum(p.costoMaterial)+oNum(p.costoManoObra);
+    h+='<div class="item"><div class="nm">'+(i+1)+'. '+oEsc(p.descripcion)+'</div>'
+      +'<div class="meta">'+oEsc(p.unidad)+' · '+oNum(p.cantidad)+' × '+oDinero(p.precio)+' = <b>'+oDinero(tot)+'</b></div>'
+      +'<div class="meta">Costo: material '+oDinero(p.costoMaterial)+'/u + mano de obra '+oDinero(p.costoManoObra)+'/u (total '+oDinero(cu)+'/u) · Avance '+oPct(p.avance)+'</div>'
+      +'<div class="row"><button class="btn gris sm" onclick="formPartida(\''+etapaId+'\',\''+p.id+'\')">Editar</button><button class="btn rojo sm" onclick="quitarPartida(\''+etapaId+'\',\''+p.id+'\')">Quitar</button></div></div>';
+  });
+  h+='<button class="btn ambar full" onclick="formPartida(\''+etapaId+'\',\'\')">+ Agregar partida</button>'
+    +'<button class="btn gris full" style="margin-top:8px" onclick="cerrarModal()">Cerrar</button>';
+  abrirModal(h);
+}
+function formPartida(etapaId, partidaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  var p=null; if(partidaId){ p=(et.partidas||[]).filter(function(x){ return x.id===partidaId; })[0]; }
+  var d=p||{descripcion:"", unidad:"unidad", cantidad:1, precio:0, costoMaterial:0, costoManoObra:0, avance:oAvanceEtapa(et)};
+  var etSel="", ets=o.etapas.map(function(x){ return '<option value="'+x.id+'"'+(x.id===etapaId? " selected":"")+'>'+oEsc(x.nombre)+'</option>'; }).join("");
+  var unis=UNIDADES.slice(); if(d.unidad && unis.indexOf(d.unidad)<0) unis.push(d.unidad);
+  var uniSel=unis.map(function(u){ return '<option value="'+oEsc(u)+'"'+(String(u)===String(d.unidad)? " selected":"")+'>'+oEsc(u)+'</option>'; }).join("");
+  var h='<h2>'+(p?"Editar partida":"Agregar partida")+'</h2>'
+    +'<label>Descripción *</label><input id="fp_desc" value="'+oEsc(d.descripcion||"")+'" placeholder="Ej.: Muro de bloque de 15 cm">'
+    +'<div class="row"><div><label>Etapa</label><select id="fp_et">'+ets+'</select></div><div><label>Unidad</label><select id="fp_uni">'+uniSel+'</select></div><div><label>Cantidad</label><input id="fp_cant" type="number" min="0" step="0.01" value="'+oNum(d.cantidad)+'"></div></div>'
+    +'<div class="row"><div><label>Precio de venta por unidad (USD)</label><input id="fp_precio" type="number" min="0" step="0.01" value="'+oNum(d.precio)+'"></div><div><label>Avance de la partida (%)</label><input id="fp_av" type="number" min="0" max="100" step="1" value="'+oClamp(oNum(d.avance),0,100)+'"></div></div>'
+    +'<div class="row"><div><label>Costo de material por unidad (USD)</label><input id="fp_cmat" type="number" min="0" step="0.01" value="'+oNum(d.costoMaterial)+'"></div><div><label>Costo de mano de obra por unidad (USD)</label><input id="fp_cmo" type="number" min="0" step="0.01" value="'+oNum(d.costoManoObra)+'"></div></div>'
+    +'<p class="hint">El costo es lo que a ti te cuesta producir una unidad (material + mano de obra), no lo que le cobras al cliente. El precio de venta es lo que cobras. La diferencia es tu utilidad.</p>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="abrirPartidas(\''+etapaId+'\')">‹ Volver</button><button class="btn ambar" onclick="guardarPartida(\''+etapaId+'\',\''+(p?p.id:"")+'\')">Guardar partida</button></div>';
+  if(p) h+='<button class="btn rojo full" style="margin-top:10px" onclick="quitarPartida(\''+etapaId+'\',\''+p.id+'\')">Quitar partida</button>';
+  abrirModal(h);
+}
+function guardarPartida(etapaId, partidaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  var desc=val("fp_desc"); if(!desc){ aviso("Escribe la descripción de la partida.","err"); return; }
+  var cant=numVal("fp_cant"); if(cant<=0){ aviso("La cantidad debe ser mayor que cero.","err"); return; }
+  var dest=etapaDeObra(o, val("fp_et")) || et;
+  var datos={descripcion:desc, unidad:val("fp_uni")||"unidad", cantidad:cant, precio:Math.max(0,numVal("fp_precio")),
+    costoMaterial:Math.max(0,numVal("fp_cmat")), costoManoObra:Math.max(0,numVal("fp_cmo")), avance:oClamp(numVal("fp_av"),0,100)};
+  var p=null; if(partidaId){ p=(et.partidas||[]).filter(function(x){ return x.id===partidaId; })[0]; }
+  if(p){ Object.assign(p, datos); if(dest.id!==et.id){ et.partidas=et.partidas.filter(function(x){ return x.id!==p.id; }); dest.partidas.push(p); } }
+  else { p=Object.assign({id:oId("pa"), codigo:""}, datos); dest.partidas.push(p); }
+  if(!guardarDB()) return; aviso("Partida guardada.","ok"); OBRA_TAB="etapas"; pintarObra(); abrirPartidas(dest.id);
+}
+function quitarPartida(etapaId, partidaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  var p=(et.partidas||[]).filter(function(x){ return x.id===partidaId; })[0]; if(!p) return;
+  var ultima=(et.partidas||[]).length===1;
+  if(!confirm("¿Quitar la partida \""+p.descripcion+"\"?"+(ultima? " Al quitarla, el valor de la etapa pasará al monto manual (revisa que no quede en cero).":""))) return;
+  et.partidas=et.partidas.filter(function(x){ return x.id!==partidaId; });
+  if(!guardarDB()) return; aviso("Partida quitada.","ok"); OBRA_TAB="etapas"; pintarObra(); abrirPartidas(etapaId);
+}
+
+/* ---------- Subcontrato a precio cerrado por etapa ---------- */
+function abrirSubcontrato(etapaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  var sub=et.subcontrato||oSubcontratoVacio(DB.config.retencionSubPct); var esSub=et.modalidad==="subcontrato";
+  var matPres=0; (et.partidas||[]).forEach(function(p){ matPres+=oNum(p.cantidad)*oNum(p.costoMaterial); }); matPres=oR2(matPres);
+  var h='<h2>Subcontrato de '+oEsc(et.nombre)+'</h2>'
+    +'<p class="hint" style="margin-top:0">Un subcontrato a precio cerrado traslada el sobrecosto de la etapa al subcontratista: él se compromete a terminarla por un monto fijo. Tú sigues respondiendo ante el cliente.</p>'
+    +'<div class="alerta ambar">Venta de la etapa: <b>'+oDinero(oVentaEtapa(et))+'</b> · Materiales presupuestados: <b>'+oDinero(matPres)+'</b>.<br>Si el subcontratista pone los materiales, el costo presupuestado es el precio cerrado. Si los pones tú, es el precio cerrado más esos materiales.</div>'
+    +'<div class="row"><div><label>Subcontratista *</label><input id="sc_nombre" value="'+oEsc(sub.nombre||"")+'" placeholder="Nombre o razón social"></div><div><label>Cédula / RUC</label><input id="sc_cedula" value="'+oEsc(sub.cedula||"")+'"></div></div>'
+    +'<div class="row"><div><label>Teléfono</label><input id="sc_tel" inputmode="tel" value="'+oEsc(sub.telefono||"")+'"></div><div><label>Precio cerrado (USD) *</label><input id="sc_monto" type="number" min="0" step="0.01" value="'+oNum(sub.monto)+'"></div></div>'
+    +'<div class="row"><div><label>¿El precio incluye materiales?</label><select id="sc_incl"><option value="1"'+(sub.incluyeMateriales!==false?" selected":"")+'>Sí: los pone el subcontratista</option><option value="0"'+(sub.incluyeMateriales===false?" selected":"")+'>No: los materiales los compro yo</option></select></div><div><label>Retención de garantía (%)</label><input id="sc_ret" type="number" min="0" max="30" step="1" value="'+oNum(sub.retencionPct===undefined?DB.config.retencionSubPct:sub.retencionPct)+'"></div></div>'
+    +'<div class="row"><div><label>Plazo (días)</label><input id="sc_plazo" type="number" min="0" step="1" value="'+oNum(sub.plazoDias)+'"></div><div><label>Fecha de firma</label><input id="sc_fecha" type="date" value="'+oEsc(sub.fechaFirma||"")+'"></div><div><label>Estado</label><select id="sc_estado">'+opcionesSelect(SUB_ESTADOS, LBL_SUB, sub.estado||"sin_firmar")+'</select></div></div>'
+    +'<label>Forma de pago acordada (opcional)</label><input id="sc_forma" value="'+oEsc(sub.formaPago||"")+'" placeholder="Ej.: cortes semanales según avance verificado, 30 % de anticipo">'
+    +'<label>Alcance del subcontrato</label><textarea id="sc_alcance" rows="3" placeholder="'+oEsc(et.descripcion||"")+'">'+oEsc(sub.alcance||"")+'</textarea>'
+    +'<label>Nota interna (no sale en el contrato)</label><input id="sc_nota" value="'+oEsc(sub.nota||"")+'">'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn ambar" onclick="guardarSubcontrato(\''+etapaId+'\')">Guardar subcontrato</button></div>';
+  if(esSub) h+='<button class="btn rojo full" style="margin-top:10px" onclick="quitarSubcontrato(\''+etapaId+'\')">Quitar subcontratista (vuelve a cuadrilla propia)</button>';
+  abrirModal(h);
+}
+function guardarSubcontrato(etapaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  var nombre=val("sc_nombre"); if(!nombre){ aviso("Escribe el nombre del subcontratista.","err"); return; }
+  var monto=numVal("sc_monto"); if(monto<=0){ aviso("Escribe el precio cerrado acordado con el subcontratista.","err"); return; }
+  var estado=val("sc_estado")||"sin_firmar";
+  et.modalidad="subcontrato";
+  et.subcontrato={ nombre:nombre, cedula:val("sc_cedula"), telefono:val("sc_tel"), monto:monto, incluyeMateriales:(val("sc_incl")==="1"),
+    retencionPct:Math.max(0,numVal("sc_ret")), plazoDias:Math.max(0,numVal("sc_plazo")),
+    fechaFirma:val("sc_fecha")||(estado!=="sin_firmar"? oHoyISO():""), estado:estado, alcance:val("sc_alcance"),
+    formaPago:val("sc_forma"), nota:val("sc_nota") };
+  if(!guardarDB()) return; cerrarModal(); OBRA_TAB="etapas";
+  aviso("Subcontrato guardado. El costo presupuestado de la etapa ahora es el precio cerrado"+(et.subcontrato.incluyeMateriales?".":" más los materiales que compras tú."),"ok");
+  pintarObra();
+}
+function quitarSubcontrato(etapaId){
+  var o=obraActual(); var et=etapaDeObra(o, etapaId); if(!et) return;
+  if(!confirm("¿Quitar al subcontratista de "+et.nombre+"? Los pagos ya registrados quedan en el historial. El costo presupuestado de la etapa vuelve a ser materiales + mano de obra de sus partidas.")) return;
+  et.modalidad="propia"; et.subcontrato=oSubcontratoVacio(DB.config.retencionSubPct);
+  if(!guardarDB()) return; cerrarModal(); OBRA_TAB="etapas"; aviso("La etapa vuelve a estar a cargo de tu cuadrilla.","ok"); pintarObra();
+}
+
+/* ---------- Dinero: ingresos, gastos y transferencias ---------- */
+function etapaOptions(o, selected, textoGeneral){
+  var h='<option value="">'+oEsc(textoGeneral||"General de la obra")+'</option>';
+  (o.etapas||[]).forEach(function(e){ h+='<option value="'+e.id+'"'+(e.id===selected? " selected":"")+'>'+oEsc(e.nombre)+'</option>'; });
+  return h;
+}
+function nombreEtapa(o, etapaId){
+  if(!etapaId) return ""; var et=etapaDeObra(o, etapaId); return et? et.nombre : "";
+}
+function movimientosObra(o){
+  var arr=[];
+  (o.ingresos||[]).forEach(function(i){
+    var et=i.etapaId? (nombreEtapa(o,i.etapaId)||"etapa eliminada") : "A cuenta general";
+    arr.push({ clase:"i", id:i.id, fecha:i.fecha||"", monto:oNum(i.monto), signo:"+",
+      titulo:(LBL_ING[i.tipo]||"Ingreso")+" · "+et,
+      detalle:(LBL_MET[i.metodo]||i.metodo||"")+(i.nota? " · "+i.nota:"") });
+  });
+  (o.gastos||[]).forEach(function(g){
+    var et=g.etapaId? (nombreEtapa(o,g.etapaId)||"etapa eliminada") : "General de la obra";
+    arr.push({ clase:"g", id:g.id, fecha:g.fecha||"", monto:oNum(g.monto), signo:"-",
+      titulo:(LBL_GAS[g.tipo]||"Gasto")+" · "+et,
+      detalle:(g.proveedor? g.proveedor+(g.nota? " · "+g.nota : "") : (g.nota||"")) });
+  });
+  (DB.transferencias||[]).forEach(function(t){
+    if(t.desde===o.id) arr.push({ clase:"t", id:t.id, fecha:t.fecha||"", monto:oNum(t.monto), signo:"-", titulo:"Transferencia enviada a "+(nombreObra(t.hacia)||"otra obra"), detalle:t.nota||"" });
+    if(t.hacia===o.id) arr.push({ clase:"t", id:t.id, fecha:t.fecha||"", monto:oNum(t.monto), signo:"+", titulo:"Transferencia recibida de "+(nombreObra(t.desde)||"otra obra"), detalle:t.nota||"" });
+  });
+  arr.forEach(function(x,idx){ x.orden=idx; });
+  arr.sort(function(a,b){ var f=String(b.fecha||"").localeCompare(String(a.fecha||"")); return f!==0? f : a.orden-b.orden; });
+  return arr;
+}
+function pintarDineroHTML(o){
+  var res=oResumenObra(o, DB.transferencias);
+  var h=alertasHTML(oAlertasObra(o, DB.transferencias));
+  h+='<div class="card"><h2>Dinero de la obra</h2><div class="kpis">'
+    +kpi("Cobrado del cliente", oDinero(res.cobrado))
+    +kpi("Gastado", oDinero(res.gastado))
+    +kpi("Caja disponible", oDinero(res.caja), res.caja<-0.5?"neg":"pos")
+    +kpi("Por cobrar", oDinero(res.porCobrar))
+    +kpi("Utilidad a la fecha", oDinero(res.utilidadEjecutada), res.utilidadEjecutada<0?"neg":"")
+    +kpi("Comprometido en subcontratos", oDinero(res.subSaldo))
+    +kpi("Gastos generales", oDinero(res.gastoGeneral))
+    +kpi("Cobrado sin etapa asignada", oDinero(res.ingresoSinEtapa))
+    +'</div>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn verde sm" onclick="abrirIngreso()">+ Ingreso</button><button class="btn sm" onclick="abrirGasto()">+ Gasto</button><button class="btn gris sm" onclick="abrirTransferencia()">↔ Transferir entre obras</button></div>'
+    +'<p class="hint">Caja de la obra = cobrado − gastado + transferencias recibidas − transferencias enviadas. Si la caja queda en negativo, esta obra está usando dinero de otras. Regístralo como transferencia para que las cuentas queden claras.</p></div>';
+  h+='<div class="card"><h2>Movimientos</h2>';
+  var movs=movimientosObra(o);
+  if(!movs.length) h+='<div class="empty">Todavía no hay ingresos ni gastos registrados.<br>Registra el anticipo del cliente y los primeros gastos para ver la caja real de la obra.</div>';
+  movs.forEach(function(m){
+    var cl=m.clase==="i"?"abrirIngreso":(m.clase==="g"?"abrirGasto":"abrirTransferencia");
+    h+='<div class="mov" onclick="'+cl+'(\''+m.id+'\')"><div class="mi"><b>'+oEsc(m.titulo)+'</b><span>'+(m.fecha?oFechaLatina(m.fecha):"sin fecha")+(m.detalle? " · "+oEsc(m.detalle):"")+'</span></div><div class="mm '+(m.signo==="+"?"pos":"neg")+'">'+(m.signo==="+"?"+":"−")+oDinero(m.monto).replace("-","")+'<small>editar</small></div></div>';
+  });
+  h+='</div>';
+  return h;
+}
+function abrirIngreso(id){
+  var o=obraActual(); if(!o) return;
+  var it=null; if(id){ it=(o.ingresos||[]).filter(function(x){ return x.id===id; })[0]; }
+  var d=it||{fecha:oHoyISO(), monto:0, tipo:"anticipo", etapaId:"", metodo:"transferencia", nota:""};
+  abrirModal('<h2>'+(it?"Editar ingreso":"Registrar ingreso")+'</h2>'
+    +'<p class="hint" style="margin-top:0">Dinero que te paga el cliente. El anticipo y las planillas se registran aquí.</p>'
+    +'<div class="row"><div><label>Fecha</label><input id="in_fecha" type="date" value="'+oEsc(d.fecha||oHoyISO())+'"></div><div><label>Monto recibido (USD) *</label><input id="in_monto" type="number" min="0" step="0.01" value="'+oNum(d.monto)+'"></div></div>'
+    +'<div class="row"><div><label>Tipo</label><select id="in_tipo">'+opcionesSelect(TIPOS_INGRESO, LBL_ING, d.tipo||"anticipo")+'</select></div><div><label>Método</label><select id="in_metodo">'+opcionesSelect(["transferencia","efectivo","cheque","otro"], LBL_MET, d.metodo||"transferencia")+'</select></div></div>'
+    +'<label>¿A qué etapa corresponde?</label><select id="in_etapa">'+etapaOptions(o, d.etapaId||"", "A cuenta general de la obra")+'</select>'
+    +'<p class="hint">Si es un anticipo o abarca varias etapas, déjalo en “cuenta general”. Si es una planilla de una etapa, asígnala para que el cobro aparezca en esa etapa.</p>'
+    +'<label>Nota</label><input id="in_nota" value="'+oEsc(d.nota||"")+'" placeholder="Ej.: transferencia Banco Pichincha, comprobante 00123">'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn verde" onclick="guardarIngreso(\''+(it?it.id:"")+'\')">Guardar ingreso</button></div>'
+    +(it? '<button class="btn rojo full" style="margin-top:10px" onclick="borrarIngreso(\''+it.id+'\')">Borrar ingreso</button>':""));
+}
+function guardarIngreso(id){
+  var o=obraActual(); if(!o) return; var monto=numVal("in_monto"); if(monto<=0){ aviso("El monto debe ser mayor que cero.","err"); return; }
+  var datos={ fecha:val("in_fecha")||oHoyISO(), monto:monto, tipo:val("in_tipo")||"otro", etapaId:val("in_etapa"), metodo:val("in_metodo")||"transferencia", nota:val("in_nota") };
+  var it=id? (o.ingresos||[]).filter(function(x){ return x.id===id; })[0] : null;
+  if(it) Object.assign(it, datos); else o.ingresos.push(Object.assign({id:oId("in")}, datos));
+  if(!guardarDB()) return; cerrarModal(); aviso("Ingreso guardado.","ok"); pintarObra();
+}
+function borrarIngreso(id){
+  var o=obraActual(); if(!o) return; var it=(o.ingresos||[]).filter(function(x){ return x.id===id; })[0]; if(!it) return;
+  if(!confirm("¿Borrar este ingreso de "+oDinero(it.monto)+"?")) return;
+  o.ingresos=o.ingresos.filter(function(x){ return x.id!==id; }); guardarDB(); cerrarModal(); aviso("Ingreso borrado.","ok"); pintarObra();
+}
+function abrirGasto(id){
+  var o=obraActual(); if(!o) return;
+  var it=null; if(id){ it=(o.gastos||[]).filter(function(x){ return x.id===id; })[0]; }
+  var d=it||{fecha:oHoyISO(), monto:0, tipo:"material", etapaId:"", proveedor:"", nota:""};
+  abrirModal('<h2>'+(it?"Editar gasto":"Registrar gasto")+'</h2>'
+    +'<p class="hint" style="margin-top:0">Todo lo que sale de la caja de la obra: materiales, mano de obra, subcontratistas, herramientas, permisos y transporte.</p>'
+    +'<div class="row"><div><label>Fecha</label><input id="ga_fecha" type="date" value="'+oEsc(d.fecha||oHoyISO())+'"></div><div><label>Monto pagado (USD) *</label><input id="ga_monto" type="number" min="0" step="0.01" value="'+oNum(d.monto)+'"></div></div>'
+    +'<label>¿A qué etapa corresponde?</label><select id="ga_etapa">'+etapaOptions(o, d.etapaId||"", "General de la obra (permisos, transporte…)")+'</select>'
+    +'<div class="row"><div><label>Tipo de gasto</label><select id="ga_tipo">'+opcionesSelect(TIPOS_GASTO, LBL_GAS, d.tipo||"material")+'</select></div><div><label>Proveedor o persona</label><input id="ga_prov" value="'+oEsc(d.proveedor||"")+'" placeholder="Ej.: Ferretería El Constructor"></div></div>'
+    +'<label>Nota</label><input id="ga_nota" value="'+oEsc(d.nota||"")+'" placeholder="Ej.: factura 001-002-000123, 40 sacos de cemento">'
+    +'<p class="hint">Para pagarle a un subcontratista elige el tipo “Subcontratista” y la etapa de su contrato: así se descuenta de lo que le falta pagar.</p>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn" onclick="guardarGasto(\''+(it?it.id:"")+'\')">Guardar gasto</button></div>'
+    +(it? '<button class="btn rojo full" style="margin-top:10px" onclick="borrarGasto(\''+it.id+'\')">Borrar gasto</button>':""));
+}
+function guardarGasto(id){
+  var o=obraActual(); if(!o) return; var monto=numVal("ga_monto"); if(monto<=0){ aviso("El monto debe ser mayor que cero.","err"); return; }
+  var etapaId=val("ga_etapa"), tipo=val("ga_tipo")||"otro", prov=val("ga_prov");
+  if(tipo==="subcontrato" && etapaId && !prov){ var et=etapaDeObra(o,etapaId); if(et && et.modalidad==="subcontrato" && et.subcontrato.nombre) prov=et.subcontrato.nombre; }
+  var it=id? (o.gastos||[]).filter(function(x){ return x.id===id; })[0] : null;
+  var cajaDespues=oCajaObra(o, DB.transferencias) + (it? oNum(it.monto):0) - monto;
+  if(cajaDespues < -0.5 && !confirm("Esta obra no tiene caja suficiente: después de este gasto quedaría usando "+oDinero(-cajaDespues)+" de otras obras o de tu bolsillo. ¿Registrar el gasto igual?")) return;
+  var datos={ fecha:val("ga_fecha")||oHoyISO(), monto:monto, tipo:tipo, etapaId:etapaId, proveedor:prov, nota:val("ga_nota") };
+  if(it) Object.assign(it, datos); else o.gastos.push(Object.assign({id:oId("ga")}, datos));
+  if(!guardarDB()) return; cerrarModal(); aviso("Gasto guardado.","ok"); pintarObra();
+}
+function borrarGasto(id){
+  var o=obraActual(); if(!o) return; var it=(o.gastos||[]).filter(function(x){ return x.id===id; })[0]; if(!it) return;
+  if(!confirm("¿Borrar este gasto de "+oDinero(it.monto)+"?")) return;
+  o.gastos=o.gastos.filter(function(x){ return x.id!==id; }); guardarDB(); cerrarModal(); aviso("Gasto borrado.","ok"); pintarObra();
+}
+function abrirTransferencia(id){
+  var o=obraActual(); if(!o) return;
+  if(DB.obras.length<2){
+    abrirModal('<h2>Transferir entre obras</h2><p class="hint">Necesitas al menos dos obras registradas. La transferencia sirve para dejar constancia de que una obra está usando dinero de otra y que debe reponerlo.</p><button class="btn gris full" style="margin-top:8px" onclick="cerrarModal()">Cerrar</button>');
+    return;
+  }
+  var t=null; if(id){ t=DB.transferencias.filter(function(x){ return x.id===id; })[0]; }
+  var desde=t? t.desde : o.id;
+  var hacia=t? t.hacia : ((DB.obras.filter(function(x){ return x.id!==desde; })[0]||{}).id||"");
+  function opts(sel){ return DB.obras.map(function(x){ return '<option value="'+x.id+'"'+(x.id===sel?" selected":"")+'>'+oEsc(x.nombre||"Obra sin nombre")+'</option>'; }).join(""); }
+  abrirModal('<h2>'+(t?"Editar transferencia":"Transferir entre obras")+'</h2>'
+    +'<p class="hint" style="margin-top:0">Una transferencia es un préstamo o aporte entre obras. Queda registrado para que sepas qué obra debe reponerlo. No cambia la utilidad de ninguna de las dos.</p>'
+    +'<div class="row"><div><label>Desde la obra</label><select id="tr_desde">'+opts(desde)+'</select></div><div><label>Hacia la obra</label><select id="tr_hacia">'+opts(hacia)+'</select></div></div>'
+    +'<div class="row"><div><label>Monto (USD) *</label><input id="tr_monto" type="number" min="0" step="0.01" value="'+(t?oNum(t.monto):0)+'"></div><div><label>Fecha</label><input id="tr_fecha" type="date" value="'+oEsc(t&&t.fecha?t.fecha:oHoyISO())+'"></div></div>'
+    +'<label>Nota</label><input id="tr_nota" value="'+oEsc(t&&t.nota?t.nota:"")+'" placeholder="Ej.: para comprar acero de la estructura">'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn ambar" onclick="guardarTransferencia(\''+(t?t.id:"")+'\')">Guardar transferencia</button></div>'
+    +(t? '<button class="btn rojo full" style="margin-top:10px" onclick="borrarTransferencia(\''+t.id+'\')">Borrar transferencia</button>':""));
+}
+function guardarTransferencia(id){
+  var desde=val("tr_desde"), hacia=val("tr_hacia"), monto=numVal("tr_monto");
+  if(!desde || !hacia){ aviso("Elige la obra de origen y la de destino.","err"); return; }
+  if(desde===hacia){ aviso("La obra de origen y la de destino deben ser distintas.","err"); return; }
+  if(monto<=0){ aviso("El monto debe ser mayor que cero.","err"); return; }
+  var old=id? DB.transferencias.filter(function(x){ return x.id===id; })[0] : null;
+  var origen=getObra(desde);
+  var cajaOrigen=oCajaObra(origen, DB.transferencias) + ((old && old.desde===desde)? oNum(old.monto):0) + ((old && old.hacia===desde)? -oNum(old.monto):0) - monto;
+  if(cajaOrigen < -0.5 && !confirm("La obra de origen no tiene caja suficiente: quedaría debiendo "+oDinero(-cajaOrigen)+". ¿Registrar la transferencia igual?")) return;
+  var datos={ fecha:val("tr_fecha")||oHoyISO(), desde:desde, hacia:hacia, monto:monto, nota:val("tr_nota") };
+  if(old) Object.assign(old, datos); else DB.transferencias.push(Object.assign({id:oId("tr")}, datos));
+  if(!guardarDB()) return; cerrarModal(); aviso("Transferencia guardada. Revisa la caja de las dos obras.","ok"); pintarObra();
+}
+function borrarTransferencia(id){
+  var t=DB.transferencias.filter(function(x){ return x.id===id; })[0]; if(!t) return;
+  if(!confirm("¿Borrar esta transferencia de "+oDinero(t.monto)+" entre "+nombreObra(t.desde)+" y "+nombreObra(t.hacia)+"?")) return;
+  DB.transferencias=DB.transferencias.filter(function(x){ return x.id!==id; }); guardarDB(); cerrarModal(); aviso("Transferencia borrada.","ok"); pintarObra();
+}
+
+/* ---------- Contratos: datos, impresión y subcontratos ---------- */
+function imprimirHTML(html){ $("print").innerHTML=html; setTimeout(function(){ window.print(); }, 80); }
+function abrirEditarContrato(){
+  var o=obraActual(); if(!o) return; var c=o.contrato||{};
+  abrirModal('<h2>Contrato y firma ante notario</h2>'
+    +'<p class="hint" style="margin-top:0">Estos datos salen en la cláusula de firmas autenticadas ante notario. Si todavía no has firmado, deja “Pendiente” y completa los datos cuando vayas a la notaría.</p>'
+    +'<div class="row"><div><label>N.º de contrato</label><input id="ct_numero" value="'+oEsc(c.numero||("CT-"+(o.codigo||"")))+'"></div><div><label>Fecha del contrato</label><input id="ct_fecha" type="date" value="'+oEsc(c.fecha||oHoyISO())+'"></div></div>'
+    +'<label>Ciudad</label><input id="ct_ciudad" value="'+oEsc(c.ciudad||"La Libertad")+'">'
+    +'<label>Notaría</label><input id="ct_notaria" value="'+oEsc(c.notaria||"")+'" placeholder="Ej.: Notaría Primera de La Libertad">'
+    +'<div class="row"><div><label>Notario(a)</label><input id="ct_notario" value="'+oEsc(c.notario||"")+'"></div><div><label>N.º de protocolo</label><input id="ct_protocolo" value="'+oEsc(c.protocolo||"")+'"></div></div>'
+    +'<label>Estado de la firma</label><select id="ct_firmado"><option value="0"'+(!c.firmado?" selected":"")+'>Pendiente de firma</option><option value="1"'+(c.firmado?" selected":"")+'>Firmado y autenticado ante notario</option></select>'
+    +'<label>Nota interna</label><input id="ct_nota" value="'+oEsc(c.nota||"")+'">'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn ambar" onclick="guardarContrato()">Guardar</button></div>');
+}
+function guardarContrato(){
+  var o=obraActual(); if(!o) return; var firmado=val("ct_firmado")==="1"; var fecha=val("ct_fecha");
+  if(firmado && !fecha) fecha=oHoyISO();
+  o.contrato=Object.assign(o.contrato||oContratoVacio({}), { numero:val("ct_numero"), fecha:fecha, ciudad:val("ct_ciudad"), notaria:val("ct_notaria"), notario:val("ct_notario"), protocolo:val("ct_protocolo"), firmado:firmado, nota:val("ct_nota") });
+  if(!guardarDB()) return; cerrarModal(); aviso("Datos del contrato guardados.","ok"); pintarObra();
+}
+function pintarContratosHTML(o){
+  var res=oResumenObra(o, DB.transferencias); var c=o.contrato||{};
+  var h='<div class="card"><h2>Contrato con el cliente</h2>'
+    +'<div class="nums">'+num("N.º", oEsc(c.numero||"sin número"))+num("Fecha", c.fecha? oFechaLatina(c.fecha):"—")+num("Firma", c.firmado?"Ante notario":"Pendiente")+'</div>'
+    +'<div class="small" style="line-height:1.75"><b>Notaría:</b> '+oEsc(c.notaria||"—")+'<br><b>Notario(a):</b> '+oEsc(c.notario||"—")+' · <b>Protocolo:</b> '+oEsc(c.protocolo||"—")+' · <b>Ciudad:</b> '+oEsc(c.ciudad||"—")+'</div>'
+    +'<div class="row acciones" style="margin-top:10px"><button class="btn gris sm" onclick="abrirEditarContrato()">✏️ Datos y firma</button><button class="btn ambar sm" onclick="imprimirContratoCliente()">🖨️ Ver / PDF</button></div>'
+    +'<p class="hint">El contrato incluye el valor por etapas, la cláusula de imprevistos, la subcontratación a precio cerrado y las firmas autenticadas ante notario. Revísalo con tu abogado antes de firmar.</p></div>';
+  var en=o.entrega||oEntregaVacia({});
+  h+='<div class="card"><h2>Acta de entrega final</h2>'
+    +'<div class="nums">'+num("Estado", (o.estado==="entregada"?"Entregada":"Pendiente"))+num("Fecha", en.fecha?oFechaLatina(en.fecha):"—")+num("Firma del cliente", en.firmada?"Firmada":"Pendiente")+'</div>'
+    +'<div class="small" style="line-height:1.7"><b>Recibe:</b> '+oEsc(en.recibidoPor||(o.cliente&&o.cliente.nombre)||"—")+'<br><b>Observaciones:</b> '+oEsc(en.observaciones||"sin observaciones registradas")+'</div>'
+    +'<div class="row acciones" style="margin-top:10px"><button class="btn gris sm" onclick="abrirEntrega()">✏️ Registrar entrega</button>'+(en.fecha?'<button class="btn ambar sm" onclick="imprimirActa()">🖨️ Ver / PDF</button>':"")+'</div>'
+    +'<p class="hint">El acta hace constar la recepción de la obra, el saldo por cobrar, las observaciones pendientes y el inicio de la garantía. Al marcarla como entregada, la obra sale de las activas de la cartera.</p></div>';
+  h+='<h2 style="margin:14px 0 8px">Contratos por etapa (subcontratos a precio cerrado)</h2>';
+  (o.etapas||[]).forEach(function(et){
+    var sub=et.subcontrato||oSubcontratoVacio(), s=et.modalidad==="subcontrato"; var e=res.etapas.filter(function(x){ return x.id===et.id; })[0]||{};
+    h+='<div class="et"><div class="et-h"><span class="etico">'+oEsc(et.icono||"🔨")+'</span><div style="flex:1;min-width:0"><div class="et-tit">'+oEsc(et.nombre)+'</div><div class="small">'+(s? "Subcontrato a precio cerrado · "+oEsc(sub.nombre||"sin nombre") : "A cargo de tu cuadrilla (sin subcontrato)")+'</div></div>'+(s? '<span class="pill '+(sub.estado==="terminado"?"verde":(sub.estado==="sin_firmar"?"ambar":"carbon"))+'">'+(LBL_SUB[sub.estado]||"Sin firmar")+'</span>':"")+'</div>';
+    if(s){
+      h+='<div class="nums">'+num("Precio cerrado", oDinero(sub.monto))+num("Retención ("+oPct(sub.retencionPct)+")", oDinero(e.subRetencion||0))+num("Pagado", oDinero(e.subPagado||0))
+        +num("Saldo por pagar", oDinero(e.subSaldo||0))+num("Materiales", sub.incluyeMateriales?"Los pone el subcontratista":"Los compras tú")+num("Plazo", (oNum(sub.plazoDias)||0)+" días")+'</div>'
+        +'<div class="row acciones"><button class="btn gris sm" onclick="abrirSubcontrato(\''+et.id+'\')">✏️ Editar subcontrato</button><button class="btn ambar sm" onclick="imprimirContratoSub(\''+et.id+'\')">🖨️ Ver / PDF</button></div>';
+    } else {
+      h+='<button class="btn gris sm" style="margin-top:8px" onclick="abrirSubcontrato(\''+et.id+'\')">👷 Asignar subcontratista a precio cerrado</button>';
+    }
+    h+='</div>';
+  });
+  h+='<p class="hint">El precio cerrado hace que el sobrecosto de la etapa lo asuma el subcontratista. Cualquier trabajo adicional debe ordenarse por escrito y con precio acordado antes de ejecutarse.</p>';
+  return h;
+}
+function imprimirContratoCliente(){
+  var o=obraActual(); if(!o) return; var res=oResumenObra(o, DB.transferencias);
+  imprimirHTML(oContratoClienteHTML(o, empresa, logoSVG(50,"#393536","#FFFFFF"), res));
+}
+function imprimirContratoSub(etapaId){
+  var o=obraActual(); if(!o) return; var et=etapaDeObra(o, etapaId); if(!et){ aviso("No encontré esa etapa.","err"); return; }
+  if(et.modalidad!=="subcontrato"){ aviso("Esta etapa no tiene subcontratista asignado.","warn"); return; }
+  imprimirHTML(oContratoSubHTML(o, et, empresa, logoSVG(50,"#393536","#FFFFFF")));
+}
+function abrirEntrega(){
+  var o=obraActual(); if(!o) return; var e=o.entrega||oEntregaVacia({});
+  var marcar=(o.estado==="entregada" || e.fecha)? "1" : "0";
+  abrirModal('<h2>Acta de entrega final</h2><p class="hint" style="margin-top:0">Registra la entrega de la obra. El acta incluye el valor del contrato, lo pagado, el saldo y el inicio de la garantía.</p>'
+    +'<div class="row"><div><label>Fecha de entrega</label><input id="en_fecha" type="date" value="'+oEsc(e.fecha||oHoyISO())+'"></div><div><label>¿Firmada por el cliente?</label><select id="en_firmada"><option value="0"'+(!e.firmada?" selected":"")+'>Pendiente de firma</option><option value="1"'+(e.firmada?" selected":"")+'>Sí, firmada</option></select></div></div>'
+    +'<label>¿Quién recibe? (opcional)</label><input id="en_recibe" value="'+oEsc(e.recibidoPor||"")+'" placeholder="Ej.: el propietario o su representante">'
+    +'<label>Observaciones y trabajos pendientes</label><textarea id="en_obs" rows="3" placeholder="Ej.: falta reponer una puerta; se corrige hasta el 30/12.">'+oEsc(e.observaciones||"")+'</textarea>'
+    +'<label>Estado de la obra al guardar</label><select id="en_estado"><option value="entregada"'+(marcar==="1"?" selected":"")+'>Marcar como ENTREGADA</option><option value="actual"'+(marcar==="0"?" selected":"")+'>Dejar el estado actual</option></select>'
+    +'<div class="row acciones" style="margin-top:12px"><button class="btn gris" onclick="cerrarModal()">Cancelar</button><button class="btn ambar" onclick="guardarEntrega()">Guardar acta</button></div>');
+}
+function guardarEntrega(){
+  var o=obraActual(); if(!o) return; var fecha=val("en_fecha"); if(!fecha){ aviso("Escribe la fecha de entrega.","err"); return; }
+  o.entrega={fecha:fecha, observaciones:val("en_obs"), firmada:val("en_firmada")==="1", recibidoPor:val("en_recibe")};
+  if(val("en_estado")==="entregada") o.estado="entregada";
+  if(!guardarDB()) return; cerrarModal(); aviso("Acta de entrega guardada.","ok"); OBRA_TAB="contratos"; pintarObra();
+}
+function imprimirActa(){
+  var o=obraActual(); if(!o) return; if(!(o.entrega && o.entrega.fecha)){ aviso("Primero registra la entrega para poder imprimir el acta.","warn"); return; }
+  imprimirHTML(oActaEntregaHTML(o, empresa, logoSVG(50,"#393536","#FFFFFF"), oResumenObra(o, DB.transferencias)));
+}
+
+/* ---------- Informes de los viernes ---------- */
+function informeItemHTML(inf, conObra){
+  var s=inf.snapshot||{};
+  return '<div class="item" style="cursor:pointer" onclick="verInforme(\''+inf.id+'\')"><div class="row" style="justify-content:space-between;align-items:center"><div style="min-width:0"><div class="nm">'+oEsc(inf.numero||"Informe")+' · viernes '+oFechaLatina(inf.fecha)+'</div><div class="meta">'+(conObra? oEsc(inf.obraNombre||nombreObra(inf.obraId))+' · ':"")+'Avance '+oPct(s.avanceGeneral)+' · '+((inf.fotos||[]).length)+' foto(s)'+(inf.version==="interna"?' · uso interno':"")+'</div></div><span class="pill">Ver</span></div></div>';
+}
+function pintarInformes(){
+  var h='<div class="card"><div class="small" style="font-weight:800;letter-spacing:.6px">INFORME DE LOS VIERNES</div><h1 style="margin:2px 0 4px">Cuéntale al cliente cómo va su obra</h1><p class="hint" style="margin-top:0">Cada viernes eliges la obra, actualizas el avance por etapa, agregas fotos y notas. La app arma el informe con los valores del corte para imprimirlo o enviarlo por WhatsApp.</p>';
+  if(!DB.obras.length) h+='<button class="btn ambar full" onclick="irCartera()">← Primero crea una obra</button>';
+  else h+='<button class="btn ambar full" onclick="abrirEditorInforme()">+ Nuevo informe del viernes</button>';
+  h+='</div>';
+  var infs=DB.informes.slice().sort(function(a,b){ return String(b.fecha||"").localeCompare(String(a.fecha||"")) || String(b.creadoEn||"").localeCompare(String(a.creadoEn||"")); });
+  h+='<div class="card"><h2>Informes guardados</h2>';
+  if(!infs.length) h+='<div class="empty">Aún no has guardado informes.<br>El primero se hace en dos minutos.</div>';
+  infs.forEach(function(inf){ h+=informeItemHTML(inf,true); });
+  h+='</div>';
+  $("informes").innerHTML=h;
+}
+function pintarInformesObraHTML(o){
+  var infs=DB.informes.filter(function(i){ return i.obraId===o.id; }).sort(function(a,b){ return String(b.fecha||"").localeCompare(String(a.fecha||"")); });
+  var h='<div class="card"><h2>Informes de esta obra</h2><p class="hint" style="margin-top:0">El informe del viernes es la foto del avance de esa semana: lo guardas y queda igual aunque la obra siga avanzando.</p><button class="btn ambar full" onclick="abrirEditorInforme(OBRA_ID)">+ Nuevo informe del viernes</button></div>';
+  h+='<div class="card"><h2>Guardados</h2>';
+  if(!infs.length) h+='<div class="empty">Todavía no hay informes de esta obra.</div>';
+  infs.forEach(function(inf){ h+=informeItemHTML(inf,false); });
+  h+='</div>';
+  return h;
+}
+function avanceGeneralCon(o, avances){
+  var vt=0, ve=0;
+  (o.etapas||[]).forEach(function(et){ var v=oVentaEtapa(et); var av=(avances && avances[et.id]!==undefined)? avances[et.id] : oAvanceEtapa(et); vt+=v; ve+=v*oClamp(av,0,100)/100; });
+  return vt>0? Math.round(ve/vt*1000)/10 : 0;
+}
+function abrirEditorInforme(obraId){
+  if(!DB.obras.length){ aviso("Primero crea una obra.","warn"); irCartera(); return; }
+  var id=obraId||OBRA_ID||DB.obras[0].id; var o=getObra(id)||DB.obras[0]; id=o.id;
+  INF_EDIT={ obraId:id, fecha:oViernesDe(oHoyISO()), avances:{}, fotos:[], notas:"", observaciones:"", proximaSemana:"", version:"cliente" };
+  (o.etapas||[]).forEach(function(et){ INF_EDIT.avances[et.id]=oAvanceEtapa(et); });
+  pintarEditorInforme(); mostrarVista("v-inedit");
+}
+function fotosEditorHTML(){
+  var e=INF_EDIT; if(!e || !(e.fotos||[]).length) return '<div class="small" style="margin-top:8px">Sin fotos todavía.</div>';
+  var h='<div class="fotos">'; e.fotos.forEach(function(src,i){ h+='<div class="foto"><img src="'+src+'" alt="Foto '+(i+1)+'"><button type="button" aria-label="Quitar foto" onclick="quitarFotoInforme('+i+')">×</button></div>'; }); h+='</div>';
+  return h;
+}
+function pintarFotosInforme(){ var box=$("inf_fotos_box"); if(box) box.innerHTML=fotosEditorHTML(); }
+function pintarEditorInforme(){
+  var e=INF_EDIT; if(!e){ irInformes(); return; }
+  var o=getObra(e.obraId); if(!o){ irInformes(); return; }
+  var obrasOpts=DB.obras.map(function(x){ return '<option value="'+x.id+'"'+(x.id===o.id?" selected":"")+'>'+oEsc(x.nombre||"Obra sin nombre")+'</option>'; }).join("");
+  var prevInf=oInformeAnterior(DB.informes, o.id, e.fecha);
+  var h='<button class="btn gris sm" style="margin-bottom:8px" onclick="irInformes()">‹ Informes</button>'
+    +'<div class="card"><h2>Informe del viernes</h2><div class="small" style="margin-bottom:8px">Avance general con los valores de abajo: <b id="inf_avance">'+oPct(avanceGeneralCon(o, e.avances))+'</b></div>'
+    +'<label>Obra</label><select id="inf_obra" onchange="cambiarObraInforme()">'+obrasOpts+'</select>'
+    +'<div class="row"><div><label>Viernes del informe</label><input id="inf_fecha" type="date" value="'+oEsc(e.fecha)+'" onchange="INF_EDIT.fecha=this.value;cambiarFechaInforme()"></div><div><label>Versión</label><select id="inf_version" onchange="INF_EDIT.version=this.value"><option value="cliente"'+(e.version==="cliente"?" selected":"")+'>Cliente (sin costos)</option><option value="interna"'+(e.version==="interna"?" selected":"")+'>Interna (con utilidad)</option></select></div></div>'
+    +'<p class="hint">El informe para el cliente muestra avance, valor de cada etapa, ejecutado y pagado. La versión interna agrega costo real y utilidad. Elige la fecha en que presentarás el avance.</p></div>';
+  h+='<div class="card"><h2>Avance por etapa</h2><p class="hint">Mueve cada etapa al avance real de hoy. Al guardar, el avance queda actualizado en la obra.</p>';
+  (o.etapas||[]).forEach(function(et){
+    var prev=oAvanceAnterior(prevInf, et.id); var val=oClamp(e.avances[et.id]===undefined? oAvanceEtapa(et) : e.avances[et.id],0,100);
+    h+='<div style="margin:10px 0 6px"><div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:13.5px">'+oEsc(et.icono||"")+' '+oEsc(et.nombre)+'</b><span class="small">'+(prev!==null? "Antes "+oPct(prev)+" → ":"")+'<b id="inf_pc_'+et.id+'">'+oPct(val)+'</b></span></div>'
+      +'<input class="rango" type="range" min="0" max="100" step="1" value="'+val+'" aria-label="Avance de '+oEsc(et.nombre)+'" oninput="verRango(this,\'inf_pc_'+et.id+'\')" onchange="cambiarAvanceInforme(\''+et.id+'\',this.value)"></div>';
+  });
+  h+='</div>';
+  h+='<div class="card"><h2>Fotos de la semana</h2><p class="hint">Hasta 6 fotos. La app las reduce para que quepan en el teléfono.</p><input type="file" id="inf_foto" accept="image/*" multiple onchange="agregarFotosInforme(event)"><div id="inf_fotos_box">'+fotosEditorHTML()+'</div></div>';
+  h+='<div class="card"><h2>Notas para el cliente</h2>'
+    +'<label>Trabajos realizados en la semana</label><textarea id="inf_notas" rows="3" oninput="INF_EDIT.notas=this.value" placeholder="Ej.: se vaciaron las columnas del eje A y se empezó el encofrado de vigas.">'+oEsc(e.notas)+'</textarea>'
+    +'<label>Lo que viene la próxima semana</label><textarea id="inf_prox" rows="2" oninput="INF_EDIT.proximaSemana=this.value" placeholder="Ej.: vigas y losa del segundo piso.">'+oEsc(e.proximaSemana)+'</textarea>'
+    +'<label>Observaciones o pedidos al cliente</label><textarea id="inf_obs" rows="2" oninput="INF_EDIT.observaciones=this.value" placeholder="Ej.: necesitamos el pago de la planilla para comprar el acero.">'+oEsc(e.observaciones)+'</textarea></div>';
+  h+='<div class="card"><div class="row acciones"><button class="btn verde" onclick="guardarInforme(false)">💾 Guardar informe</button><button class="btn" onclick="guardarInforme(true)">🖨️ Guardar e imprimir</button></div><p class="hint">Al guardar se actualiza el avance de las etapas en la obra y se toma una foto de los números de este corte. Los informes anteriores no cambian.</p></div>';
+  $("inedit").innerHTML=h;
+}
+function cambiarFechaInforme(){
+  if(!INF_EDIT) return; var o=getObra(INF_EDIT.obraId); if(!o) return;
+  var f=val("inf_fecha"); if(f) INF_EDIT.fecha=f;
+  /* Solo se actualiza la vista para mostrar el avance anterior de esa fecha; las notas ya estan guardadas en INF_EDIT por oninput. */
+  pintarEditorInforme();
+}
+function cambiarObraInforme(){
+  if(!INF_EDIT) return; var id=val("inf_obra"); var o=getObra(id); if(!o) return;
+  INF_EDIT.obraId=id; INF_EDIT.avances={}; (o.etapas||[]).forEach(function(et){ INF_EDIT.avances[et.id]=oAvanceEtapa(et); });
+  pintarEditorInforme();
+}
+function cambiarAvanceInforme(etapaId,val){
+  if(!INF_EDIT) return; var o=getObra(INF_EDIT.obraId); if(!o) return;
+  INF_EDIT.avances[etapaId]=oClamp(val,0,100);
+  var t=$("inf_avance"); if(t) t.textContent=oPct(avanceGeneralCon(o, INF_EDIT.avances));
+}
+function comprimirFoto(file, cb){
+  if(!file || String(file.type||"").indexOf("image/")!==0){ cb(null); return; }
+  var lector=new FileReader();
+  lector.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var max=1100, w=img.naturalWidth||img.width, h=img.naturalHeight||img.height; if(!w || !h){ cb(null); return; }
+        var esc=Math.min(1, max/Math.max(w,h)); w=Math.round(w*esc); h=Math.round(h*esc);
+        var c=document.createElement("canvas"); c.width=w; c.height=h; var ctx=c.getContext("2d");
+        ctx.fillStyle="#fff"; ctx.fillRect(0,0,w,h); ctx.drawImage(img,0,0,w,h);
+        cb(c.toDataURL("image/jpeg",0.62));
+      }catch(err){ cb(null); }
+    };
+    img.onerror=function(){ cb(null); };
+    img.src=lector.result;
+  };
+  lector.onerror=function(){ cb(null); };
+  lector.readAsDataURL(file);
+}
+function agregarFotosInforme(ev){
+  var files=Array.prototype.slice.call((ev.target && ev.target.files)||[]); if(ev.target) ev.target.value="";
+  if(!INF_EDIT || !files.length) return;
+  var libres=6-INF_EDIT.fotos.length; if(libres<=0){ aviso("Máximo 6 fotos por informe.","warn"); return; }
+  if(files.length>libres){ aviso("Solo se agregaron "+libres+" foto(s): el máximo es 6 por informe.","warn"); files=files.slice(0,libres); }
+  var hechas=0, fallidas=0;
+  files.forEach(function(f){ comprimirFoto(f,function(url){
+    if(url) INF_EDIT.fotos.push(url); else fallidas++;
+    hechas++; if(hechas===files.length){ pintarFotosInforme(); if(fallidas) aviso(fallidas+" foto(s) no se pudieron leer. Prueba con JPG o PNG.","warn"); }
+  }); });
+}
+function quitarFotoInforme(i){ if(!INF_EDIT) return; INF_EDIT.fotos.splice(i,1); pintarFotosInforme(); }
+function guardarInforme(imprimir){
+  var e=INF_EDIT; if(!e) return; var o=getObra(e.obraId); if(!o){ aviso("Elige una obra.","err"); return; }
+  var fecha=val("inf_fecha")||e.fecha; if(!fecha){ aviso("Elige la fecha del informe.","err"); return; }
+  e.fecha=fecha; e.notas=val("inf_notas"); e.proximaSemana=val("inf_prox"); e.observaciones=val("inf_obs"); e.version=val("inf_version")||"cliente";
+  (o.etapas||[]).forEach(function(et){ if(e.avances[et.id]!==undefined) oSetAvanceEtapa(et, e.avances[et.id]); });
+  if(!guardarDB()) return;
+  var anterior=oInformeAnterior(DB.informes, o.id, fecha);
+  var inf=oCrearInforme(o,{ fecha:fecha, fotos:e.fotos, notas:e.notas, proximaSemana:e.proximaSemana, observaciones:e.observaciones, version:e.version }, DB.transferencias, oSiguienteNumeroInforme(DB.informes, oAnioDe(fecha)), anterior);
+  DB.informes.push(inf); DB.contadorInforme++;
+  if(!guardarDB()){ DB.informes.pop(); aviso("No se pudo guardar el informe: falta espacio en el teléfono. Exporta un respaldo y borra fotos o informes antiguos. El avance de las etapas sí quedó guardado.","err"); return; }
+  INF_EDIT=null; OBRA_ID=o.id; OBRA_TAB="informes";
+  irInformes();
+  if(imprimir){ aviso("Informe guardado. Se abrió la impresión.","ok"); imprimirInforme(inf.id, inf.version); }
+  else { aviso("Informe guardado.","ok"); verInforme(inf.id); }
+}
+function verInforme(id){
+  var inf=DB.informes.filter(function(x){ return x.id===id; })[0]; if(!inf) return; var o=getObra(inf.obraId)||{}; var s=inf.snapshot||{};
+  var h='<h2>Informe '+(inf.numero||"")+'</h2><div class="small">'+oEsc(o.nombre||inf.obraNombre||"")+' · viernes '+oFechaLatina(inf.fecha)+'</div>'
+    +'<div class="kpis">'+kpi("Avance general", oPct(s.avanceGeneral))+kpi("Ejecutado", oDinero(s.ejecutado))+kpi("Pagado a la fecha", oDinero(s.cobrado))+kpi("Saldo por cobrar", oDinero(s.porCobrar))+'</div>';
+  if(inf.version==="interna") h+='<div class="kpis">'+kpi("Gastado", oDinero(s.gastado))+kpi("Utilidad a la fecha", oDinero(s.utilidadEjecutada), s.utilidadEjecutada<0?"neg":"")+kpi("Caja de la obra", oDinero(s.caja))+kpi("Utilidad proyectada", oDinero(s.utilidadProyectada))+'</div>';
+  h+='<div class="small" style="margin-top:8px">'+(inf.fotos||[]).length+' foto(s) · '+((inf.version==="interna")?"versión interna":"versión para el cliente")+'</div>';
+  if(inf.notas) h+='<label>Trabajos realizados</label><div class="small" style="white-space:pre-wrap">'+oEsc(inf.notas)+'</div>';
+  h+='<div class="row acciones" style="margin-top:12px"><button class="btn" onclick="imprimirInforme(\''+inf.id+'\',\'cliente\')">🖨️ Cliente / PDF</button><button class="btn gris" onclick="imprimirInforme(\''+inf.id+'\',\'interna\')">🖨️ Interna / PDF</button></div>'
+    +'<div class="row acciones" style="margin-top:8px"><button class="btn verde" onclick="whatsappInforme(\''+inf.id+'\')">📲 Enviar por WhatsApp</button><button class="btn rojo" onclick="borrarInforme(\''+inf.id+'\')">Borrar</button></div>'
+    +'<button class="btn gris full" style="margin-top:8px" onclick="cerrarModal()">Cerrar</button>';
+  abrirModal(h);
+}
+function informeHTML(inf, o, version){
+  var s=inf.snapshot||{}; var interna=(version==="interna");
+  o=o||{}; var etapaRows="";
+  (s.etapas||[]).forEach(function(e){
+    var ant=oAvanceAnterior(inf, e.id);
+    if(interna){
+      etapaRows+='<tr><td><b>'+oEsc(e.nombre)+'</b></td><td class="c">'+oPct(e.avance)+'</td><td class="n">'+oDinero(e.valor)+'</td><td class="n">'+oDinero(e.costoPresupuesto||0)+'</td><td class="n">'+oDinero(e.gasto||0)+'</td><td class="n">'+oDinero(e.utilidad||0)+'</td></tr>';
+    } else {
+      etapaRows+='<tr><td><b>'+oEsc(e.nombre)+'</b></td><td class="c">'+((ant!==null && ant!==undefined)? oPct(ant):"—")+'</td><td class="c">'+oPct(e.avance)+'</td><td class="n">'+oDinero(e.valor)+'</td><td class="n">'+oDinero(e.ejecutado)+'</td><td class="n">'+oDinero(oR2(e.valor-e.ejecutado))+'</td></tr>';
+    }
+  });
+  var h=oCabeceraDoc(empresa, logoSVG(50,"#393536","#FFFFFF"), "INFORME N.º "+String(inf.numero||""), "Corte: "+oFechaLatina(inf.fecha));
+  h+='<h1 class="pt">INFORME SEMANAL DE AVANCE DE OBRA</h1>';
+  if(interna) h+='<div class="interna">USO INTERNO · NO ENVIAR AL CLIENTE</div>';
+  h+='<div class="grid2"><div class="box"><b>OBRA</b><br>'+oEsc(o.nombre||inf.obraNombre||"")+'<br>'+(o.ubicacion? oEsc(o.ubicacion)+'<br>':"")+(((o.m2||0)>0)? oNum(o.m2)+' m²':"")+'</div><div class="box"><b>CLIENTE</b><br>'+oEsc((o.cliente&&o.cliente.nombre)||"")+'<br>'+((o.contrato&&o.contrato.numero)? "Contrato N.º "+oEsc(o.contrato.numero)+"<br>":"")+'Semana del viernes '+oFechaLatina(inf.fecha)+'</div></div>';
+  h+='<div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-top:8px"><span>AVANCE GENERAL DE LA OBRA</span><span>'+oPct(s.avanceGeneral)+'</span></div><div class="barra"><i style="width:'+oClamp(s.avanceGeneral,0,100)+'%"></i></div>';
+  h+='<h2 class="st">AVANCE POR ETAPA</h2>';
+  if(interna){
+    h+='<table><thead><tr><th>Etapa</th><th class="c">Avance</th><th class="n">Valor etapa</th><th class="n">Costo presup.</th><th class="n">Gastado real</th><th class="n">Utilidad a la fecha</th></tr></thead><tbody>'+etapaRows+'</tbody><tfoot><tr><td colspan="2">TOTALES (sin IVA)</td><td class="n">'+oDinero(s.subtotal)+'</td><td class="n">'+oDinero(s.costoPresupuestado)+'</td><td class="n">'+oDinero(s.gastado)+'</td><td class="n">'+oDinero(s.utilidadEjecutada)+'</td></tr></tfoot></table>';
+    h+='<div class="kk"><div><span>Contrato (con IVA)</span><b>'+oDinero(s.total)+'</b></div><div><span>Cobrado</span><b>'+oDinero(s.cobrado)+'</b></div><div><span>Caja de la obra</span><b>'+oDinero(s.caja)+'</b></div><div><span>Utilidad proyectada</span><b>'+oDinero(s.utilidadProyectada)+'</b></div><div><span>Por cobrar</span><b>'+oDinero(s.porCobrar)+'</b></div></div>';
+  } else {
+    h+='<table><thead><tr><th>Etapa</th><th class="c">Avance anterior</th><th class="c">Avance de hoy</th><th class="n">Valor de la etapa</th><th class="n">Ejecutado a la fecha</th><th class="n">Saldo por ejecutar</th></tr></thead><tbody>'+etapaRows+'</tbody><tfoot><tr><td colspan="3">TOTALES (valores sin IVA)</td><td class="n">'+oDinero(s.subtotal)+'</td><td class="n">'+oDinero(s.ejecutado)+'</td><td class="n">'+oDinero(oR2(s.subtotal-s.ejecutado))+'</td></tr></tfoot></table>';
+    h+='<div class="kk"><div><span>Valor del contrato (con IVA)</span><b>'+oDinero(s.total)+'</b></div><div><span>Ejecutado a la fecha (sin IVA)</span><b>'+oDinero(s.ejecutado)+'</b></div><div><span>Pagado por el cliente</span><b>'+oDinero(s.cobrado)+'</b></div><div><span>Saldo por cobrar</span><b>'+oDinero(s.porCobrar)+'</b></div><div><span>Saldo por ejecutar</span><b>'+oDinero(s.porEjecutar)+'</b></div></div>';
+  }
+  if(inf.notas) h+='<h2 class="st">TRABAJOS REALIZADOS EN LA SEMANA</h2><div class="notas">'+oEsc(inf.notas)+'</div>';
+  if(inf.proximaSemana) h+='<h2 class="st">LO QUE VIENE LA PRÓXIMA SEMANA</h2><div class="notas">'+oEsc(inf.proximaSemana)+'</div>';
+  if(inf.observaciones) h+='<h2 class="st">OBSERVACIONES</h2><div class="notas">'+oEsc(inf.observaciones)+'</div>';
+  if((inf.fotos||[]).length){ h+='<h2 class="st">FOTOGRAFÍAS DE LA SEMANA</h2><div class="fotos">'; inf.fotos.forEach(function(src){ h+='<figure><img src="'+src+'" alt="Foto del avance"></figure>'; }); h+='</div>'; }
+  h+='<p class="tc">'+(interna? "Documento de uso interno: incluye costos, caja y utilidad. No debe entregarse al cliente." : "Los valores de avance, ejecutado y pagado corresponden al corte del "+oFechaLatina(inf.fecha)+". Los valores de las etapas están expresados sin IVA; el valor del contrato incluye el IVA.")+'</p>';
+  h+='<div class="firma"><div>Entrega<br><b>'+oEsc(empresa.nombre||"CONTRATISTA")+'</b><br>Firma</div><div>Recibe<br><b>'+oEsc((o.cliente&&o.cliente.nombre)||"CLIENTE")+'</b><br>Firma</div></div>';
+  h+='<div class="foot">'+oEsc(empresa.nombre||"Mi Casa Soluciones")+(empresa.tel? " · WhatsApp +"+oEsc(empresa.tel):"")+(empresa.mail? " · "+oEsc(empresa.mail):"")+' · Informe generado el '+oFechaLatina(oHoyISO())+'</div>';
+  return h;
+}
+function imprimirInforme(id, version){
+  var inf=DB.informes.filter(function(x){ return x.id===id; })[0]; if(!inf) return; var o=getObra(inf.obraId)||{nombre:inf.obraNombre||""};
+  cerrarModal(); imprimirHTML(informeHTML(inf, o, version||inf.version||"cliente"));
+}
+function whatsappInforme(id, version){
+  var inf=DB.informes.filter(function(x){ return x.id===id; })[0]; if(!inf) return; var o=getObra(inf.obraId);
+  var tel=String((o&&o.cliente&&o.cliente.telefono)||"").replace(/[^0-9]/g,"");
+  var url="https://wa.me/"+tel+"?text="+encodeURIComponent(oTextoWhatsAppInforme(inf, o, empresa, version||inf.version));
+  window.open(url,"_blank");
+}
+function borrarInforme(id){
+  var inf=DB.informes.filter(function(x){ return x.id===id; })[0]; if(!inf) return;
+  if(!confirm("¿Borrar el informe "+(inf.numero||"")+" del "+oFechaLatina(inf.fecha)+"? Se borran también sus fotos.")) return;
+  DB.informes=DB.informes.filter(function(x){ return x.id!==id; }); guardarDB(); cerrarModal(); aviso("Informe borrado.","ok");
+  pintarInformes(); if(OBRA_TAB==="informes" && OBRA_ID) pintarObra();
+}
+
+/* ---------- Ajustes, respaldo y exportación ---------- */
+function guardarEmpresaAjustes(){
+  var prev=LS.get("empresa", null) || {};
+  var cambios={ nombre:val("aj_nombre")||"Mi Casa Soluciones", ruc:val("aj_ruc"), tel:val("aj_tel").replace(/[^0-9]/g,""),
+    mail:val("aj_mail"), dir:val("aj_dir"), lema:val("aj_lema"), garantia:Math.max(0,numVal("aj_garantia")), gestion:Math.max(0,numVal("aj_gestion")) };
+  var merged=Object.assign({}, prev, cambios);
+  try{ LS.set("empresa", merged); }catch(e){ aviso("No se pudo guardar la empresa: almacenamiento lleno.","err"); return; }
+  empresa=Object.assign({}, EMPRESA_DEF_G, merged);
+  aviso("Datos de la empresa guardados. Se usarán en los próximos contratos e informes.","ok");
+}
+function guardarConfigAjustes(){
+  DB.config.imprevistoPct=Math.max(0,numVal("aj_imp")); DB.config.retencionSubPct=Math.max(0,numVal("aj_ret"));
+  if(!guardarDB()) return; aviso("Valores por defecto guardados.","ok");
+}
+function descargarArchivo(nombre, contenido, tipo){
+  var b=new Blob([contenido],{type:tipo||"application/octet-stream"});
+  var url=URL.createObjectURL(b); var a=document.createElement("a"); a.href=url; a.download=nombre;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ try{ document.body.removeChild(a); URL.revokeObjectURL(url); }catch(e){} }, 600);
+}
+function exportarRespaldo(){
+  var data={v:1, tipo:"respaldo_obras_mcs", exportado:new Date().toISOString(), empresa:empresa, config:DB.config,
+    obras:DB.obras, informes:DB.informes, transferencias:DB.transferencias, contadorObra:DB.contadorObra, contadorInforme:DB.contadorInforme};
+  descargarArchivo("respaldo_obras_mcs_"+oHoyISO()+".json", JSON.stringify(data,null,1), "application/json");
+  aviso("Respaldo descargado. Guárdalo en tu correo o en la nube.","ok");
+}
+function leerRespaldoObra(ev){
+  var f=ev.target.files && ev.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var d=JSON.parse(r.result);
+      if(Array.isArray(d.cotizaciones) && !Array.isArray(d.obras)){ aviso("Ese archivo es un respaldo del Cotizador. Para usarlo, importa la cotización desde “Nueva obra → Desde una cotización guardada”.","warn"); return; }
+      if(!Array.isArray(d.obras)){ aviso("El archivo no parece un respaldo de Obra.","err"); return; }
+      if(!confirm("Esto reemplaza las "+DB.obras.length+" obra(s) y "+DB.informes.length+" informe(s) actuales por los del archivo. ¿Continuar?")) return;
+      DB=normalizarDB({v:1, obras:d.obras, informes:d.informes||[], transferencias:d.transferencias||[],
+        contadorObra:d.contadorObra||0, contadorInforme:d.contadorInforme||0, config:Object.assign({}, DB.config, d.config||{})});
+      if(d.empresa && typeof d.empresa==="object"){ var prev=LS.get("empresa", null)||{}; var merged=Object.assign({}, prev, d.empresa); try{ LS.set("empresa", merged); }catch(e){} empresa=Object.assign({}, EMPRESA_DEF_G, merged); }
+      if(!guardarDB()) return; OBRA_ID=null; INF_EDIT=null; aviso("Respaldo restaurado.","ok"); pintarAjustes();
+    }catch(e){ aviso("No pude leer el archivo. Revisa que sea un respaldo JSON de Obra.","err"); }
+  };
+  r.readAsText(f);
+}
+function codigoObra(id){ var o=getObra(id); return o? (o.codigo||"") : ""; }
+function csvCampo(v){ return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'; }
+function exportarMovimientosCSV(){
+  var filas=[["Obra","Codigo","Fecha","Movimiento","Categoria","Etapa","Metodo/Proveedor","Monto USD","Signo","Nota"]];
+  (DB.obras||[]).forEach(function(o){
+    (o.ingresos||[]).forEach(function(i){ filas.push([o.nombre||"", o.codigo||"", i.fecha||"", "Ingreso", LBL_ING[i.tipo]||i.tipo||"", nombreEtapa(o,i.etapaId)||"General", LBL_MET[i.metodo]||i.metodo||"", oNum(i.monto).toFixed(2), "+", i.nota||""]); });
+    (o.gastos||[]).forEach(function(g){ filas.push([o.nombre||"", o.codigo||"", g.fecha||"", "Gasto", LBL_GAS[g.tipo]||g.tipo||"", nombreEtapa(o,g.etapaId)||"General", g.proveedor||"", oNum(g.monto).toFixed(2), "-", g.nota||""]); });
+  });
+  (DB.transferencias||[]).forEach(function(t){
+    filas.push([nombreObra(t.desde), codigoObra(t.desde), t.fecha||"", "Transferencia", "Entre obras", "", "Enviada a "+nombreObra(t.hacia), oNum(t.monto).toFixed(2), "-", t.nota||""]);
+    filas.push([nombreObra(t.hacia), codigoObra(t.hacia), t.fecha||"", "Transferencia", "Entre obras", "", "Recibida de "+nombreObra(t.desde), oNum(t.monto).toFixed(2), "+", t.nota||""]);
+  });
+  if(filas.length===1){ aviso("No hay movimientos para exportar.","warn"); return; }
+  var csv=filas.map(function(r){ return r.map(csvCampo).join(";"); }).join("\r\n");
+  descargarArchivo("movimientos_mcs_"+oHoyISO()+".csv", "\uFEFF"+csv, "text/csv;charset=utf-8");
+  aviso("Movimientos exportados en CSV. Se abre en Excel o Google Sheets.","ok");
+}
+function borrarTodoObra(){
+  if(!confirm("Esto borra TODAS las obras, informes, fotos y transferencias de esta app en este dispositivo. No toca las cotizaciones ni los clientes del Cotizador. ¿Continuar?")) return;
+  if(!confirm("Última confirmación: esta acción no se puede deshacer. ¿Borrar todos los datos de Obra?")) return;
+  try{ localStorage.removeItem("mcs_obras"); }catch(e){}
+  DB=normalizarDB(null); OBRA_ID=null; INF_EDIT=null;
+  aviso("Datos de Obra borrados.","ok"); irCartera();
+}
+function pintarAjustes(){
+  var kb=Math.round(JSON.stringify(DB).length/1024);
+  var h="";
+  h+='<div class="card"><h2>Datos de la empresa</h2><p class="hint" style="margin-top:0">Salen en los contratos y en los informes. Se comparten con el Cotizador porque se guardan en el mismo dispositivo.</p>'
+    +'<label>Nombre comercial</label><input id="aj_nombre" value="'+oEsc(empresa.nombre||"")+'">'
+    +'<div class="row"><div><label>RUC</label><input id="aj_ruc" value="'+oEsc(empresa.ruc||"")+'"></div><div><label>Teléfono / WhatsApp (593...)</label><input id="aj_tel" inputmode="tel" value="'+oEsc(empresa.tel||"")+'"></div></div>'
+    +'<label>Correo</label><input id="aj_mail" value="'+oEsc(empresa.mail||"")+'">'
+    +'<label>Dirección / ciudad</label><input id="aj_dir" value="'+oEsc(empresa.dir||"")+'">'
+    +'<label>Lema</label><input id="aj_lema" value="'+oEsc(empresa.lema||"")+'">'
+    +'<div class="row"><div><label>Garantía (meses)</label><input id="aj_garantia" type="number" min="0" step="1" value="'+oNum(empresa.garantia===undefined?12:empresa.garantia)+'"></div><div><label>Gestión y garantía (%)</label><input id="aj_gestion" type="number" min="0" max="50" step="1" value="'+oNum(empresa.gestion===undefined?10:empresa.gestion)+'"></div></div>'
+    +'<button class="btn verde full" style="margin-top:12px" onclick="guardarEmpresaAjustes()">Guardar datos de la empresa</button></div>';
+  h+='<div class="card"><h2>Valores por defecto</h2><div class="row"><div><label>Imprevistos (%)</label><input id="aj_imp" type="number" min="0" max="50" step="1" value="'+oNum(DB.config.imprevistoPct)+'"></div><div><label>Retención a subcontratistas (%)</label><input id="aj_ret" type="number" min="0" max="30" step="1" value="'+oNum(DB.config.retencionSubPct)+'"></div></div>'
+    +'<p class="hint">Se usan al crear obras y subcontratos nuevos. No cambian las obras que ya tienes.</p><button class="btn gris full" onclick="guardarConfigAjustes()">Guardar valores</button></div>';
+  h+='<div class="card"><h2>Respaldo y exportación</h2><p class="hint" style="margin-top:0">El respaldo incluye obras, ingresos, gastos, transferencias, informes y fotos. Guárdalo en tu correo o en la nube cada semana.</p>'
+    +'<button class="btn ambar full" onclick="exportarRespaldo()">⬇️ Exportar respaldo (JSON)</button>'
+    +'<label>Restaurar un respaldo</label><input type="file" id="aj_file" accept=".json,application/json" onchange="leerRespaldoObra(event)">'
+    +'<p class="hint">Reemplaza todos los datos de Obra de este dispositivo. No toca las cotizaciones ni los clientes del Cotizador.</p>'
+    +'<button class="btn gris full" style="margin-top:8px" onclick="exportarMovimientosCSV()">📊 Exportar movimientos a CSV</button>'
+    +'<p class="hint">Uso actual: aproximadamente '+kb+' KB de los ~5.000 KB que suele permitir el navegador. Las fotos son lo que más ocupa: si el teléfono se llena, exporta el respaldo y borra informes antiguos.</p></div>';
+  h+='<div class="card"><h2>Cómo trabajar cada semana</h2>'
+    +'<ol class="hint" style="padding-left:20px;line-height:1.7;margin-top:4px"><li><b>Viernes:</b> abre la obra, mueve el avance de cada etapa y registra los gastos de la semana.</li><li>Entra a <b>Viernes → Nuevo informe</b>, agrega 2 o 3 fotos y las notas.</li><li>Imprime el PDF para el cliente o envíalo por WhatsApp.</li><li>Registra los pagos del cliente en <b>Dinero → + Ingreso</b>. Si una obra usa dinero de otra, regístralo como <b>transferencia</b>.</li><li>Si una etapa la hace un subcontratista, deja su contrato a precio cerrado en <b>Contratos</b>.</li></ol>'
+    +'<p class="hint">¿Necesitas una cotización nueva? <a href="cotizador.html">Abrir el Cotizador</a> · <a href="index.html">Volver al inicio</a></p></div>';
+  h+='<div class="card"><h2>Mantenimiento</h2><button class="btn gris full" onclick="cargarDemo()">🏠 Cargar obra de ejemplo</button>'
+    +'<button class="btn gris full" style="margin-top:8px" onclick="irCartera()">Ir a mis obras</button>'
+    +'<hr class="hr"><button class="btn rojo full" onclick="borrarTodoObra()">Borrar todos los datos de esta app</button>'
+    +'<p class="hint">Borra obras, informes, fotos y transferencias. No borra las cotizaciones, los clientes ni los datos de la empresa del Cotizador.</p></div>';
+  h+='<p class="hint" style="text-align:center;padding:0 8px 12px">Mi Casa Obras v1.0 · Los cálculos son de apoyo para tu gestión. Los modelos de contrato son orientativos: revísalos con tu abogado y confírmalos en la notaría. Los datos se guardan solo en este dispositivo.</p>';
+  $("ajustes").innerHTML=h;
+}
+
+/* ---------- Arranque ---------- */
+function init(){
+  $("hdrlogo").innerHTML=logoSVG(34,"#FFB000","#393538");
+  pintarCartera(); mostrarVista("v-cartera");
+  try{
+    var cid=new URLSearchParams(location.search).get("cotizacion");
+    if(cid) importarCotizacionPorId(cid);
+  }catch(e){}
+  try{ if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){}); }catch(e){}
+}
+init();
+</script>
+</body>
+</html>

@@ -1547,6 +1547,7 @@ function pintarHistorial(){
     h+='<div class="item"><div class="nm">'+esc(c.numero)+' · '+esc(c.cliente.nombre)+'</div>'
       +'<div class="meta">'+fLatina(c.fecha)+' · '+c.items.length+' partidas · Total '+money(t.total)+'</div>'
       +'<div class="row"><button class="btn gris sm" onclick="cargarCotizacion(\''+c.id+'\')">Abrir</button>'
+      +'<button class="btn ambar sm" onclick="gestionarObra(\''+c.id+'\')">🏗️ Gestionar obra</button>'
       +'<button class="btn gris sm" onclick="waGuardada(\''+c.id+'\')">WhatsApp</button>'
       +'<button class="btn rojo sm" onclick="borrarCotizacion(\''+c.id+'\')">Borrar</button></div></div>';
   });
@@ -1560,6 +1561,8 @@ function waGuardada(id){
   var c=null; cotizaciones.forEach(function(x){ if(x.id===id) c=x; });
   if(c) window.open("https://wa.me/"+(c.cliente.telefono||"").replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(textoWhatsApp(c,emp)),"_blank");
 }
+/* Lleva la cotizacion guardada a la app de Gestion de Obra. */
+function gestionarObra(id){ window.location.href="obras.html?cotizacion="+encodeURIComponent(id); }
 function borrarCotizacion(id){
   if(!confirm("¿Borrar esta cotización?")) return;
   cotizaciones=cotizaciones.filter(function(c){ return c.id!==id; });
