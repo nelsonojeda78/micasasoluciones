@@ -14,16 +14,19 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 | Herramienta | Qué hace |
 |---|---|
 | 🏠 **Inicio** (`index.html`) | Pantalla de entrada con el acceso a las cinco aplicaciones |
-| 📄 **Cotizador** (`cotizador.html`) | Cotiza en minutos y envía por **WhatsApp** o **PDF**. Catálogo de **304 partidas** (41 técnicas por etapa), selector por etapa y subcapítulo, desglose de **material + mano de obra + servicios de terceros + gestión y garantía**, **lista automática de materiales por etapa**, lista de "incluye" y "no incluye", IVA, anticipo y **plazo estimado de obra** con imprevistos |
-| 🏗️ **Gestión de obra** (`obras.html`) | Controla la obra **después de contratarla**: etapas (excavación, cimentación, estructura, mampostería, acabados), avance con fotos, **caja independiente por obra**, ingresos y gastos, **subcontratos a precio cerrado**, contratos con **firmas autenticadas ante notario** y **acta de entrega final**. Agrega las partidas que faltan **desde el catálogo del Cotizador** (con buscador y filtro por etapa), calcula la **lista de materiales por etapa** y los costos con terceros. Cada viernes genera el **informe para el cliente** (PDF o WhatsApp) en versión cliente o interna |
+| 📄 **Cotizador** (`cotizador.html`) | Cotiza en minutos y envía por **WhatsApp** o **PDF**. Catálogo de **305 partidas** (42 técnicas por etapa), selector por etapa y subcapítulo que bloquea duplicados, medidas de volumen m³ con espesor, desglose de **material + mano de obra + servicios de terceros + gestión y garantía**, **lista automática de materiales por etapa**, lista de "incluye" y "no incluye", IVA, anticipo y **plazo estimado de obra** con imprevistos |
+| 🏗️ **Gestión de obra** (`obras.html`) | Controla la obra **después de contratarla**: etapas (excavación, cimentación, estructura, mampostería, acabados), avance con fotos, **caja independiente por obra**, ingresos y gastos, **subcontratos a precio cerrado**, contratos con **firmas autenticadas ante notario** y **acta de entrega final**. Agrega las partidas que faltan **desde el catálogo del Cotizador** (con buscador y filtro por etapa, sin permitir duplicados), calcula la **lista de materiales por etapa** y los costos con terceros. Cada viernes genera el **informe para el cliente** (PDF o WhatsApp) en versión cliente o interna |
 | 🧮 **Calculadora de materiales** (`calculadora_materiales.html`) | 25 actividades en 6 rubros: obra gris, acabados, carpintería, **estructura metálica**, instalaciones y herramientas. Calcula cuánto comprar antes de empezar |
 | ✂️ **Despiece y corte** (`despiece_melamina.html`) | Optimiza el corte de tableros de melamina: reparte las piezas con el menor sobrante |
 | 📊 **Precios de mercado** (`encuesta_precios.html`) | Encuesta telefónica a proveedores, con análisis por **mediana** y exportación a Excel |
 
-> El catálogo del cotizador incluye **304 partidas**: las **263 comerciales** por rubro (agua, luz,
+> El catálogo del cotizador incluye **305 partidas**: las **263 comerciales** por rubro (agua, luz,
 > metal, diseño, madera, color, gypsum, albañilería con **concreto armado**, materiales, mano de obra
-> y servicios) y **41 partidas técnicas de obra** por etapa, más **63 recetas de materiales**. Hay
+> y servicios) y **42 partidas técnicas de obra** por etapa, más **64 recetas de materiales**. Hay
 > **107 materiales** con precio de referencia del mercado ecuatoriano.
+>
+> **v1.4.1:** el selector bloquea dos veces la misma partida del catálogo con una alerta; los desagües
+> y las acometidas de agua y luz están en CIMENTACIÓN; las medidas de m³ piden largo, ancho y espesor.
 
 ---
 
@@ -43,7 +46,8 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 - **Presupuesto técnico por etapas y lista de compras automática:** las partidas se agrupan como en la
   obra (excavación, cimentación, estructura, mampostería, acabados), el PDF imprime subtotales por etapa
   y un anexo opcional con los materiales. En Gestión de obra, la lista de materiales se calcula por
-  etapa a partir de las recetas y se puede imprimir o enviar por WhatsApp.
+  etapa a partir de las recetas y se puede imprimir o enviar por WhatsApp. El selector marca las
+  partidas que ya están y bloquea el segundo intento con una alerta.
 - **Con base normativa ecuatoriana**: las partidas de estructura metálica citan la **NEC-SE-AC**,
   **NEC-SE-DS** y **AWS D1.1**; las de concreto armado citan la **NEC-SE-HM**, el **ACI 318** y la
   **NEC-SE-GC**. La soldadura se ofrece con soldador calificado y la garantía escrita de **12 meses**
@@ -126,9 +130,9 @@ node _herramientas/pruebas/probar_obras_navegador.js    # necesita Edge o Chrome
 node _herramientas/pruebas/probar_catalogo_tecnico_navegador.js    # necesita Edge o Chrome
 ```
 
-**Total: 680 comprobaciones de lógica y cálculo** (184 cotizador · 167 calculadora · 68 despiece ·
-78 encuesta · 140 Gestión de obra · 43 catálogo técnico), **314 referencias de cableado** en las seis
-páginas y **104 comprobaciones en navegador real** (71 Gestión de obra + 33 catálogo/materiales), todas
+**Total: 690 comprobaciones de lógica y cálculo** (186 cotizador · 167 calculadora · 68 despiece ·
+78 encuesta · 140 Gestión de obra · 51 catálogo técnico), **317 referencias de cableado** en las seis
+páginas y **112 comprobaciones en navegador real** (71 Gestión de obra + 41 catálogo/materiales), todas
 en verde.
 
 ---
