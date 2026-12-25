@@ -242,7 +242,7 @@ textarea{resize:vertical}
 <body>
 <div class="hdr"><a class="marca" href="index.html" title="Ir a la pantalla principal de las herramientas">
   <span id="hdrlogo"></span>
-  <span><span class="t">GESTIÓN DE OBRA</span><br><span class="s">Mi Casa Soluciones · v1.2</span></span>
+  <span><span class="t">GESTIÓN DE OBRA</span><br><span class="s">Mi Casa Soluciones · v1.3</span></span>
 <span class="ir">⌂ Inicio</span></a></div>
 
 <div class="wrap">
@@ -690,44 +690,48 @@ function oTextoWhatsAppInforme(inf, obra, empresa, version){
 }
 
 /* ---------- Obra de ejemplo para conocer la aplicación ---------- */
-function oObraDemo(codigo, fechaBase){
+/* Las cantidades corresponden a una casa de 96 m². Las partidas se construyen con el catálogo
+   vigente para que precios, costos, etapas y recetas coincidan con lo que el usuario verá. */
+var DEMO_OBRA_SPEC = [
+  ["EXC-01",96], ["EXC-06",1], ["EXC-07",96], ["EXC-08",40], ["EXC-09",24],
+  ["CIM-01",96], ["CIM-02",8], ["CIM-03",6], ["CIM-04",800], ["CIM-05",50],
+  ["CIM-06",96], ["CIM-08",1], ["ACA-11",5], ["ACA-12",2], ["ACA-14",2],
+  ["ALB-18",46], ["ALB-19",54], ["ALB-15",96], ["ALB-12",900], ["ALB-11",140],
+  ["EST-03",110], ["EST-04",24],
+  ["ALB-06",190], ["ALB-07",380], ["ALB-08",96], ["ALB-14",140],
+  ["ACA-02",96], ["ACA-05",96], ["ACA-07",12], ["ACA-08",20], ["ACA-09",8],
+  ["ACA-10",1], ["AGU-03",8], ["COL-02",320], ["ACA-16",96]
+];
+function oObraDemo(codigo, fechaBase, catalogo){
   var hoy=fechaBase||oHoyISO();
-  var obra=oNuevaObra({ codigo:codigo||"OB-DEMO", nombre:"Casa modelo 96 m² (ejemplo)",
+  var obra=oNuevaObra({ codigo:codigo||"OB-DEMO", nombre:"Casa modelo 96 m² (ejemplo en ejecución)",
     cliente:{nombre:"Cliente de ejemplo", cedula:"0900000000000", telefono:"593900000000", email:""},
     ubicacion:"La Libertad, Santa Elena (ejemplo)", m2:96, tipo:"Vivienda", fechaInicio:oSumarDias(hoy,-36), plazoDias:90,
     estado:"en_ejecucion", ivaPct:15, anticipoPct:60, imprevistoPct:5, retencionSubPct:5,
     origen:{demo:true}, contrato:{numero:"CT-EJEMPLO-001", fecha:oSumarDias(hoy,-38), ciudad:"La Libertad",
       notaria:"Notaría de ejemplo", notario:"Notario de ejemplo", protocolo:"Protocolo de ejemplo", firmado:true,
-      nota:"Datos de ejemplo: reemplázalos por los reales."} });
+      nota:"Datos de ejemplo. Puedes editar esta obra o usarla como guía para tu propia obra."} });
   var E={}; obra.etapas.forEach(function(e){ E[e.clave]=e; });
-  function pa(clave, desc, uni, cant, precio, cmat, cmo){
-    var et=E[clave]; if(!et) return;
-    et.partidas.push({id:oId("pa"), codigo:"", descripcion:desc, unidad:uni, cantidad:cant, precio:precio, costoMaterial:cmat, costoManoObra:cmo, avance:0});
+  var cmap={};
+  (catalogo||[]).forEach(function(it){ if(it && it.codigo) cmap[it.codigo]=it; });
+  if(!Object.keys(cmap).length && typeof CATALOGO_OBRA_DEF!=="undefined"){
+    CATALOGO_OBRA_DEF.forEach(function(it){ if(it && it.codigo) cmap[it.codigo]=it; });
   }
-  pa("excavacion","Replanteo y nivelación","global",1,180,20,100);
-  pa("excavacion","Excavación manual en terreno normal","m3",42,20,0,10);
-  pa("excavacion","Relleno y compactado con material de sitio","m3",16,16,2,4);
-  pa("excavacion","Eliminación de material excedente","m3",22,14,0,8);
-  pa("cimentacion","Zapata aislada de hormigón armado","unidad",12,125,35,25);
-  pa("cimentacion","Cimiento corrido de hormigón ciclópeo","m",36,38,12,8);
-  pa("cimentacion","Contrapiso de hormigón simple","m2",96,12,3,2);
-  pa("cimentacion","Acero de refuerzo fy=4200","kg",600,1.95,1.05,0);
-  pa("cimentacion","Encofrado y desencofrado","m2",40,14,2,4);
-  pa("estructura","Columna de hormigón armado","m",46,52,10,12);
-  pa("estructura","Viga de hormigón armado","m",54,45,9,10);
-  pa("estructura","Losa alivianada de hormigón armado","m2",96,68,18,12);
-  pa("estructura","Acero de refuerzo fy=4200","kg",1400,1.95,1.05,0);
-  pa("estructura","Encofrado y desencofrado","m2",200,14.5,2,4);
-  pa("mamposteria","Muro de bloque o ladrillo","m2",190,16,7,0);
-  pa("mamposteria","Tarrajeo o enlucido de pared","m2",380,9,2.5,0);
-  pa("mamposteria","Enlucido de cielo raso","m2",96,11,3,0);
-  pa("mamposteria","Filos, bruñas y remates","m",140,4,1,0);
-  pa("acabados","Cerámica de piso 60x60","m2",96,22,12,4);
-  pa("acabados","Pintura interior (dos manos)","m2",320,6.5,1.8,2.5);
-  pa("acabados","Puerta entamborada con marco","unidad",5,180,120,30);
-  pa("acabados","Ventana de aluminio y vidrio","unidad",6,150,110,20);
-  pa("acabados","Punto eléctrico (tomacorriente o interruptor)","punto",40,40,8,18);
-  pa("acabados","Punto sanitario de agua o desagüe","punto",12,60,20,25);
+  function clonar(x){ return x ? JSON.parse(JSON.stringify(x)) : x; }
+  function paC(cod, cant){
+    var it=cmap[cod]; if(!it) return;
+    var clave=it.etapa||oEtapaDePartida(it), et=E[clave]; if(!et) return;
+    var rep=oRepartoItem(it, 10);
+    var pa={id:oId("pa"), codigo:it.codigo, descripcion:it.descripcion, unidad:it.unidad, cantidad:cant, precio:it.precio,
+      costoMaterial:rep.material, costoManoObra:rep.mano, costoTerceros:rep.terceros, avance:0,
+      capitulo:it.capitulo||"", subcapitulo:it.subcapitulo||"", tecnica:esPartidaTecnicaObra(it)?1:0,
+      materiales:clonar(it.receta)||[]};
+    if(it.mano) pa.mano=clonar(it.mano);
+    if(it.terceros) pa.terceros=clonar(it.terceros);
+    if(it.incl) pa.incl=it.incl; if(it.no) pa.no=it.no; if(it.notaReceta) pa.notaReceta=it.notaReceta;
+    et.partidas.push(pa);
+  }
+  DEMO_OBRA_SPEC.forEach(function(x){ paC(x[0], x[1]); });
   /* Avances de ejemplo */
   oSetAvanceEtapa(E.excavacion,100); oSetAvanceEtapa(E.cimentacion,70);
   oSetAvanceEtapa(E.estructura,30); oSetAvanceEtapa(E.mamposteria,0); oSetAvanceEtapa(E.acabados,0);
@@ -750,7 +754,6 @@ function oObraDemo(codigo, fechaBase){
   obra.gastos.push({id:oId("ga"), fecha:oSumarDias(hoy,-37), monto:250, tipo:"permiso", etapaId:"", proveedor:"Municipio (ejemplo)", nota:"Tasa de permisos de construcción."});
   return obra;
 }
-
 
 /* ---------- Contratos (texto listo para imprimir) ---------- */
 function oClausula(titulo, texto){ return "<div class=\"cl\"><b class=\"ct\">"+oEsc(titulo)+"</b>"+texto+"</div>"; }
@@ -1389,15 +1392,15 @@ function cargarDemo(){
   cerrarModal();
   var existente=DB.obras.filter(function(o){ return o.origen && o.origen.demo; })[0];
   if(existente){ abrirObra(existente.id); aviso("Ya tienes la obra de ejemplo cargada; la abrí por ti.","ok"); return; }
-  var obra=oObraDemo(oSiguienteCodigoObra(DB.obras), oHoyISO());
+  var obra=oObraDemo(oSiguienteCodigoObra(DB.obras), oHoyISO(), catalogoObras());
   var inf=oCrearInforme(obra,{ fecha:oViernesDe(oHoyISO()),
     notas:"Semana de ejemplo: se terminó la excavación y avanzó la cimentación. Se compraron materiales para la estructura.",
     proximaSemana:"Continuar la estructura y recibir el anticipo de mampostería.",
-    observaciones:"Obra de ejemplo para conocer los informes, el dinero y los contratos. Puedes borrarla cuando quieras.",
+    observaciones:"Obra de ejemplo en ejecución, armada con partidas técnicas del catálogo y sus recetas. Puedes editarla o usarla como guía para tu propia obra.",
     version:"cliente" }, DB.transferencias, oSiguienteNumeroInforme(DB.informes, oAnioDe(oHoyISO())), null);
   DB.obras.push(obra); DB.informes.push(inf); DB.contadorObra++; DB.contadorInforme++;
   if(!guardarDB()){ DB.obras.pop(); DB.informes.pop(); return; }
-  aviso("Cargué una obra de ejemplo. Puedes borrarla desde Editar obra.","ok");
+  aviso("Cargué una obra de ejemplo en ejecución. Puedes editarla o usarla como guía para tu propia obra.","ok");
   abrirObra(obra.id);
 }
 function importarCotizacionPorId(id){
@@ -2328,7 +2331,7 @@ function pintarAjustes(){
     +'<button class="btn gris full" style="margin-top:8px" onclick="irCartera()">Ir a mis obras</button>'
     +'<hr class="hr"><button class="btn rojo full" onclick="borrarTodoObra()">Borrar todos los datos de esta app</button>'
     +'<p class="hint">Borra obras, informes, fotos y transferencias. No borra las cotizaciones, los clientes ni los datos de la empresa del Cotizador.</p></div>';
-  h+='<p class="hint" style="text-align:center;padding:0 8px 12px">Mi Casa Obras v1.2 · Los cálculos son de apoyo para tu gestión. Los modelos de contrato son orientativos: revísalos con tu abogado y confírmalos en la notaría. Los datos se guardan solo en este dispositivo.</p>';
+  h+='<p class="hint" style="text-align:center;padding:0 8px 12px">Mi Casa Obras v1.3 · Los cálculos son de apoyo para tu gestión. Los modelos de contrato son orientativos: revísalos con tu abogado y confírmalos en la notaría. Los datos se guardan solo en este dispositivo.</p>';
   $("ajustes").innerHTML=h;
 }
 
