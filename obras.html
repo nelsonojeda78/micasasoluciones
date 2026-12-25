@@ -692,6 +692,7 @@ function oTextoWhatsAppInforme(inf, obra, empresa, version){
 /* ---------- Obra de ejemplo para conocer la aplicación ---------- */
 /* Las cantidades corresponden a una casa de 96 m². Las partidas se construyen con el catálogo
    vigente para que precios, costos, etapas y recetas coincidan con lo que el usuario verá. */
+var DEMO_OBRA_VERSION = 2;
 var DEMO_OBRA_SPEC = [
   ["EXC-01",96], ["EXC-06",1], ["EXC-07",96], ["EXC-08",40], ["EXC-09",24],
   ["CIM-01",96], ["CIM-02",8], ["CIM-03",6], ["CIM-04",800], ["CIM-05",50],
@@ -711,6 +712,7 @@ function oObraDemo(codigo, fechaBase, catalogo){
     origen:{demo:true}, contrato:{numero:"CT-EJEMPLO-001", fecha:oSumarDias(hoy,-38), ciudad:"La Libertad",
       notaria:"Notaría de ejemplo", notario:"Notario de ejemplo", protocolo:"Protocolo de ejemplo", firmado:true,
       nota:"Datos de ejemplo. Puedes editar esta obra o usarla como guía para tu propia obra."} });
+  obra.demoVersion=DEMO_OBRA_VERSION;
   var E={}; obra.etapas.forEach(function(e){ E[e.clave]=e; });
   var cmap={};
   (catalogo||[]).forEach(function(it){ if(it && it.codigo) cmap[it.codigo]=it; });
@@ -1141,6 +1143,7 @@ function pintarCartera(){
 function pintarObra(){
   var o=obraActual(); if(!o){ irCartera(); return; }
   var res=oResumenObra(o, DB.transferencias);
+  var demoVieja=(o.origen && o.origen.demo && oNum(o.demoVersion)<DEMO_OBRA_VERSION);
   var tabs=[["resumen","Resumen"],["etapas","Etapas"],["materiales","Materiales"],["dinero","Dinero"],["contratos","Contratos"],["informes","Informes"]];
   var tb=""; tabs.forEach(function(t){ tb+='<button class="'+(OBRA_TAB===t[0]?"on":"")+'" onclick="tabObra(\''+t[0]+'\')">'+t[1]+'</button>'; });
   var h='<button class="btn gris sm" style="margin-bottom:8px" onclick="irCartera()">‹ Cartera</button>'
@@ -1150,7 +1153,8 @@ function pintarObra(){
     +'<div>'+estadoPill(o.estado)+((o.origen&&o.origen.demo)?' <span class="pill ambar">ejemplo</span>':"")+'</div></div>'
     +'<div class="bar'+(res.avance>=100?" verde":"")+'" style="margin-top:10px"><i style="width:'+oClamp(res.avance,0,100)+'%"></i></div>'
     +'<div class="row" style="justify-content:space-between;gap:8px"><span class="small">Avance general <b>'+oPct(res.avance)+'</b></span><span class="small">Contrato (con IVA) <b>'+oDinero(res.total)+'</b></span></div>'
-    +'<div class="row acciones" style="margin-top:10px"><button class="btn gris sm" onclick="abrirEditarObra()">✏️ Editar obra</button><button class="btn gris sm" onclick="abrirEditarContrato()">📄 Firma y notaría</button></div></div>'
+    +'<div class="row acciones" style="margin-top:10px"><button class="btn gris sm" onclick="abrirEditarObra()">✏️ Editar obra</button><button class="btn gris sm" onclick="abrirEditarContrato()">📄 Firma y notaría</button></div>'
+    +(demoVieja? '<div class="alerta ambar" style="margin-top:10px">Esta obra de ejemplo es de una versión anterior. <button class="btn ambar sm" onclick="cargarDemo()">🔄 Actualizar ejemplo</button></div>':'')+'</div>'
     +'<div class="otabs">'+tb+'</div><div id="obra_tab"></div>';
   $("obra").innerHTML=h;
   var body="";
@@ -1391,7 +1395,17 @@ function borrarObra(){
 function cargarDemo(){
   cerrarModal();
   var existente=DB.obras.filter(function(o){ return o.origen && o.origen.demo; })[0];
-  if(existente){ abrirObra(existente.id); aviso("Ya tienes la obra de ejemplo cargada; la abrí por ti.","ok"); return; }
+  if(existente && oNum(existente.demoVersion)>=DEMO_OBRA_VERSION){
+    abrirObra(existente.id); aviso("Ya tienes la obra de ejemplo cargada; la abrí por ti.","ok"); return;
+  }
+  if(existente){
+    if(!window.confirm("La obra de ejemplo se actualizó con partidas técnicas. ¿Quieres reemplazar tu copia anterior? Se borrarán sus partidas, informes y transferencias de ejemplo.")){
+      abrirObra(existente.id); return;
+    }
+    DB.obras=DB.obras.filter(function(x){ return x.id!==existente.id; });
+    DB.informes=DB.informes.filter(function(i){ return i.obraId!==existente.id; });
+    DB.transferencias=DB.transferencias.filter(function(t){ return t.desde!==existente.id && t.hacia!==existente.id; });
+  }
   var obra=oObraDemo(oSiguienteCodigoObra(DB.obras), oHoyISO(), catalogoObras());
   var inf=oCrearInforme(obra,{ fecha:oViernesDe(oHoyISO()),
     notas:"Semana de ejemplo: se terminó la excavación y avanzó la cimentación. Se compraron materiales para la estructura.",

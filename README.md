@@ -30,7 +30,8 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 >
 > **v1.4.2:** la obra de ejemplo *Casa modelo 96 m² (ejemplo en ejecución)* usa 35 partidas técnicas
 > del catálogo con sus recetas, materiales por etapa, instalaciones tempranas, costos de terceros y
-> mampostería subcontratada. Se puede editar o usar como guía para una obra propia.
+> mampostería subcontratada. Se puede editar o usar como guía para una obra propia. Si ya tenías
+> cargado el ejemplo anterior, la app ofrece reemplazarlo con confirmación.
 
 ---
 
@@ -136,7 +137,7 @@ node _herramientas/pruebas/probar_catalogo_tecnico_navegador.js    # necesita Ed
 
 **Total: 694 comprobaciones de lógica y cálculo** (186 cotizador · 167 calculadora · 68 despiece ·
 78 encuesta · 144 Gestión de obra · 51 catálogo técnico), **317 referencias de cableado** en las seis
-páginas y **112 comprobaciones en navegador real** (71 Gestión de obra + 41 catálogo/materiales), todas
+páginas y **113 comprobaciones en navegador real** (72 Gestión de obra + 41 catálogo/materiales), todas
 en verde.
 
 ---
