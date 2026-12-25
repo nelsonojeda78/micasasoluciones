@@ -143,12 +143,37 @@ code{background:var(--arena);padding:1px 5px;border-radius:5px;font-size:13px}
 .hdr a.marca:focus-visible{outline:2px solid var(--ambar);outline-offset:3px;border-radius:8px}
 .hdr .ir{font-size:11px;font-weight:700;opacity:.6;margin-left:auto;white-space:nowrap}
 @media(max-width:430px){.hdr .ir{display:none}}
+/* ===== Catálogo por etapas y materiales por etapa (v3) ===== */
+.grp{background:var(--arena);padding:6px 10px;font-size:10.5px;font-weight:800;letter-spacing:.3px;color:var(--gris);text-transform:uppercase;border-bottom:1px solid var(--borde)}
+.grp.sep{border-top:2px solid var(--borde)}
+.etq{display:inline-block;background:#FFF3D6;color:#8A5E00;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:800;margin-left:4px;vertical-align:middle}
+.apu{font-size:11.5px;color:var(--gris);margin-top:3px;line-height:1.45}
+.mat-et{border:1.5px solid var(--borde);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#fff}
+.mat-et h4{margin:0 0 6px;font-size:13px;letter-spacing:.3px;display:flex;justify-content:space-between;gap:8px}
+.mat-et h4 span{font-size:11px;color:var(--gris);font-weight:600;text-align:right}
+.mat-tab{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mat-tab table{width:100%;border-collapse:collapse;font-size:12.5px}
+.mat-tab th{background:var(--arena);text-align:left;padding:5px 6px;font-size:10px;text-transform:uppercase;color:var(--gris);white-space:nowrap}
+.mat-tab td{padding:5px 6px;border-top:1px solid var(--borde);vertical-align:top}
+.mat-tab td.n{text-align:right;white-space:nowrap}
+.chk{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13.5px;color:var(--carbon);font-weight:600;text-transform:none;letter-spacing:0;cursor:pointer}
+.chk input{width:auto;accent-color:var(--ambar);padding:0}
+.mat-etapa{margin-top:6px}
+.mat-nota{font-size:11.5px;color:var(--gris);margin-top:4px}
+@media print{
+  #print tr.etapa-row td{background:#F4F1EC;font-weight:800;font-size:9.4px;letter-spacing:.3px;text-transform:uppercase;border-top:2px solid #FFB000}
+  #print .pdes{font-size:8.2px;color:#444;margin-top:2px;line-height:1.35}
+  #print .anexo{page-break-before:always}
+  #print .anexo h2.st{margin-top:10px}
+  #print .mat-print th{background:#F4F1EC}
+}
+@media(max-width:560px){.mat-et h4{flex-direction:column;gap:2px}.mat-et h4 span{text-align:left}}
 </style>
 </head>
 <body>
 <div class="hdr"><a class="marca" href="index.html" title="Ir a la pantalla principal de las herramientas">
   <span id="hdrlogo"></span>
-  <span><span class="t">COTIZADOR</span><br><span class="s">Mi Casa Soluciones · v2.5</span></span>
+  <span><span class="t">COTIZADOR</span><br><span class="s">Mi Casa Soluciones · v2.6</span></span>
 <span class="ir">⌂ Inicio</span></a></div>
 
 <div class="wrap">
@@ -253,20 +278,22 @@ code{background:var(--arena);padding:1px 5px;border-radius:5px;font-size:13px}
   <section class="view" id="v-mat">
     <div class="card">
       <h2>Materiales para la obra</h2>
-      <p class="hint">Calcula el material por rubro y genera el reporte de compra desde la cotización actual.</p>
+      <p class="hint">La lista se calcula automáticamente con las partidas de la cotización actual: cantidades por etapa y cantidad práctica de compra. No tienes que calcular nada a mano.</p>
+      <div id="m_reporte"></div>
+      <div class="row acciones" style="margin-top:10px">
+        <button class="btn ambar sm" onclick="imprimirMateriales()">🖨️ Imprimir / PDF</button>
+        <button class="btn verde sm" onclick="enviarMaterialesWhatsApp()">📲 Enviar por WhatsApp</button>
+      </div>
+      <p class="hint">La lista sirve tanto si compras tú los materiales como si los compra el cliente. Si los compra el cliente, ajusta los precios de la cotización o acuerda el descuento por materiales.</p>
 
-      <h3 style="margin:14px 0 4px">💧 Puntos de agua con termofusión (PPR)</h3>
+      <hr style="margin:16px 0;border:0;border-top:1px solid var(--borde)">
+      <h3 style="margin:14px 0 4px">💧 Calculadora rápida de puntos de agua (PPR)</h3>
       <p class="hint">Cada punto incluye el tendido desde el alimentador hasta la salida: trazado, picado, termofusión a 260 °C y prueba de presión. Mano de obra de referencia: $8,50–14/pto (APU ≈ $9,60/pto).</p>
       <div class="row">
         <div><label>Puntos de agua fría</label><input id="m_af" type="number" min="0" step="1" value="0" oninput="calcAguaMat()"></div>
         <div><label>Puntos de agua caliente</label><input id="m_ac" type="number" min="0" step="1" value="0" oninput="calcAguaMat()"></div>
       </div>
       <div id="m_agua"></div>
-
-      <hr style="margin:16px 0;border:0;border-top:1px solid var(--borde)">
-      <h3 style="margin-bottom:4px">📦 Reporte desde la cotización</h3>
-      <p class="hint">Material necesario para las partidas de la cotización que tienen receta (puntos de agua, tubería…).</p>
-      <div id="m_reporte"></div>
     </div>
   </section>
 
@@ -912,7 +939,13 @@ CAR-33|2|Instalación, alineación y regulación de bisagras, correderas y pisto
 CAR-34|3|Empotrado, nivelación, fijación a la pared y ajuste final de puertas y cajones.|Los trabajos de albañilería del empotrado.
 `;
 const DETALLE = parsearDetalle(DETALLE_TXT);
-const CATALOGO_VERSION = 3;
+const CATALOGO_VERSION = 4;
+/* ==CATALOGO-TECNICO-INICIO== */
+var CATALOGO_TECNICO_DEF = [{"codigo":"EXC-01","descripcion":"Replanteo y nivelación topográfica de la obra","unidad":"m2","precio":1.65,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Obras preliminares y provisionales","mat":0.17,"mo":0.09,"ter":1.2,"incl":"Replanteo topográfico con estación total o nivel de obra: ejes estructurales, niveles de referencia, estacas, cal y piola; verificación de linderos y entrega de plano de replanteo. Tolerancia de nivelación de ±5 mm.","no":"Estudio de suelos, licencias municipales, movimiento de tierras y cerramiento provisional.","tecnica":1,"receta":[{"n":"Cal para replanteo","u":"kg","q":0.05,"e":0},{"n":"Estaca de madera para replanteo","u":"unidad","q":0.2,"e":1},{"n":"Piola de replanteo (rollo 100 m)","u":"rollo","q":0.01,"e":1}],"mano":[{"n":"Ayudante de obra","rol":"ayudante","h":0.02,"p":4.34}],"terceros":[{"n":"Topografía y replanteo con estación total","u":"m2","q":1,"p":1.2}],"notaReceta":""},{"codigo":"EXC-02","descripcion":"Cerramiento provisional de obra con malla y postes","unidad":"m","precio":4.9,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Obras preliminares y provisionales","mat":3.74,"mo":0.67,"ter":0,"incl":"Cerramiento provisional con postes metálicos cada 2,50 m, malla naranja de 1,20 m de alto, cinta de señalización y puerta provisional de acceso; incluye transporte, montaje y desmontaje.","no":"Cerramiento definitivo, muros, portones automáticos y permisos municipales.","tecnica":1,"receta":[{"n":"Malla naranja de seguridad (rollo 50 m)","u":"rollo","q":0.025,"e":1},{"n":"Poste metálico para cerramiento (2,4 m)","u":"unidad","q":0.35,"e":1},{"n":"Cinta de señalización (rollo)","u":"rollo","q":0.02,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.05,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.1,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"EXC-03","descripcion":"Obrador provisional y baño químico (alquiler mensual)","unidad":"mes","precio":159.5,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Obras preliminares y provisionales","mat":0,"mo":0,"ter":145,"incl":"Alquiler mensual de caseta provisional para obrador y baño químico con mantenimiento semanal, transporte, instalación y retiro. Para un frente de obra de hasta 10 trabajadores.","no":"Servicios básicos, internet, vigilancia y limpieza interna extraordinaria.","tecnica":1,"receta":[],"mano":[],"terceros":[{"n":"Alquiler de caseta provisional de obra","u":"mes","q":1,"p":60},{"n":"Alquiler de baño químico con mantenimiento semanal","u":"mes","q":1,"p":85}],"notaReceta":""},{"codigo":"EXC-04","descripcion":"Equipos de protección personal y señalización de obra","unidad":"mes","precio":46.75,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Obras preliminares y provisionales","mat":42.5,"mo":0,"ter":0,"incl":"Equipo de protección personal (casco, gafas, protección auditiva, guantes, botas y chaleco) y señalización preventiva (conos, cinta y botiquín). Reposición mensual para el frente de trabajo. Conforme al Reglamento de Seguridad y Salud en el Trabajo (D.E. 2393).","no":"Capacitación, exámenes médicos ocupacionales, seguros y equipos especiales para trabajo en altura.","tecnica":1,"receta":[{"n":"Equipo de protección personal (kit)","u":"kit","q":0.5,"e":1},{"n":"Señalización, conos y botiquín","u":"global","q":1,"e":0}],"mano":[],"terceros":[],"notaReceta":""},{"codigo":"EXC-05","descripcion":"Representante técnico de obra (honorarios mensuales)","unidad":"mes","precio":495,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Obras preliminares y provisionales","mat":0,"mo":0,"ter":450,"incl":"Honorarios mensuales de representante técnico para dirección técnica de la obra, revisión de planos y coordinación con la fiscalización o el municipio. Profesional con título registrado.","no":"Tasas, derechos municipales, permisos de construcción, estudios y diseños adicionales.","tecnica":1,"receta":[],"mano":[],"terceros":[{"n":"Honorarios de representante técnico (arquitecto o ingeniero civil)","u":"mes","q":1,"p":450}],"notaReceta":""},{"codigo":"EXC-06","descripcion":"Estudio de suelos y ensayos de laboratorio","unidad":"global","precio":462,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Obras preliminares y provisionales","mat":0,"mo":0,"ter":420,"incl":"Estudio de suelos con ensayos de laboratorio (granulometría, límites de Atterberg, corte directo y densidad), capacidad portante admisible y recomendaciones de cimentación; informe firmado por ingeniero geotécnico. Conforme a NEC-SE-GC.","no":"Excavación de calicatas, permisos de acceso y ensayos especiales solicitados por el diseñador.","tecnica":1,"receta":[],"mano":[],"terceros":[{"n":"Estudio de suelos con ensayos de laboratorio e informe firmado por ingeniero geotécnico","u":"global","q":1,"p":420}],"notaReceta":""},{"codigo":"EXC-07","descripcion":"Desbroce, limpieza y nivelación superficial del terreno","unidad":"m2","precio":0.5,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Obras preliminares y provisionales","mat":0,"mo":0.44,"ter":0,"incl":"Desbroce, limpieza y retiro de capa vegetal de 15 cm; tala menor, perfilado y nivelación superficial del área de implantación.","no":"Eliminación de escombros, excavación en roca y movimiento de tierras masivo.","tecnica":1,"receta":[],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.02,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.08,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"EXC-08","descripcion":"Excavación mecanizada con retroexcavadora en terreno normal","unidad":"m3","precio":6.4,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Movimiento de tierras","mat":0,"mo":0.17,"ter":5.63,"incl":"Excavación mecanizada con retroexcavadora en terreno normal: corte, perfilado y conformación de taludes; incluye operador, combustible y ayudante de obra. Rendimiento de referencia de 8 m³/h en banco.","no":"Volquetas y eliminación del material, excavación en roca, entibado y bombeo de agua.","tecnica":1,"receta":[],"mano":[{"n":"Ayudante de obra","rol":"ayudante","h":0.04,"p":4.34}],"terceros":[{"n":"Retroexcavadora con operador","u":"hora","q":0.125,"p":45}],"notaReceta":""},{"codigo":"EXC-09","descripcion":"Relleno y compactado con material de préstamo","unidad":"m3","precio":20.2,"capitulo":"Obra nueva","etapa":"excavacion","subcapitulo":"Movimiento de tierras","mat":17.25,"mo":1.1,"ter":0,"incl":"Relleno con material de préstamo seleccionado, tendido en capas de 20 cm y compactado al 95 % del Proctor estándar; incluye material puesto en obra. Conforme a NEC-SE-GC.","no":"Ensayos de densidad de campo y material granular de mejoramiento estructural.","tecnica":1,"receta":[{"n":"Material de préstamo puesto en obra","u":"m3","q":1.15,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.05,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.2,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"CIM-01","descripcion":"Solado de limpieza de hormigón f'c=140, espesor 5 cm","unidad":"m2","precio":5.55,"capitulo":"Obra nueva","etapa":"cimentacion","subcapitulo":"Hormigón armado y cimentación","mat":4.41,"mo":0.53,"ter":0.1,"incl":"Solado de limpieza de hormigón f'c=140 kg/cm², espesor 5 cm, sobre terreno nivelado y compactado; incluye cemento, arena, ripio, agua, colocación, nivelación y curado. Conforme a NEC-SE-HM y ACI 318.","no":"Acero de refuerzo, impermeabilización, zapatas y encofrado.","tecnica":1,"receta":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.313,"e":1},{"n":"Arena gruesa","u":"m3","q":0.027,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.034,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.04,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.08,"p":4.34}],"terceros":[{"n":"Mezcladora de concreto (alquiler)","u":"m3","q":0.05,"p":2}],"notaReceta":""},{"codigo":"CIM-02","descripcion":"Hormigón f'c=210 en zapatas y plintos","unidad":"m3","precio":126.7,"capitulo":"Obra nueva","etapa":"cimentacion","subcapitulo":"Hormigón armado y cimentación","mat":105.17,"mo":7.99,"ter":2,"incl":"Hormigón f'c=210 kg/cm² en zapatas y plintos, dosificación 1:2:2 con 413,5 kg de cemento por m³, arena 0,52 m³ y ripio 0,53 m³; incluye desperdicio del 5 %, vibrado, curado y toma de muestras. Conforme a NEC-SE-HM y ACI 318.","no":"Acero de refuerzo, encofrado, excavación, solado y relleno.","tecnica":1,"receta":[{"n":"Cemento Portland","u":"saco 50 kg","q":8.68,"e":1},{"n":"Arena gruesa","u":"m3","q":0.546,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.557,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.6,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":1.2,"p":4.34}],"terceros":[{"n":"Mezcladora y vibrador de concreto (alquiler)","u":"m3","q":1,"p":2}],"notaReceta":""},{"codigo":"CIM-03","descripcion":"Hormigón f'c=210 en vigas de riostra y cimiento corrido","unidad":"m3","precio":126.7,"capitulo":"Obra nueva","etapa":"cimentacion","subcapitulo":"Hormigón armado y cimentación","mat":105.17,"mo":7.99,"ter":2,"incl":"Hormigón f'c=210 kg/cm² en vigas de riostra y cimiento corrido, dosificación 1:2:2; incluye desperdicio del 5 %, vibrado, curado y toma de muestras. Conforme a NEC-SE-HM y ACI 318.","no":"Acero de refuerzo, encofrado, excavación, solado y relleno.","tecnica":1,"receta":[{"n":"Cemento Portland","u":"saco 50 kg","q":8.68,"e":1},{"n":"Arena gruesa","u":"m3","q":0.546,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.557,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.6,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":1.2,"p":4.34}],"terceros":[{"n":"Mezcladora y vibrador de concreto (alquiler)","u":"m3","q":1,"p":2}],"notaReceta":""},{"codigo":"CIM-04","descripcion":"Acero de refuerzo fy=4200 en cimentación (cortado y colocado)","unidad":"kg","precio":1.6,"capitulo":"Obra nueva","etapa":"cimentacion","subcapitulo":"Hormigón armado y cimentación","mat":1.2,"mo":0.22,"ter":0,"incl":"Acero de refuerzo fy=4200 kg/cm² para cimentación: corte, doblado, amarre y colocación; incluye varillas, alambre y desperdicio. Ganchos y traslapos según NEC-SE-HM y NTE INEN 102.","no":"Ensayos de tracción, soldadura de refuerzo y acero de elementos complementarios.","tecnica":1,"receta":[{"n":"Acero de refuerzo fy=4200","u":"kg","q":1.05,"e":0},{"n":"Alambre de amarre","u":"kg","q":0.02,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.02,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.03,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"CIM-05","descripcion":"Encofrado y desencofrado de cimentación","unidad":"m2","precio":7.85,"capitulo":"Obra nueva","etapa":"cimentacion","subcapitulo":"Hormigón armado y cimentación","mat":4.85,"mo":2.26,"ter":0,"incl":"Encofrado y desencofrado de cimentación con madera o tablero, puntales, clavos y desmoldante; incluye armado, nivelación, arriostramiento y dos usos de la madera.","no":"Encofrado metálico especial, andamios y acabado visto.","tecnica":1,"receta":[{"n":"Madera o tablero para encofrado","u":"m2","q":0.8,"e":0},{"n":"Clavos","u":"kg","q":0.03,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.3,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.2,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"CIM-06","descripcion":"Impermeabilización de cimentación con manto asfáltico","unidad":"m2","precio":4.95,"capitulo":"Obra nueva","etapa":"cimentacion","subcapitulo":"Impermeabilización y drenaje","mat":4.02,"mo":0.45,"ter":0,"incl":"Impermeabilización de cimentación con manto asfáltico autoadhesivo, imprimante, solapes de 10 cm y protección; incluye cortes y desperdicio.","no":"Drenaje, relleno y protección con mortero.","tecnica":1,"receta":[{"n":"Manto asfáltico autoadhesivo (rollo 10 m²)","u":"rollo","q":0.12,"e":1},{"n":"Imprimante asfáltico","u":"galón","q":0.05,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.04,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.06,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"CIM-07","descripcion":"Drenaje francés perimetral con geotextil, grava y tubería perforada","unidad":"m","precio":9.5,"capitulo":"Obra nueva","etapa":"cimentacion","subcapitulo":"Impermeabilización y drenaje","mat":7.54,"mo":1.07,"ter":0,"incl":"Drenaje francés perimetral: geotextil, grava y tubería PVC perforada de 4 pulg con pendiente mínima del 1 %; incluye traslapos y conexión a caja.","no":"Excavación, cajas de revisión y disposición final del agua.","tecnica":1,"receta":[{"n":"Geotextil no tejido (rollo 50 m²)","u":"rollo","q":0.03,"e":1},{"n":"Grava para drenaje","u":"m3","q":0.1,"e":0},{"n":"Tubería PVC perforada 4 pulg","u":"m","q":1.05,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.08,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.16,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"EST-01","descripcion":"Estructura de madera tratada para cubierta (pares y correas)","unidad":"m2","precio":11.6,"capitulo":"Obra nueva","etapa":"estructura","subcapitulo":"Cubiertas y techos","mat":8.05,"mo":2.48,"ter":0,"incl":"Estructura de madera tratada para cubierta: pares, correas y clavadores separados 0,60 m, con clavos y tornillos galvanizados; incluye cortes, empalmes y tratamiento. Conforme al diseño estructural.","no":"Cubierta, fieltro, cumbrera, canales y pintura.","tecnica":1,"receta":[{"n":"Madera tratada para correas","u":"m","q":2.2,"e":0},{"n":"Clavos","u":"kg","q":0.08,"e":0},{"n":"Tornillo autoperforante con neopreno (caja 100 u)","u":"caja","q":0.03,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.3,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.25,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"EST-02","descripcion":"Cubierta de teja española de arcilla con fieltro y cumbrera","unidad":"m2","precio":25.15,"capitulo":"Obra nueva","etapa":"estructura","subcapitulo":"Cubiertas y techos","mat":20.79,"mo":2.03,"ter":0,"incl":"Cubierta de teja española de arcilla colocada sobre fieltro asfáltico y estructura existente; incluye cumbrera, traslapo mínimo de 7 cm, cortes, tornillería galvanizada y desperdicio. Pendiente mínima del 25 %.","no":"Estructura de madera o metálica, canales, bajantes e impermeabilización.","tecnica":1,"receta":[{"n":"Teja española de arcilla","u":"unidad","q":14.5,"e":1},{"n":"Cumbrera de arcilla","u":"unidad","q":0.35,"e":1},{"n":"Fieltro asfáltico (rollo 10 m²)","u":"rollo","q":0.11,"e":1},{"n":"Tornillo autoperforante con neopreno (caja 100 u)","u":"caja","q":0.02,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.25,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.2,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"EST-03","descripcion":"Cubierta de chapa ondulada galvanizada sobre correas metálicas","unidad":"m2","precio":22.3,"capitulo":"Obra nueva","etapa":"estructura","subcapitulo":"Cubiertas y techos","mat":18.21,"mo":1.8,"ter":0.25,"incl":"Cubierta de chapa ondulada galvanizada con correas de perfil metálico, tornillos autoperforantes con neopreno, solape y sellado; incluye corte, montaje y puntos de soldadura. Conforme al diseño estructural y a la NEC-SE-AC.","no":"Estructura principal de soporte, pintura, canales y bajantes.","tecnica":1,"receta":[{"n":"Chapa ondulada galvanizada","u":"m2","q":1.1,"e":0},{"n":"Perfil de acero para correas","u":"kg","q":4.5,"e":0},{"n":"Tornillo autoperforante con neopreno (caja 100 u)","u":"caja","q":0.08,"e":1},{"n":"Electrodo 6013","u":"kg","q":0.05,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.2,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.2,"p":4.34}],"terceros":[{"n":"Andamio certificado (alquiler)","u":"m2-mes","q":0.1,"p":2.5}],"notaReceta":""},{"codigo":"EST-04","descripcion":"Canaleta de aguas lluvias en lámina galvanizada","unidad":"m","precio":5.25,"capitulo":"Obra nueva","etapa":"estructura","subcapitulo":"Cubiertas y techos","mat":4.2,"mo":0.54,"ter":0,"incl":"Canaleta de aguas lluvias en lámina galvanizada calibre 26, desarrollo 0,40 m, uniones remachadas y selladas, soportes cada 1,00 m y pendiente mínima del 1 %.","no":"Bajantes, rejillas y conexión a la red municipal.","tecnica":1,"receta":[{"n":"Lámina galvanizada calibre 26","u":"m2","q":0.45,"e":0},{"n":"Remache para lámina (caja 100 u)","u":"caja","q":0.01,"e":1},{"n":"Silicona para exterior (cartucho)","u":"unidad","q":0.05,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.06,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.06,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"EST-05","descripcion":"Impermeabilización de cubierta plana con membrana asfáltica","unidad":"m2","precio":4.95,"capitulo":"Obra nueva","etapa":"estructura","subcapitulo":"Cubiertas y techos","mat":4.02,"mo":0.45,"ter":0,"incl":"Impermeabilización de cubierta plana con membrana asfáltica autoadhesiva, imprimante, solapes de 10 cm y remates en paredes y sumideros.","no":"Pendientes, mortero de protección, aislamiento térmico y pruebas de estanqueidad.","tecnica":1,"receta":[{"n":"Manto asfáltico autoadhesivo (rollo 10 m²)","u":"rollo","q":0.12,"e":1},{"n":"Imprimante asfáltico","u":"galón","q":0.05,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.05,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.05,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"MAM-01","descripcion":"Muro de bloque de hormigón 20x20x40 cm","unidad":"m2","precio":17.35,"capitulo":"Obra nueva","etapa":"mamposteria","subcapitulo":"Mampostería y refuerzos","mat":13.95,"mo":1.8,"ter":0,"incl":"Muro de bloque de hormigón de 20x20x40 cm, junta de 1 cm, mortero de asentado 1:5, plomada, nivel y limpieza; incluye bloque, mortero y desperdicio. Conforme a NEC-SE-MP y al diseño estructural para muros portantes.","no":"Revoques, columnas de confinamiento, dinteles y refuerzo horizontal.","tecnica":1,"receta":[{"n":"Bloque de hormigón 20x20x40 cm","u":"unidad","q":12.2,"e":1},{"n":"Cemento Portland","u":"saco 50 kg","q":0.086,"e":1},{"n":"Arena gruesa","u":"m3","q":0.015,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.2,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.2,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"MAM-02","descripcion":"Azotado impermeable con mortero 1:3 e hidrófugo","unidad":"m2","precio":1.9,"capitulo":"Obra nueva","etapa":"mamposteria","subcapitulo":"Revoques y enlucidos","mat":1.17,"mo":0.54,"ter":0,"incl":"Azotado impermeable con mortero 1:3 e hidrófugo, espesor 1 cm, en zonas húmedas (baños, cocina y lavandería); incluye aplicación, nivelación y curado.","no":"Impermeabilización con membrana y revestimiento cerámico.","tecnica":1,"receta":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.09,"e":1},{"n":"Arena gruesa","u":"m3","q":0.01,"e":0},{"n":"Hidrófugo para mortero (1 L)","u":"litro","q":0.03,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.06,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.06,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"MAM-03","descripcion":"Malla de refuerzo de fibra de vidrio en revoques","unidad":"m2","precio":1.55,"capitulo":"Obra nueva","etapa":"mamposteria","subcapitulo":"Revoques y enlucidos","mat":1.21,"mo":0.18,"ter":0,"incl":"Malla de refuerzo de fibra de vidrio en revoques, traslapo de 10 cm y fijación con mortero; previene fisuras por cambios de material.","no":"Revoques, masillado y pintura.","tecnica":1,"receta":[{"n":"Malla de fibra de vidrio","u":"m2","q":1.1,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.02,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.02,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"MAM-04","descripcion":"Columna de confinamiento de hormigón armado 20x20 cm","unidad":"m","precio":14.45,"capitulo":"Obra nueva","etapa":"mamposteria","subcapitulo":"Mampostería y refuerzos","mat":12,"mo":1.13,"ter":0,"incl":"Columna de confinamiento de hormigón armado de 20x20 cm, f c=210 kg/cm², acero longitudinal y estribos, encofrado y curado; incluye desperdicio. Conforme a NEC-SE-MP y NEC-SE-HM.","no":"Excavación, dado de cimentación, revoque y pintura.","tecnica":1,"receta":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.347,"e":1},{"n":"Arena gruesa","u":"m3","q":0.0218,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.0223,"e":0},{"n":"Acero de refuerzo fy=4200","u":"kg","q":6,"e":0},{"n":"Madera o tablero para encofrado","u":"m2","q":0.2,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.15,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.1,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"ACA-01","descripcion":"Piso de cerámica 45x45 cm con adhesivo y fragua","unidad":"m2","precio":14.95,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Pisos y revestimientos","mat":11.9,"mo":1.67,"ter":0,"incl":"Piso de cerámica de 45x45 cm con adhesivo cementicio, fragua, junta de 3 mm y cortes; incluye cerámica, adhesivo, fragua y desperdicio del 8 %.","no":"Contrapiso, nivelación, zócalos, guardas y sellado de juntas.","tecnica":1,"receta":[{"n":"Cerámica 45x45 cm (caja 2,23 m²)","u":"caja","q":0.484,"e":1},{"n":"Adhesivo para cerámica (saco 25 kg)","u":"saco","q":0.18,"e":1},{"n":"Fragua para cerámica (bolsa 2 kg)","u":"bolsa","q":0.25,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.22,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.15,"p":4.34}],"terceros":[],"notaReceta":"Incluye 8 % de desperdicio; el contrapiso y la nivelación se cotizan aparte."},{"codigo":"ACA-02","descripcion":"Piso de porcelanato 60x60 cm con doble encolado","unidad":"m2","precio":19.65,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Pisos y revestimientos","mat":16.03,"mo":1.81,"ter":0,"incl":"Piso de porcelanato de 60x60 cm con doble encolado, adhesivo, fragua y cortes; incluye porcelanato, adhesivo, fragua y desperdicio del 8 %.","no":"Contrapiso, nivelación, zócalos y sellado de juntas.","tecnica":1,"receta":[{"n":"Porcelanato 60x60 cm (caja 1,80 m²)","u":"caja","q":0.6,"e":1},{"n":"Adhesivo para cerámica (saco 25 kg)","u":"saco","q":0.22,"e":1},{"n":"Fragua para cerámica (bolsa 2 kg)","u":"bolsa","q":0.27,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.25,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.15,"p":4.34}],"terceros":[],"notaReceta":"Doble encolado y 8 % de desperdicio; el contrapiso se cotiza aparte."},{"codigo":"ACA-03","descripcion":"Zócalo o guarda polvo de cerámica de 8 cm","unidad":"m","precio":3.45,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Pisos y revestimientos","mat":2.79,"mo":0.32,"ter":0,"incl":"Zócalo o guarda polvo de cerámica de 8 cm con adhesivo y fragua; incluye cortes, nivelación y limpieza.","no":"Cerámica de piso principal y sellado de juntas.","tecnica":1,"receta":[{"n":"Zócalo o guarda polvo","u":"m","q":1.05,"e":0},{"n":"Adhesivo para cerámica (saco 25 kg)","u":"saco","q":0.01,"e":1},{"n":"Fragua para cerámica (bolsa 2 kg)","u":"bolsa","q":0.02,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.04,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.03,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"ACA-04","descripcion":"Piso laminado o de duela con espuma niveladora","unidad":"m2","precio":20.3,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Pisos y revestimientos","mat":17.96,"mo":0.45,"ter":0,"incl":"Piso laminado o de duela con espuma niveladora, cortes y junta perimetral; incluye desperdicio del 8 %.","no":"Nivelación del contrapiso, zócalos y transiciones.","tecnica":1,"receta":[{"n":"Piso laminado o duela","u":"m2","q":1.08,"e":0},{"n":"Espuma niveladora para piso","u":"m2","q":1.02,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.06,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.04,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"ACA-05","descripcion":"Nivelación de piso con mortero de cemento 1:4, espesor 2 cm","unidad":"m2","precio":2.5,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Pisos y revestimientos","mat":1.87,"mo":0.36,"ter":0,"incl":"Nivelación de piso con mortero de cemento 1:4, espesor 2 cm; incluye cemento, arena y curado; base lista para piso terminado.","no":"Piso terminado, impermeabilización y juntas.","tecnica":1,"receta":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.152,"e":1},{"n":"Arena gruesa","u":"m3","q":0.021,"e":0}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.04,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.04,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"ACA-06","descripcion":"Sellado de juntas de piso con sellador elastomérico","unidad":"m","precio":0.85,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Pisos y revestimientos","mat":0.55,"mo":0.18,"ter":0,"incl":"Limpieza de junta, colocación de cordón de respaldo y sellador elastomérico de poliuretano; incluye cortes, protección y limpieza final.","no":"Aserrado de juntas, sellado estructural y juntas de dilatación de diseño especial.","tecnica":1,"receta":[{"n":"Sellador elastomérico para juntas (cartucho 300 ml)","u":"cartucho","q":0.1,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.02,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.02,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"ACA-07","descripcion":"Punto de iluminación con canalización y cableado (sin luminaria)","unidad":"punto","precio":16.85,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones eléctricas","mat":14.21,"mo":1.08,"ter":0,"incl":"Punto de iluminación: canalización embebida conduit de 3/4 pulg, cable THHN 14 AWG fase y neutro, caja octogonal, boquilla y accesorios; incluye cortes, fijación y pruebas. No incluye la luminaria. Conforme a NEC-SB-IE y CPE INEN 019.","no":"Luminaria, interruptor, breakers, tablero y obra civil de resane.","tecnica":1,"receta":[{"n":"Tubería conduit PVC 3/4 pulg","u":"m","q":8,"e":0},{"n":"Cable THHN 14 AWG","u":"m","q":16,"e":0},{"n":"Caja octogonal para alumbrado","u":"unidad","q":1,"e":1},{"n":"Curva, copla y abrazadera para conduit","u":"unidad","q":2,"e":1},{"n":"Cinta aislante","u":"rollo","q":0.03,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.12,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.12,"p":4.34}],"terceros":[],"notaReceta":"Recorrido promedio de 8 m por punto, cable de 14 AWG fase y neutro."},{"codigo":"ACA-08","descripcion":"Punto de tomacorriente doble 2P+T con puesta a tierra","unidad":"punto","precio":38.25,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones eléctricas","mat":33.26,"mo":1.49,"ter":0,"incl":"Punto de tomacorriente doble 2P+T con placa: canalización conduit de 3/4 pulg, cable THHN 12 AWG fase y neutro, cable de tierra 12 AWG verde, caja rectangular y accesorios; incluye pruebas. Conforme a NEC-SB-IE y CPE INEN 019.","no":"Tablero, breaker, resane y pintura.","tecnica":1,"receta":[{"n":"Tubería conduit PVC 3/4 pulg","u":"m","q":8,"e":0},{"n":"Cable THHN 12 AWG","u":"m","q":24,"e":0},{"n":"Cable THHN verde 12 AWG","u":"m","q":8,"e":0},{"n":"Caja rectangular para tomas e interruptores","u":"unidad","q":1,"e":1},{"n":"Tomacorriente doble 2P+T con placa","u":"unidad","q":1,"e":1},{"n":"Curva, copla y abrazadera para conduit","u":"unidad","q":2,"e":1},{"n":"Cinta aislante","u":"rollo","q":0.05,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.18,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.15,"p":4.34}],"terceros":[],"notaReceta":"Recorrido promedio de 8 m con cable de fase, neutro y tierra."},{"codigo":"ACA-09","descripcion":"Punto de interruptor simple con canalización y cableado","unidad":"punto","precio":14.65,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones eléctricas","mat":12.38,"mo":0.9,"ter":0,"incl":"Punto de interruptor simple: canalización conduit de 3/4 pulg, cable THHN 14 AWG, caja rectangular, interruptor con placa y accesorios; incluye pruebas. Conforme a NEC-SB-IE y CPE INEN 019.","no":"Luminarias, tablero y resane de acabados.","tecnica":1,"receta":[{"n":"Tubería conduit PVC 3/4 pulg","u":"m","q":6,"e":0},{"n":"Cable THHN 14 AWG","u":"m","q":12,"e":0},{"n":"Caja rectangular para tomas e interruptores","u":"unidad","q":1,"e":1},{"n":"Interruptor simple con placa","u":"unidad","q":1,"e":1},{"n":"Curva, copla y abrazadera para conduit","u":"unidad","q":2,"e":1},{"n":"Cinta aislante","u":"rollo","q":0.03,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.1,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.1,"p":4.34}],"terceros":[],"notaReceta":"Recorrido promedio de 6 m por punto."},{"codigo":"ACA-10","descripcion":"Tablero de distribución monofásico de 12 circuitos con breakers","unidad":"unidad","precio":100.55,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones eléctricas","mat":86.9,"mo":4.49,"ter":0,"incl":"Tablero de distribución monofásico de 12 circuitos con breaker principal de 40 A, 8 breakers derivados de 20 A, cableado de entrada y salida, rotulado y pruebas. Conforme a NEC-SB-IE y CPE INEN 019.","no":"Acometida desde el medidor, puesta a tierra, trámites y resane.","tecnica":1,"receta":[{"n":"Tablero de distribución 12 circuitos","u":"unidad","q":1,"e":1},{"n":"Breaker 1x20 A","u":"unidad","q":8,"e":1},{"n":"Breaker principal 1x40 A","u":"unidad","q":1,"e":1},{"n":"Cable THHN 10 AWG","u":"m","q":12,"e":0},{"n":"Cable THHN 12 AWG","u":"m","q":6,"e":0},{"n":"Cinta aislante","u":"rollo","q":0.1,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.5,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.5,"p":4.34}],"terceros":[],"notaReceta":"Verifique carga, calibre de conductores y breaker según el diseño eléctrico."},{"codigo":"ACA-11","descripcion":"Punto de desagüe sanitario PVC 2 pulg (lavabo, ducha o fregadero)","unidad":"punto","precio":24.65,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones sanitarias","mat":20.15,"mo":2.25,"ter":0,"incl":"Punto de desagüe sanitario de PVC de 2 pulg para lavabo, ducha o fregadero: tubería, codos, yee, trampa, pegamento y abrazaderas; incluye pendiente mínima del 2 % y prueba con agua. Conforme a NEC-HS-CI.","no":"Aparatos sanitarios, válvulas, resane y piso terminado.","tecnica":1,"receta":[{"n":"Tubería PVC desagüe 2 pulg","u":"m","q":4,"e":0},{"n":"Codo PVC 2 pulg 90°","u":"unidad","q":2,"e":1},{"n":"Yee PVC 2 pulg","u":"unidad","q":1,"e":1},{"n":"Trampa PVC 2 pulg","u":"unidad","q":1,"e":1},{"n":"Pegamento PVC (envase 125 cc)","u":"envase","q":0.2,"e":1},{"n":"Abrazadera para tubería PVC","u":"unidad","q":2,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.25,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.25,"p":4.34}],"terceros":[],"notaReceta":"Recorrido promedio de 4 m por punto y pendiente mínima del 2 %."},{"codigo":"ACA-12","descripcion":"Punto de desagüe de inodoro PVC 4 pulg","unidad":"punto","precio":30.8,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones sanitarias","mat":25.74,"mo":2.25,"ter":0,"incl":"Punto de desagüe de inodoro con tubería PVC de 4 pulg, codo, yee, pegamento y abrazaderas; incluye pendiente mínima del 1 % y prueba con agua. Conforme a NEC-HS-CI.","no":"Inodoro, accesorios, resane y piso terminado.","tecnica":1,"receta":[{"n":"Tubería PVC desagüe 4 pulg","u":"m","q":3,"e":0},{"n":"Codo PVC 4 pulg 90°","u":"unidad","q":1,"e":1},{"n":"Yee PVC 4 pulg","u":"unidad","q":1,"e":1},{"n":"Pegamento PVC (envase 125 cc)","u":"envase","q":0.15,"e":1},{"n":"Abrazadera para tubería PVC","u":"unidad","q":2,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.25,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.25,"p":4.34}],"terceros":[],"notaReceta":"Recorrido promedio de 3 m y pendiente mínima del 1 %."},{"codigo":"ACA-13","descripcion":"Bajante de aguas residuales PVC 4 pulg","unidad":"m","precio":7.25,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones sanitarias","mat":5.67,"mo":0.9,"ter":0,"incl":"Bajante de aguas residuales PVC de 4 pulg con abrazaderas, pegamento y accesorios de empalme; incluye cortes y prueba de estanqueidad.","no":"Caja de revisión, conexión a la red municipal y obra civil.","tecnica":1,"receta":[{"n":"Tubería PVC desagüe 4 pulg","u":"m","q":1,"e":0},{"n":"Codo PVC 4 pulg 90°","u":"unidad","q":0.15,"e":1},{"n":"Abrazadera para tubería PVC","u":"unidad","q":1,"e":1},{"n":"Pegamento PVC (envase 125 cc)","u":"envase","q":0.04,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.12,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.08,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"ACA-14","descripcion":"Caja de revisión sanitaria de hormigón 60x60 cm con tapa","unidad":"unidad","precio":34.15,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones sanitarias","mat":30,"mo":1.02,"ter":0,"incl":"Caja de revisión sanitaria de hormigón de 60x60 cm con tapa, nivelada y conectada a la red de desagüe; incluye sellado y prueba.","no":"Excavación, relleno, hormigón adicional y tapa metálica especial.","tecnica":1,"receta":[{"n":"Caja de revisión de hormigón 60x60 cm con tapa","u":"unidad","q":1,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.08,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.15,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"ACA-15","descripcion":"Bajante de aguas lluvias PVC 3 pulg","unidad":"m","precio":4.95,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Instalaciones sanitarias","mat":3.6,"mo":0.9,"ter":0,"incl":"Bajante de aguas lluvias PVC de 3 pulg con abrazaderas, codo y pegamento; incluye cortes y prueba de estanqueidad.","no":"Canaletas, rejillas y conexión a la red municipal.","tecnica":1,"receta":[{"n":"Tubería PVC desagüe 3 pulg","u":"m","q":1,"e":0},{"n":"Codo PVC 3 pulg 90°","u":"unidad","q":0.15,"e":1},{"n":"Abrazadera para tubería PVC","u":"unidad","q":1,"e":1},{"n":"Pegamento PVC (envase 125 cc)","u":"envase","q":0.03,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.12,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.08,"p":4.34}],"terceros":[],"notaReceta":""},{"codigo":"ACA-16","descripcion":"Limpieza final de obra","unidad":"m2","precio":0.45,"capitulo":"Obra nueva","etapa":"acabados","subcapitulo":"Limpieza y entrega","mat":0.06,"mo":0.31,"ter":0,"incl":"Limpieza final de obra: retiro de residuos menores, barrido, lavado de pisos y vidrios, desempolvado y entrega del área lista para recepción.","no":"Retiro de escombros de obra gruesa, limpieza de fachadas en altura y pulido de pisos.","tecnica":1,"receta":[{"n":"Detergente y desinfectante","u":"litro","q":0.02,"e":0},{"n":"Bolsa para escombros","u":"unidad","q":0.03,"e":1}],"mano":[{"n":"Maestro de obra","rol":"maestro","h":0.01,"p":4.64},{"n":"Ayudante de obra","rol":"ayudante","h":0.06,"p":4.34}],"terceros":[],"notaReceta":""}];
+CATALOGO_TECNICO_DEF.forEach(function(p){ CATALOGO_DEF.push(p); DETALLE[p.codigo]={mat:p.mat, incl:p.incl, no:p.no}; });
+var RECETAS_TECNICAS = {"ALB-06":[{"n":"Bloque de hormigón 15x20x40 cm","u":"unidad","q":12.2,"e":1},{"n":"Cemento Portland","u":"saco 50 kg","q":0.11,"e":1},{"n":"Arena gruesa","u":"m3","q":0.014,"e":0}],"ALB-07":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.12,"e":1},{"n":"Arena gruesa","u":"m3","q":0.017,"e":0}],"ALB-08":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.08,"e":1},{"n":"Arena gruesa","u":"m3","q":0.011,"e":0}],"ALB-09":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.6,"e":1},{"n":"Arena gruesa","u":"m3","q":0.045,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.046,"e":0}],"ALB-10":[{"n":"Cemento Portland","u":"saco 50 kg","q":8.68,"e":1},{"n":"Arena gruesa","u":"m3","q":0.546,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.557,"e":0}],"ALB-11":[{"n":"Madera o tablero para encofrado","u":"m2","q":0.8,"e":0},{"n":"Clavos","u":"kg","q":0.03,"e":0}],"ALB-12":[{"n":"Acero de refuerzo fy=4200","u":"kg","q":1.05,"e":0},{"n":"Alambre de amarre","u":"kg","q":0.02,"e":0}],"ALB-14":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.01,"e":1},{"n":"Arena gruesa","u":"m3","q":0.002,"e":0}],"ALB-15":[{"n":"Bloque aligerante para losa","u":"unidad","q":3.5,"e":1},{"n":"Cemento Portland","u":"saco 50 kg","q":0.55,"e":1},{"n":"Arena gruesa","u":"m3","q":0.03,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.035,"e":0},{"n":"Acero de refuerzo fy=4200","u":"kg","q":8,"e":0},{"n":"Madera o tablero para encofrado","u":"m2","q":0.4,"e":0}],"ALB-16":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.91,"e":1},{"n":"Arena gruesa","u":"m3","q":0.057,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.058,"e":0},{"n":"Acero de refuerzo fy=4200","u":"kg","q":10.5,"e":0},{"n":"Madera o tablero para encofrado","u":"m2","q":0.5,"e":0}],"ALB-17":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.374,"e":1},{"n":"Arena gruesa","u":"m3","q":0.0218,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.0223,"e":0},{"n":"Acero de refuerzo fy=4200","u":"kg","q":8,"e":0},{"n":"Madera o tablero para encofrado","u":"m2","q":0.25,"e":0}],"ALB-18":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.467,"e":1},{"n":"Arena gruesa","u":"m3","q":0.0273,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.0279,"e":0},{"n":"Acero de refuerzo fy=4200","u":"kg","q":10,"e":0},{"n":"Madera o tablero para encofrado","u":"m2","q":0.3,"e":0}],"ALB-19":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.56,"e":1},{"n":"Arena gruesa","u":"m3","q":0.0328,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.0334,"e":0},{"n":"Acero de refuerzo fy=4200","u":"kg","q":9,"e":0},{"n":"Madera o tablero para encofrado","u":"m2","q":0.35,"e":0}],"ALB-22":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.91,"e":1},{"n":"Arena gruesa","u":"m3","q":0.057,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.058,"e":0},{"n":"Acero de refuerzo fy=4200","u":"kg","q":10.5,"e":0},{"n":"Madera o tablero para encofrado","u":"m2","q":0.5,"e":0}],"GYP-01":[{"n":"Plancha de gypsum 1,20x2,40x12,5 mm","u":"plancha","q":0.385,"e":1},{"n":"Perfilería steel framing (paral y canal)","u":"m","q":2.6,"e":0},{"n":"Tornillo para gypsum (caja 1000 u)","u":"caja","q":0.03,"e":1},{"n":"Masilla para juntas de gypsum","u":"kg","q":0.5,"e":0},{"n":"Cinta de papel para juntas (rollo 75 m)","u":"rollo","q":0.015,"e":1}],"GYP-03":[{"n":"Plancha de gypsum 1,20x2,40x12,5 mm","u":"plancha","q":0.385,"e":1},{"n":"Perfilería steel framing (paral y canal)","u":"m","q":3.5,"e":0},{"n":"Tornillo para gypsum (caja 1000 u)","u":"caja","q":0.03,"e":1},{"n":"Masilla para juntas de gypsum","u":"kg","q":0.5,"e":0},{"n":"Cinta de papel para juntas (rollo 75 m)","u":"rollo","q":0.015,"e":1}],"GYP-04":[{"n":"Plancha de gypsum 1,20x2,40x12,5 mm","u":"plancha","q":0.77,"e":1},{"n":"Perfilería steel framing (paral y canal)","u":"m","q":4,"e":0},{"n":"Tornillo para gypsum (caja 1000 u)","u":"caja","q":0.05,"e":1},{"n":"Masilla para juntas de gypsum","u":"kg","q":1,"e":0},{"n":"Cinta de papel para juntas (rollo 75 m)","u":"rollo","q":0.03,"e":1},{"n":"Lana de vidrio","u":"m2","q":1,"e":0}],"COL-01":[{"n":"Pintura interior","u":"galón","q":0.09,"e":1},{"n":"Sellador o fijador","u":"galón","q":0.015,"e":1},{"n":"Masilla o enduido (saco 20 kg)","u":"saco","q":0.02,"e":1}],"COL-02":[{"n":"Pintura interior","u":"galón","q":0.09,"e":1},{"n":"Sellador o fijador","u":"galón","q":0.015,"e":1},{"n":"Masilla o enduido (saco 20 kg)","u":"saco","q":0.06,"e":1}],"COL-03":[{"n":"Pintura para exteriores","u":"galón","q":0.11,"e":1},{"n":"Sellador o fijador","u":"galón","q":0.02,"e":1},{"n":"Masilla o enduido (saco 20 kg)","u":"saco","q":0.02,"e":1}],"COL-04":[{"n":"Pintura interior","u":"galón","q":0.09,"e":1},{"n":"Sellador o fijador","u":"galón","q":0.015,"e":1}],"DIS-06":[{"n":"Cerámica 45x45 cm (caja 2,23 m²)","u":"caja","q":0.484,"e":1},{"n":"Adhesivo para cerámica (saco 25 kg)","u":"saco","q":0.18,"e":1},{"n":"Fragua para cerámica (bolsa 2 kg)","u":"bolsa","q":0.25,"e":1}],"DIS-10":[{"n":"Cerámica 45x45 cm (caja 2,23 m²)","u":"caja","q":0.484,"e":1},{"n":"Adhesivo para cerámica (saco 25 kg)","u":"saco","q":0.2,"e":1},{"n":"Fragua para cerámica (bolsa 2 kg)","u":"bolsa","q":0.25,"e":1}],"LUZ-02":[{"n":"Tubería conduit PVC 3/4 pulg","u":"m","q":5,"e":0},{"n":"Cable THHN 12 AWG","u":"m","q":12,"e":0},{"n":"Cable THHN verde 12 AWG","u":"m","q":5,"e":0},{"n":"Caja rectangular para tomas e interruptores","u":"unidad","q":1,"e":1},{"n":"Tomacorriente doble 2P+T con placa","u":"unidad","q":1,"e":1},{"n":"Curva, copla y abrazadera para conduit","u":"unidad","q":2,"e":1},{"n":"Cinta aislante","u":"rollo","q":0.05,"e":1}],"LUZ-03":[{"n":"Tubería conduit PVC 3/4 pulg","u":"m","q":5,"e":0},{"n":"Cable THHN 14 AWG","u":"m","q":10,"e":0},{"n":"Caja octogonal para alumbrado","u":"unidad","q":1,"e":1},{"n":"Plafón LED de techo (9 W)","u":"unidad","q":1,"e":1},{"n":"Curva, copla y abrazadera para conduit","u":"unidad","q":2,"e":1},{"n":"Cinta aislante","u":"rollo","q":0.03,"e":1}],"LUZ-05":[{"n":"Tablero o centro de carga de hasta 8 circuitos","u":"unidad","q":1,"e":1},{"n":"Breaker 1x20 A","u":"unidad","q":4,"e":1},{"n":"Cable THHN 10 AWG","u":"m","q":10,"e":0},{"n":"Cable THHN 12 AWG","u":"m","q":6,"e":0},{"n":"Cinta aislante","u":"rollo","q":0.1,"e":1}],"MET-14":[{"n":"Perfil de acero para correas","u":"kg","q":8,"e":0},{"n":"Chapa ondulada galvanizada","u":"m2","q":1.1,"e":0},{"n":"Tornillo autoperforante con neopreno (caja 100 u)","u":"caja","q":0.08,"e":1},{"n":"Electrodo 6013","u":"kg","q":0.05,"e":0}],"EXC-01":[{"n":"Cal para replanteo","u":"kg","q":0.05,"e":0},{"n":"Estaca de madera para replanteo","u":"unidad","q":0.2,"e":1},{"n":"Piola de replanteo (rollo 100 m)","u":"rollo","q":0.01,"e":1}],"EXC-02":[{"n":"Malla naranja de seguridad (rollo 50 m)","u":"rollo","q":0.025,"e":1},{"n":"Poste metálico para cerramiento (2,4 m)","u":"unidad","q":0.35,"e":1},{"n":"Cinta de señalización (rollo)","u":"rollo","q":0.02,"e":1}],"EXC-04":[{"n":"Equipo de protección personal (kit)","u":"kit","q":0.5,"e":1},{"n":"Señalización, conos y botiquín","u":"global","q":1,"e":0}],"EXC-09":[{"n":"Material de préstamo puesto en obra","u":"m3","q":1.15,"e":0}],"CIM-01":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.313,"e":1},{"n":"Arena gruesa","u":"m3","q":0.027,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.034,"e":0}],"CIM-02":[{"n":"Cemento Portland","u":"saco 50 kg","q":8.68,"e":1},{"n":"Arena gruesa","u":"m3","q":0.546,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.557,"e":0}],"CIM-03":[{"n":"Cemento Portland","u":"saco 50 kg","q":8.68,"e":1},{"n":"Arena gruesa","u":"m3","q":0.546,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.557,"e":0}],"CIM-04":[{"n":"Acero de refuerzo fy=4200","u":"kg","q":1.05,"e":0},{"n":"Alambre de amarre","u":"kg","q":0.02,"e":0}],"CIM-05":[{"n":"Madera o tablero para encofrado","u":"m2","q":0.8,"e":0},{"n":"Clavos","u":"kg","q":0.03,"e":0}],"CIM-06":[{"n":"Manto asfáltico autoadhesivo (rollo 10 m²)","u":"rollo","q":0.12,"e":1},{"n":"Imprimante asfáltico","u":"galón","q":0.05,"e":1}],"CIM-07":[{"n":"Geotextil no tejido (rollo 50 m²)","u":"rollo","q":0.03,"e":1},{"n":"Grava para drenaje","u":"m3","q":0.1,"e":0},{"n":"Tubería PVC perforada 4 pulg","u":"m","q":1.05,"e":0}],"EST-01":[{"n":"Madera tratada para correas","u":"m","q":2.2,"e":0},{"n":"Clavos","u":"kg","q":0.08,"e":0},{"n":"Tornillo autoperforante con neopreno (caja 100 u)","u":"caja","q":0.03,"e":1}],"EST-02":[{"n":"Teja española de arcilla","u":"unidad","q":14.5,"e":1},{"n":"Cumbrera de arcilla","u":"unidad","q":0.35,"e":1},{"n":"Fieltro asfáltico (rollo 10 m²)","u":"rollo","q":0.11,"e":1},{"n":"Tornillo autoperforante con neopreno (caja 100 u)","u":"caja","q":0.02,"e":1}],"EST-03":[{"n":"Chapa ondulada galvanizada","u":"m2","q":1.1,"e":0},{"n":"Perfil de acero para correas","u":"kg","q":4.5,"e":0},{"n":"Tornillo autoperforante con neopreno (caja 100 u)","u":"caja","q":0.08,"e":1},{"n":"Electrodo 6013","u":"kg","q":0.05,"e":0}],"EST-04":[{"n":"Lámina galvanizada calibre 26","u":"m2","q":0.45,"e":0},{"n":"Remache para lámina (caja 100 u)","u":"caja","q":0.01,"e":1},{"n":"Silicona para exterior (cartucho)","u":"unidad","q":0.05,"e":1}],"EST-05":[{"n":"Manto asfáltico autoadhesivo (rollo 10 m²)","u":"rollo","q":0.12,"e":1},{"n":"Imprimante asfáltico","u":"galón","q":0.05,"e":1}],"MAM-01":[{"n":"Bloque de hormigón 20x20x40 cm","u":"unidad","q":12.2,"e":1},{"n":"Cemento Portland","u":"saco 50 kg","q":0.086,"e":1},{"n":"Arena gruesa","u":"m3","q":0.015,"e":0}],"MAM-02":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.09,"e":1},{"n":"Arena gruesa","u":"m3","q":0.01,"e":0},{"n":"Hidrófugo para mortero (1 L)","u":"litro","q":0.03,"e":0}],"MAM-03":[{"n":"Malla de fibra de vidrio","u":"m2","q":1.1,"e":0}],"MAM-04":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.347,"e":1},{"n":"Arena gruesa","u":"m3","q":0.0218,"e":0},{"n":"Piedra chancada o ripio","u":"m3","q":0.0223,"e":0},{"n":"Acero de refuerzo fy=4200","u":"kg","q":6,"e":0},{"n":"Madera o tablero para encofrado","u":"m2","q":0.2,"e":0}],"ACA-01":[{"n":"Cerámica 45x45 cm (caja 2,23 m²)","u":"caja","q":0.484,"e":1},{"n":"Adhesivo para cerámica (saco 25 kg)","u":"saco","q":0.18,"e":1},{"n":"Fragua para cerámica (bolsa 2 kg)","u":"bolsa","q":0.25,"e":1}],"ACA-02":[{"n":"Porcelanato 60x60 cm (caja 1,80 m²)","u":"caja","q":0.6,"e":1},{"n":"Adhesivo para cerámica (saco 25 kg)","u":"saco","q":0.22,"e":1},{"n":"Fragua para cerámica (bolsa 2 kg)","u":"bolsa","q":0.27,"e":1}],"ACA-03":[{"n":"Zócalo o guarda polvo","u":"m","q":1.05,"e":0},{"n":"Adhesivo para cerámica (saco 25 kg)","u":"saco","q":0.01,"e":1},{"n":"Fragua para cerámica (bolsa 2 kg)","u":"bolsa","q":0.02,"e":1}],"ACA-04":[{"n":"Piso laminado o duela","u":"m2","q":1.08,"e":0},{"n":"Espuma niveladora para piso","u":"m2","q":1.02,"e":0}],"ACA-05":[{"n":"Cemento Portland","u":"saco 50 kg","q":0.152,"e":1},{"n":"Arena gruesa","u":"m3","q":0.021,"e":0}],"ACA-06":[{"n":"Sellador elastomérico para juntas (cartucho 300 ml)","u":"cartucho","q":0.1,"e":1}],"ACA-07":[{"n":"Tubería conduit PVC 3/4 pulg","u":"m","q":8,"e":0},{"n":"Cable THHN 14 AWG","u":"m","q":16,"e":0},{"n":"Caja octogonal para alumbrado","u":"unidad","q":1,"e":1},{"n":"Curva, copla y abrazadera para conduit","u":"unidad","q":2,"e":1},{"n":"Cinta aislante","u":"rollo","q":0.03,"e":1}],"ACA-08":[{"n":"Tubería conduit PVC 3/4 pulg","u":"m","q":8,"e":0},{"n":"Cable THHN 12 AWG","u":"m","q":24,"e":0},{"n":"Cable THHN verde 12 AWG","u":"m","q":8,"e":0},{"n":"Caja rectangular para tomas e interruptores","u":"unidad","q":1,"e":1},{"n":"Tomacorriente doble 2P+T con placa","u":"unidad","q":1,"e":1},{"n":"Curva, copla y abrazadera para conduit","u":"unidad","q":2,"e":1},{"n":"Cinta aislante","u":"rollo","q":0.05,"e":1}],"ACA-09":[{"n":"Tubería conduit PVC 3/4 pulg","u":"m","q":6,"e":0},{"n":"Cable THHN 14 AWG","u":"m","q":12,"e":0},{"n":"Caja rectangular para tomas e interruptores","u":"unidad","q":1,"e":1},{"n":"Interruptor simple con placa","u":"unidad","q":1,"e":1},{"n":"Curva, copla y abrazadera para conduit","u":"unidad","q":2,"e":1},{"n":"Cinta aislante","u":"rollo","q":0.03,"e":1}],"ACA-10":[{"n":"Tablero de distribución 12 circuitos","u":"unidad","q":1,"e":1},{"n":"Breaker 1x20 A","u":"unidad","q":8,"e":1},{"n":"Breaker principal 1x40 A","u":"unidad","q":1,"e":1},{"n":"Cable THHN 10 AWG","u":"m","q":12,"e":0},{"n":"Cable THHN 12 AWG","u":"m","q":6,"e":0},{"n":"Cinta aislante","u":"rollo","q":0.1,"e":1}],"ACA-11":[{"n":"Tubería PVC desagüe 2 pulg","u":"m","q":4,"e":0},{"n":"Codo PVC 2 pulg 90°","u":"unidad","q":2,"e":1},{"n":"Yee PVC 2 pulg","u":"unidad","q":1,"e":1},{"n":"Trampa PVC 2 pulg","u":"unidad","q":1,"e":1},{"n":"Pegamento PVC (envase 125 cc)","u":"envase","q":0.2,"e":1},{"n":"Abrazadera para tubería PVC","u":"unidad","q":2,"e":1}],"ACA-12":[{"n":"Tubería PVC desagüe 4 pulg","u":"m","q":3,"e":0},{"n":"Codo PVC 4 pulg 90°","u":"unidad","q":1,"e":1},{"n":"Yee PVC 4 pulg","u":"unidad","q":1,"e":1},{"n":"Pegamento PVC (envase 125 cc)","u":"envase","q":0.15,"e":1},{"n":"Abrazadera para tubería PVC","u":"unidad","q":2,"e":1}],"ACA-13":[{"n":"Tubería PVC desagüe 4 pulg","u":"m","q":1,"e":0},{"n":"Codo PVC 4 pulg 90°","u":"unidad","q":0.15,"e":1},{"n":"Abrazadera para tubería PVC","u":"unidad","q":1,"e":1},{"n":"Pegamento PVC (envase 125 cc)","u":"envase","q":0.04,"e":1}],"ACA-14":[{"n":"Caja de revisión de hormigón 60x60 cm con tapa","u":"unidad","q":1,"e":1}],"ACA-15":[{"n":"Tubería PVC desagüe 3 pulg","u":"m","q":1,"e":0},{"n":"Codo PVC 3 pulg 90°","u":"unidad","q":0.15,"e":1},{"n":"Abrazadera para tubería PVC","u":"unidad","q":1,"e":1},{"n":"Pegamento PVC (envase 125 cc)","u":"envase","q":0.03,"e":1}],"ACA-16":[{"n":"Detergente y desinfectante","u":"litro","q":0.02,"e":0},{"n":"Bolsa para escombros","u":"unidad","q":0.03,"e":1}]};
+var NOTAS_RECETA_TECNICA = {"ALB-06":"Asume bloque de hormigón de 15x20x40 cm; si usa ladrillo, ajuste la cantidad.","ALB-09":"Asume contrapiso de 8 cm de espesor.","ALB-11":"Asume 0,8 m2 de madera por m2 de encofrado y dos usos.","ALB-15":"Asume losa alivianada de 25 cm con bloque aligerante.","ALB-16":"Asume losa maciza de 10 cm y 105 kg de acero por m3.","ALB-17":"Asume dala de 20x20 cm.","ALB-18":"Asume columna de 20x25 cm.","ALB-19":"Asume viga de 25x30 cm.","ALB-22":"Asume entrepiso de 10 cm con acero de 105 kg/m3.","GYP-01":"Asume cielo raso plano con estructura a 0,40 m.","GYP-03":"Asume tabique de una cara con estructura a 0,40 m.","GYP-04":"Asume tabique de doble cara con lana de vidrio.","COL-01":"Rendimiento de 6,25 m2 por litro y dos manos; ajuste según la etiqueta de la pintura.","COL-02":"Incluye masillado y dos manos de pintura; rendimiento de referencia de 6,25 m2/L.","COL-03":"Dos manos de pintura para exteriores; rendimiento de referencia de 6,25 m2/L.","COL-04":"Rendimiento de referencia de 6,25 m2 por litro y dos manos.","LUZ-02":"Recorrido promedio de 5 m por punto; verifique el calibre según la carga.","LUZ-03":"Recorrido promedio de 5 m e incluye plafón LED básico.","LUZ-05":"Incluye tablero de 8 circuitos con 4 breakers; ajuste según el diseño.","MET-14":"Asume perfiles y correas según diseño; la chapa incluye 10 % de traslapo."};
+/* ==CATALOGO-TECNICO-FIN== */
 
 /* =====================================================================
    MOTOR DE CÁLCULO (funciones puras — no dependen de la interfaz)
@@ -969,6 +1002,7 @@ function textoWhatsApp(cot, emp){
     var rp=repartoCotizacion(cot.items, emp.gestion);
     if(rp.material>0) L.push("Materiales: " + money(rp.material));
     if(rp.manoObra>0) L.push("Mano de obra: " + money(rp.manoObra));
+    if(rp.terceros>0) L.push("Servicios de terceros: " + money(rp.terceros));
     if(rp.gestion>0) L.push("Gestión, garantía y respaldo: " + money(rp.gestion));
     L.push("");
   }
@@ -1048,17 +1082,158 @@ var RECETAS = {
     {n:"Unión o codo PPR", u:"u", q:1}
   ]
 };
+/* ---------- Etapas, subcapítulos y recetas de materiales ---------- */
+function sinAcentosCot(s){ return String(s==null?"":s).normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+var ETAPAS_COT = [
+  {clave:"excavacion", nombre:"EXCAVACIÓN"},
+  {clave:"cimentacion", nombre:"CIMENTACIÓN"},
+  {clave:"estructura", nombre:"ESTRUCTURA"},
+  {clave:"mamposteria", nombre:"MAMPOSTERÍA"},
+  {clave:"acabados", nombre:"ACABADOS"}
+];
+function nombreEtapaCot(clave){ if(clave==="insumos") return "INSUMOS"; var l=ETAPAS_COT.filter(function(e){ return e.clave===clave; }); return l.length? l[0].nombre : "OTROS"; }
+var _MAPA_CODIGOS_COT = {
+  "ALB-01":"excavacion","ALB-02":"excavacion","ALB-03":"excavacion","ALB-04":"excavacion","ALB-05":"excavacion",
+  "ALB-09":"cimentacion","ALB-20":"cimentacion","ALB-21":"cimentacion","ALB-23":"cimentacion",
+  "ALB-10":"estructura","ALB-11":"estructura","ALB-12":"estructura","ALB-13":"estructura","ALB-15":"estructura",
+  "ALB-16":"estructura","ALB-17":"estructura","ALB-18":"estructura","ALB-19":"estructura","ALB-22":"estructura",
+  "ALB-06":"mamposteria","ALB-07":"mamposteria","ALB-08":"mamposteria","ALB-14":"mamposteria"
+};
+var _REGLAS_ETAPA_COT = [
+  {clave:"excavacion", re:/excav|replanteo|desalojo|eliminacion de material|relleno|compactad|demolicion|desbroce/},
+  {clave:"cimentacion", re:/cimient|zapata|ciclopeo|riostra|contrapiso|solado|radier|drenaje frances/},
+  {clave:"estructura", re:/columna|viga|losa|escalera|acero de refuerzo|encofrado|dala|entrepiso|dintel|estructura metalica|hormigon armado|cubierta|canaleta/},
+  {clave:"mamposteria", re:/mamposter|muro de bloque|muro de ladrillo|bloque|ladrillo|tarrajeo|enlucido|panete|filos|brunas|azotado/}
+];
+/* Lleva una partida a la etapa de obra que le corresponde. Las etapas son las mismas de Obras. */
+function etapaDeCatalogo(p){
+  p=p||{}; if(p.etapa) return p.etapa;
+  if(p.capitulo==="Materiales" || p.capitulo==="Mano de obra") return "insumos";
+  var cod=String(p.codigo||"").toUpperCase();
+  if(_MAPA_CODIGOS_COT[cod]) return _MAPA_CODIGOS_COT[cod];
+  if(/^EXC-/.test(cod)) return "excavacion";
+  if(/^CIM-/.test(cod)) return "cimentacion";
+  if(/^EST-/.test(cod)) return "estructura";
+  if(/^MAM-/.test(cod)) return "mamposteria";
+  if(/^ACA-/.test(cod)) return "acabados";
+  if(/^MET-(10|11|12|13|14|15|16|17|18|19|20)$/.test(cod)) return "estructura";
+  if(/^(AGU|LUZ|GYP|CAR|COL|DIS|MET|SER)/.test(cod)) return "acabados";
+  if(/^ALB-/.test(cod)) return "acabados";
+  var t=sinAcentosCot((p.descripcion||"")+" "+(p.capitulo||"")).toLowerCase();
+  for(var i=0;i<_REGLAS_ETAPA_COT.length;i++){ if(_REGLAS_ETAPA_COT[i].re.test(t)) return _REGLAS_ETAPA_COT[i].clave; }
+  return "acabados";
+}
+/* Subcapítulo técnico dentro de la etapa (para agrupar el catálogo y la lista de materiales). */
+function subcapituloDeCatalogo(p){
+  p=p||{}; if(p.subcapitulo) return p.subcapitulo;
+  var cod=String(p.codigo||"").toUpperCase(), et=etapaDeCatalogo(p);
+  var alb={ "ALB-01":"Movimiento de tierras","ALB-02":"Movimiento de tierras","ALB-03":"Movimiento de tierras",
+    "ALB-04":"Demoliciones","ALB-05":"Demoliciones","ALB-06":"Mampostería y refuerzos",
+    "ALB-07":"Revoques y enlucidos","ALB-08":"Revoques y enlucidos","ALB-14":"Revoques y enlucidos",
+    "ALB-09":"Hormigón armado y cimentación","ALB-20":"Hormigón armado y cimentación","ALB-21":"Hormigón armado y cimentación",
+    "ALB-10":"Hormigón armado en superestructura","ALB-11":"Hormigón armado en superestructura","ALB-12":"Hormigón armado en superestructura",
+    "ALB-13":"Hormigón armado en superestructura","ALB-15":"Hormigón armado en superestructura","ALB-16":"Hormigón armado en superestructura",
+    "ALB-17":"Hormigón armado en superestructura","ALB-18":"Hormigón armado en superestructura","ALB-19":"Hormigón armado en superestructura",
+    "ALB-22":"Hormigón armado en superestructura","ALB-23":"Muros de contención" };
+  if(alb[cod]) return alb[cod];
+  if(/^MET-/.test(cod)){
+    if(cod==="MET-14") return "Cubiertas y techos";
+    if(/^MET-(10|11|12|13|15|16|17|18|19|20)$/.test(cod)) return "Estructura metálica";
+    if(cod==="MET-21" || cod==="MET-22") return "Carpintería, puertas y ventanas";
+    return "Herrería y elementos metálicos";
+  }
+  if(/^AGU-/.test(cod)) return "Instalaciones sanitarias";
+  if(/^LUZ-/.test(cod)) return "Instalaciones eléctricas";
+  if(/^GYP-/.test(cod)) return "Cielos rasos y tabiques";
+  if(/^CAR-/.test(cod)) return "Carpintería y muebles";
+  if(/^COL-/.test(cod)) return "Pintura y acabados";
+  if(/^DIS-/.test(cod)){ if(cod==="DIS-06" || cod==="DIS-10") return "Pisos y revestimientos"; if(cod==="DIS-04" || cod==="DIS-05") return "Carpintería y muebles"; return "Remodelaciones y diseño"; }
+  if(/^SER-/.test(cod)) return "Servicios y mantenimiento";
+  if(/^MAT-/.test(cod)) return "Insumos de materiales";
+  if(/^MO-/.test(cod)) return "Insumos de mano de obra";
+  if(et==="excavacion") return "Movimiento de tierras";
+  if(et==="cimentacion") return "Hormigón armado y cimentación";
+  if(et==="estructura") return "Hormigón armado en superestructura";
+  if(et==="mamposteria") return "Mampostería y refuerzos";
+  if(et==="insumos") return "Insumos";
+  return "Otros";
+}
+function recetaDe(p){
+  if(!p) return null;
+  if(p.receta && p.receta.length) return p.receta;
+  if(typeof RECETAS!=="undefined" && RECETAS && RECETAS[p.codigo] && RECETAS[p.codigo].length) return RECETAS[p.codigo];
+  if(typeof RECETAS_TECNICAS!=="undefined" && RECETAS_TECNICAS && RECETAS_TECNICAS[p.codigo] && RECETAS_TECNICAS[p.codigo].length) return RECETAS_TECNICAS[p.codigo];
+  return null;
+}
+function notaRecetaDe(p){
+  if(!p) return "";
+  if(p.notaReceta) return p.notaReceta;
+  if(typeof NOTAS_RECETA_TECNICA!=="undefined" && NOTAS_RECETA_TECNICA && NOTAS_RECETA_TECNICA[p.codigo]) return NOTAS_RECETA_TECNICA[p.codigo];
+  return "";
+}
+/* Unidades que se compran enteras (sacos, cajas, rollos...). */
+function unidadEntera(u){
+  var s=sinAcentosCot(String(u||"").toLowerCase()).trim();
+  if(!s) return false;
+  return /^(u|unidad|unidades|rollo|rollos|saco|sacos|bolsa|bolsas|caja|cajas|envase|envases|galon|galones|balde|baldes|plancha|planchas|kit|kits|cartucho|cartuchos|par|pares|tubo|tubos|pieza|piezas|varilla|varillas|fardo|fardos|juego|juegos|funda|fundas)(\s|$)/.test(s);
+}
+/* Cantidad práctica de compra: entera cuando la unidad se vende por unidad; si no, se redondea hacia arriba. */
+function redondearCompra(q,u,e){
+  q=Number(q)||0; if(q<=0) return 0;
+  var ent=(e===1 || e===true || (e===undefined && unidadEntera(u)));
+  if(ent) return Math.ceil(q-1e-9);
+  return Math.ceil(q*100-1e-9)/100;
+}
+function _agregarMaterialMapa(map, r){
+  if(!r || !r.n || !(Number(r.q)>0)) return;
+  if(!map[r.n]) map[r.n]={u:r.u,q:0,e:r.e};
+  map[r.n].q += Number(r.q)||0;
+  if(map[r.n].e===undefined && r.e!==undefined) map[r.n].e=r.e;
+}
 function reporteMateriales(items){
   var map={};
   (items||[]).forEach(function(it){
-    var rec=RECETAS[it.codigo]; if(!rec) return;
+    var rec=recetaDe(it); if(!rec) return;
     var c=Number(it.cantidad)||0;
-    rec.forEach(function(r){
-      if(!map[r.n]) map[r.n]={u:r.u,q:0};
-      map[r.n].q += r.q*c;
-    });
+    rec.forEach(function(r){ _agregarMaterialMapa(map,{n:r.n,u:r.u,q:(Number(r.q)||0)*c,e:r.e}); });
   });
   return map;
+}
+/* Lista de materiales por etapa. Devuelve una entrada por etapa (y una de insumos directos)
+   con los materiales sumados y la cantidad práctica de compra. */
+function materialesPorEtapa(items){
+  var grupos=ETAPAS_COT.map(function(e){ return {clave:e.clave,nombre:e.nombre,mapa:{},conReceta:0,directos:0}; });
+  var insumos={clave:"insumos",nombre:"INSUMOS (compras directas)",mapa:{},conReceta:0,directos:0};
+  (items||[]).forEach(function(it){
+    var c=Number(it.cantidad)||0; if(c<=0) return;
+    if(it.capitulo==="Mano de obra") return;
+    var clave=etapaDeCatalogo(it), g=null, i;
+    for(i=0;i<grupos.length;i++){ if(grupos[i].clave===clave){ g=grupos[i]; break; } }
+    if(!g) g=insumos;
+    if(it.capitulo==="Materiales"){ g.directos++; _agregarMaterialMapa(g.mapa,{n:it.descripcion,u:it.unidad,q:c}); return; }
+    var rec=recetaDe(it); if(!rec) return;
+    g.conReceta++;
+    rec.forEach(function(r){ _agregarMaterialMapa(g.mapa,{n:r.n,u:r.u,q:(Number(r.q)||0)*c,e:r.e}); });
+  });
+  var out=[]; grupos.concat([insumos]).forEach(function(g){
+    var arr=Object.keys(g.mapa).map(function(n){ var x=g.mapa[n]; x.n=n; x.compra=redondearCompra(x.q,x.u,x.e); return x; });
+    arr.sort(function(a,b){ return a.n.localeCompare(b.n); });
+    out.push({clave:g.clave,nombre:g.nombre,materiales:arr,conReceta:g.conReceta,directos:g.directos});
+  });
+  return out;
+}
+/* Partidas de la cotización que todavía no tienen receta de materiales (no cuentan materiales). */
+function partidasSinReceta(items){
+  var out=[];
+  (items||[]).forEach(function(it){
+    if(!it || !(Number(it.cantidad)>0)) return;
+    if(it.capitulo==="Mano de obra" || it.capitulo==="Materiales") return;
+    if(recetaDe(it)) return;
+    var mat=Number(it.mat)||0;
+    if(!(mat>0)) return; /* sin materiales que comprar: es servicio, mano de obra o terceros */
+    out.push(it);
+  });
+  return out;
 }
 function esMaterial(p){ return !!p && p.capitulo==="Materiales"; }
 function esInterno(p){ return !!p && p.capitulo==="Mano de obra"; }
@@ -1076,23 +1251,25 @@ function precioConGestion(mat, mo, gestionPct){
 }
 function reparto(p, gestionPct){
   var precio=Number(p&&p.precio)||0, g=(Number(gestionPct)||0)/100;
-  if(esMaterial(p)) return {material:precio, manoObra:0, gestion:0, total:precio};
-  if(esInterno(p))  return {material:0, manoObra:precio, gestion:0, total:precio};
+  if(esMaterial(p)) return {material:precio, manoObra:0, terceros:0, gestion:0, total:precio};
+  if(esInterno(p))  return {material:0, manoObra:precio, terceros:0, gestion:0, total:precio};
   var mat=materialDe(p,gestionPct);
-  var mo=(p && p.mo!==undefined) ? r2(Number(p.mo)||0) : r2(precio/(1+g)-mat);
+  var ter=0;
+  if(p && p.ter!==undefined && p.ter!==null) ter=Math.min(Math.max(0,Number(p.ter)||0), Math.max(0,precio-mat));
+  var mo=(p && p.mo!==undefined) ? r2(Number(p.mo)||0) : r2(precio/(1+g)-mat-ter);
   if(mo<0) mo=0;
-  if(mat+mo>precio && precio>0) mo=r2(Math.max(0,precio-mat));
-  var ges=r2(precio-mat-mo);
-  return {material:mat, manoObra:mo, gestion:ges, total:precio};
+  if(mat+ter+mo>precio && precio>0) mo=r2(Math.max(0,precio-mat-ter));
+  var ges=r2(precio-mat-ter-mo);
+  return {material:mat, manoObra:mo, terceros:ter, gestion:ges, total:precio};
 }
 function repartoCotizacion(items, gestionPct){
-  var t={material:0,manoObra:0,gestion:0,total:0};
+  var t={material:0,manoObra:0,terceros:0,gestion:0,total:0};
   (items||[]).forEach(function(it){
     var r=reparto(it,gestionPct);
     var c=(it.cantidad===undefined? 1 : (Number(it.cantidad)||0));
-    t.material+=r.material*c; t.manoObra+=r.manoObra*c; t.gestion+=r.gestion*c; t.total+=r.total*c;
+    t.material+=r.material*c; t.manoObra+=r.manoObra*c; t.terceros+=r.terceros*c; t.gestion+=r.gestion*c; t.total+=r.total*c;
   });
-  t.material=r2(t.material); t.manoObra=r2(t.manoObra); t.gestion=r2(t.gestion); t.total=r2(t.total);
+  t.material=r2(t.material); t.manoObra=r2(t.manoObra); t.terceros=r2(t.terceros); t.gestion=r2(t.gestion); t.total=r2(t.total);
   return t;
 }
 /* Agrega al catalogo del telefono las partidas nuevas que traiga la aplicacion,
@@ -1220,6 +1397,11 @@ function enriquecerCatalogo(lista){
       p.v = CATALOGO_VERSION;
       cambiado=true;
     }
+    if(!p.etapa){ var et=etapaDeCatalogo(p); if(et){ p.etapa=et; cambiado=true; } }
+    if(!p.subcapitulo){ var sc=subcapituloDeCatalogo(p); if(sc){ p.subcapitulo=sc; cambiado=true; } }
+    if(p.ter===undefined){ p.ter=0; cambiado=true; }
+    var rec=recetaDe(p); if(rec && p.receta!==rec){ p.receta=rec; cambiado=true; }
+    if(!p.notaReceta){ var nt=notaRecetaDe(p); if(nt){ p.notaReceta=nt; cambiado=true; } }
   });
   return cambiado;
 }
@@ -1282,7 +1464,7 @@ function nuevaCotizacion(limpiar){
     numero: numCotizacion(contador, anio),
     fecha: hoyISO(),
     cliente: {nombre:"",cedula:"",telefono:"",direccion:"",email:""},
-    items: [], descuento:0, iva:15, anticipo:60, validez:15, imprevisto:10, obs:""
+    items: [], descuento:0, iva:15, anticipo:60, validez:15, imprevisto:10, obs:"", materialesCliente:false, anexoMateriales:false
   };
   if(limpiar) LS.set("borrador", q);
   pintarCotizacion();
@@ -1329,27 +1511,47 @@ function cambiarCliente(){
 function pintarItems(){
   var box=$("q_items");
   if(!q.items.length){ box.innerHTML='<div class="empty">Todavía no hay partidas.<br>Agrega la primera con “+ Agregar partida”.</div>'; return; }
-  var h="";
+  var groups=[], mapa={};
   q.items.forEach(function(it,i){
+    var k=etapaDeCatalogo(it); if(ORDEN_ETAPA_COT[k]===undefined) k="acabados";
+    if(!mapa[k]){ mapa[k]={clave:k,nombre:nombreEtapaCot(k),items:[],subtotal:0}; groups.push(mapa[k]); }
     var st=(Number(it.cantidad)||0)*(Number(it.precio)||0);
-    var medida = (it.unidad==="m2"||it.unidad==="m3"||it.unidad==="m") ? '<button class="btn gris sm" onclick="abrirMedidas('+i+')">📐 Medidas</button>' : '';
-    h += '<div class="item">'
-      +  '<div class="nm">'+esc(it.descripcion)+'</div>'
-      +  '<div class="meta">'+esc(it.codigo||"libre")+' · '+esc(it.unidad)+' · '+money(it.precio)+' por '+esc(it.unidad)
-      +    (it.detalle? ' · '+esc(it.detalle):'') + '</div>'
-      +  (emp.incluye && it.incl ? '<div class="inc"><b>Incluye:</b> '+esc(it.incl)+'</div>' : '')
-      +  (emp.incluye && it.no ? '<div class="exc"><b>No incluye:</b> '+esc(it.no)+'</div>' : '')
-      +  '<div class="cant">'
-      +    '<button class="btn gris sm" onclick="paso('+i+',-1)">–</button>'
-      +    '<input type="number" step="0.01" min="0" value="'+it.cantidad+'" oninput="setCant('+i+',this.value)">'
-      +    '<button class="btn gris sm" onclick="paso('+i+',1)">+</button>'
-      +    '<input type="number" step="0.01" min="0" value="'+it.precio+'" oninput="setPrecio('+i+',this.value)" title="Precio unitario">'
-      +  '</div>'
-      +  '<div class="row" style="margin-top:8px;align-items:center">'
-      +    '<div style="flex:1"><b>'+money(st)+'</b> <span class="small">total de la partida</span></div>'
-      +    medida
-      +    '<button class="btn rojo sm" style="flex:0 0 auto" onclick="quitar('+i+')">Quitar</button>'
-      +  '</div></div>';
+    mapa[k].items.push({it:it,i:i}); mapa[k].subtotal=r2(mapa[k].subtotal+st);
+  });
+  groups.sort(function(a,b){ return ORDEN_ETAPA_COT[a.clave]-ORDEN_ETAPA_COT[b.clave]; });
+  var h="";
+  groups.forEach(function(g,gi){
+    h+='<div class="grp'+(gi?" sep":"")+'">'+esc(g.nombre)+' · '+g.items.length+' partida(s) · Subtotal '+money(g.subtotal)+'</div>';
+    g.items.forEach(function(x){
+      var it=x.it, i=x.i;
+      var st=(Number(it.cantidad)||0)*(Number(it.precio)||0);
+      var rp=reparto(it, emp.gestion), etNom=nombreEtapaCot(etapaDeCatalogo(it));
+      var partes=[];
+      if(rp.material>0) partes.push("Materiales "+money(rp.material));
+      if(rp.manoObra>0) partes.push("Mano de obra "+money(rp.manoObra));
+      if(rp.terceros>0) partes.push("Servicios de terceros "+money(rp.terceros));
+      if(rp.gestion>0) partes.push("Gestión "+money(rp.gestion));
+      var apu=(emp.desglose && partes.length>1) ? '<div class="apu">Precio por '+esc(it.unidad||"unidad")+': '+partes.join(" + ")+'</div>' : '';
+      var medida = (it.unidad==="m2"||it.unidad==="m3"||it.unidad==="m") ? '<button class="btn gris sm" onclick="abrirMedidas('+i+')">📐 Medidas</button>' : '';
+      h += '<div class="item">'
+        +  '<div class="nm">'+esc(it.descripcion)+'</div>'
+        +  '<div class="meta">'+esc(it.codigo||"libre")+' · '+esc(it.unidad)+' · '+money(it.precio)+' por '+esc(it.unidad)
+        +    (it.detalle? ' · '+esc(it.detalle):'') + ' <span class="etq">'+esc(etNom)+'</span></div>'
+        +  apu
+        +  (emp.incluye && it.incl ? '<div class="inc"><b>Incluye:</b> '+esc(it.incl)+'</div>' : '')
+        +  (emp.incluye && it.no ? '<div class="exc"><b>No incluye:</b> '+esc(it.no)+'</div>' : '')
+        +  '<div class="cant">'
+        +    '<button class="btn gris sm" onclick="paso('+i+',-1)">–</button>'
+        +    '<input type="number" step="0.01" min="0" value="'+it.cantidad+'" oninput="setCant('+i+',this.value)">'
+        +    '<button class="btn gris sm" onclick="paso('+i+',1)">+</button>'
+        +    '<input type="number" step="0.01" min="0" value="'+it.precio+'" oninput="setPrecio('+i+',this.value)" title="Precio unitario">'
+        +  '</div>'
+        +  '<div class="row" style="margin-top:8px;align-items:center">'
+        +    '<div style="flex:1"><b>'+money(st)+'</b> <span class="small">total de la partida</span></div>'
+        +    medida
+        +    '<button class="btn rojo sm" style="flex:0 0 auto" onclick="quitar('+i+')">Quitar</button>'
+        +  '</div></div>';
+    });
   });
   box.innerHTML=h;
 }
@@ -1358,7 +1560,6 @@ function setPrecio(i,v){ q.items[i].precio=Number(v)||0; calc(); }
 function paso(i,d){ var it=q.items[i]; var s=(it.unidad==="m2"||it.unidad==="m3")?0.5:(it.unidad==="m"?1:1);
   it.cantidad=r2(Math.max(0,(Number(it.cantidad)||0)+d*s)); pintarItems(); calc(); }
 function quitar(i){ q.items.splice(i,1); pintarItems(); calc(); }
-
 function calc(){
   q.descuento=Number($("q_desc").value)||0;
   q.iva=Number($("q_iva").value)||0;
@@ -1390,6 +1591,7 @@ function calc(){
     dg.innerHTML = emp.desglose ? (
         '<div class="tot"><span>Materiales</span><b>'+money(rp.material)+'</b></div>'
       + '<div class="tot"><span>Mano de obra</span><b>'+money(rp.manoObra)+'</b></div>'
+      + (rp.terceros>0? '<div class="tot"><span>Servicios de terceros</span><b>'+money(rp.terceros)+'</b></div>' : '')
       + '<div class="tot" style="border-bottom:0"><span>Gestión, garantía y respaldo ('+ (Number(emp.gestion)||0) +' %)</span><b>'+money(rp.gestion)+'</b></div>'
       + '<div class="hint" style="margin-top:4px">El total no cambia: solo se muestra de qué está hecho el precio.</div>'
     ) : '';
@@ -1400,40 +1602,73 @@ function calc(){
 function abrirModal(html){ $("sheet").innerHTML=html; $("mask").classList.add("on"); }
 function cerrarModal(){ $("mask").classList.remove("on"); }
 
+var SUB_ORDEN_COT = {
+  excavacion:["Obras preliminares y provisionales","Movimiento de tierras","Demoliciones"],
+  cimentacion:["Hormigón armado y cimentación","Muros de contención","Impermeabilización y drenaje"],
+  estructura:["Hormigón armado en superestructura","Estructura metálica","Cubiertas y techos"],
+  mamposteria:["Mampostería y refuerzos","Revoques y enlucidos"],
+  acabados:["Instalaciones sanitarias","Instalaciones eléctricas","Pisos y revestimientos","Cielos rasos y tabiques","Pintura y acabados","Carpintería, puertas y ventanas","Carpintería y muebles","Herrería y elementos metálicos","Remodelaciones y diseño","Limpieza y entrega","Servicios y mantenimiento","Otros"],
+  insumos:["Insumos de materiales","Insumos de mano de obra","Insumos"]
+};
+var ORDEN_ETAPA_COT = {excavacion:0, cimentacion:1, estructura:2, mamposteria:3, acabados:4, insumos:5};
+function copiaJSON(x){ return x? JSON.parse(JSON.stringify(x)) : x; }
+/* Pasa una partida del catálogo a la cotización, conservando etapa, receta y composición de costos. */
+function itemDesdeCatalogo(p, cantidad){
+  var it={codigo:p.codigo,descripcion:p.descripcion,unidad:p.unidad,cantidad:(cantidad===undefined?1:cantidad),precio:p.precio,
+    capitulo:p.capitulo,mat:p.mat,incl:p.incl,no:p.no,etapa:p.etapa||etapaDeCatalogo(p),
+    subcapitulo:p.subcapitulo||subcapituloDeCatalogo(p),ter:(p.ter!==undefined?p.ter:0),tecnica:p.tecnica||0,notaReceta:p.notaReceta||""};
+  if(p.mo!==undefined) it.mo=p.mo;
+  var rec=recetaDe(p); if(rec) it.receta=copiaJSON(rec);
+  if(p.mano) it.mano=copiaJSON(p.mano);
+  if(p.terceros) it.terceros=copiaJSON(p.terceros);
+  return it;
+}
 function abrirCatalogo(alta){
-  var caps=["Todas"]; catalogo.forEach(function(p){ if(caps.indexOf(p.capitulo)<0) caps.push(p.capitulo); });
-  var chips=""; caps.forEach(function(c){ chips+='<span class="chip'+(c===filtroCat?" on":"")+'" onclick="setFiltroCat(\''+c.replace(/'/g,"")+'\')">'+esc(c)+'</span>'; });
+  if(["Todas","excavacion","cimentacion","estructura","mamposteria","acabados","insumos"].indexOf(filtroCat)<0) filtroCat="Todas";
+  var caps=[{k:"Todas",n:"Todas"}]; ETAPAS_COT.forEach(function(e){ caps.push({k:e.clave,n:e.nombre}); }); caps.push({k:"insumos",n:"Insumos"});
+  var chips=""; caps.forEach(function(c){ chips+='<span class="chip'+(c.k===filtroCat?" on":"")+'" data-k="'+c.k+'" onclick="setFiltroCat(\''+c.k+'\','+(alta?1:0)+')">'+esc(c.n)+'</span>'; });
   abrirModal(
     '<h2>'+(alta?"Nueva partida en el catálogo":"Agregar partida")+'</h2>'
-   +'<div class="srch"><input id="m_buscar" placeholder="Buscar…" oninput="pintarListaCat('+(alta?1:0)+')"></div>'
+   +'<p class="hint" style="margin-top:0">Elige la etapa y busca por código, descripción o subcapítulo. Las partidas marcadas como técnicas ya traen su composición de materiales, mano de obra y servicios de terceros.</p>'
+   +'<div class="srch"><input id="m_buscar" placeholder="Buscar por código, descripción o subcapítulo…" oninput="pintarListaCat('+(alta?1:0)+')"></div>'
    +'<div style="margin:6px 0 10px">'+chips+'</div>'
    +'<div class="list" id="m_lista"></div>'
    +'<div class="row" style="margin-top:10px"><button class="btn gris" onclick="cerrarModal()">Cerrar</button>'
-   +(alta?'<button class="btn ambar" onclick="formPartida()">+ Crear nueva</button>':'<button class="btn ambar" onclick="agregarLibre()">+ Partida libre</button>')+'</div>');
+   +(alta?'<button class="btn ambar" onclick="formPartida()">+ Crear nueva</button>':'<button class="btn gris" onclick="agregarLibre()">+ Partida libre</button>')+'</div>');
   pintarListaCat(alta?1:0);
 }
-function setFiltroCat(c){ filtroCat=c; var bs=document.querySelectorAll(".chip");
-  for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on", bs[i].textContent===c); pintarListaCat(0); }
+function setFiltroCat(c,alta){ filtroCat=c; var bs=document.querySelectorAll("#sheet .chip");
+  for(var i=0;i<bs.length;i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-k")===c); pintarListaCat(alta?1:0); }
 function pintarListaCat(alta){
-  var s=($("m_buscar").value||"").toLowerCase();
-  var h=""; var n=0;
-  catalogo.forEach(function(p){
-    if(filtroCat!=="Todas" && p.capitulo!==filtroCat) return;
-    if(s && (p.descripcion+" "+p.codigo).toLowerCase().indexOf(s)<0) return;
+  var s=($("m_buscar").value||"").toLowerCase(), h="", n=0, lastGrp="";
+  var lista=catalogo.filter(function(p){
+    var et=etapaDeCatalogo(p);
+    if(filtroCat==="Todas"){ if(et==="insumos" && !s) return false; }
+    else if(et!==filtroCat) return false;
+    if(s){ var txt=[p.codigo,p.descripcion,p.subcapitulo||"",p.capitulo||"",nombreEtapaCot(et)].join(" ").toLowerCase(); if(txt.indexOf(s)<0) return false; }
+    return true;
+  });
+  lista.sort(function(a,b){ var ea=etapaDeCatalogo(a), eb=etapaDeCatalogo(b); var oa=ORDEN_ETAPA_COT[ea], ob=ORDEN_ETAPA_COT[eb]; if(oa===undefined) oa=99; if(ob===undefined) ob=99; if(oa!==ob) return oa-ob; var sa=SUB_ORDEN_COT[ea]||[], sb=SUB_ORDEN_COT[eb]||[]; var ia=sa.indexOf(a.subcapitulo||subcapituloDeCatalogo(a)), ib=sb.indexOf(b.subcapitulo||subcapituloDeCatalogo(b)); if(ia<0) ia=99; if(ib<0) ib=99; if(ia!==ib) return ia-ib; return String(a.codigo).localeCompare(String(b.codigo)); });
+  lista.forEach(function(p){
+    var et=etapaDeCatalogo(p), sc=p.subcapitulo||subcapituloDeCatalogo(p), grp=nombreEtapaCot(et)+" · "+sc;
+    if(grp!==lastGrp){ h+='<div class="grp'+(n?" sep":"")+'">'+esc(grp)+'</div>'; lastGrp=grp; }
     n++;
+    var r=reparto(p, emp.gestion), extra="";
+    if(p.tecnica) extra+=' <span class="pill">técnica</span>';
+    if(esInterno(p)) extra+=' <span class="pill ambar">uso interno</span>';
+    var comp=[]; if(r.terceros>0) comp.push("Terceros "+money(r.terceros)); if(r.manoObra>0 && p.tecnica) comp.push("M.O. "+money(r.manoObra));
     h+='<div class="li" onclick="'+(alta?("formPartida('"+p.codigo+"')"):("addPartida('"+p.codigo+"')"))+'">'
-      + '<div><div class="d">'+esc(p.descripcion)+(esInterno(p)?' <span class="pill ambar">uso interno</span>':'')+'</div><div class="c">'+esc(p.codigo)+' · '+esc(p.capitulo)+'</div></div>'
+      + '<div><div class="d">'+esc(p.descripcion)+extra+'</div><div class="c">'+esc(p.codigo)+' · '+esc(sc)+'</div>'+(comp.length?'<div class="c">'+comp.join(" · ")+' por '+esc(p.unidad)+'</div>':'')+'</div>'
       + '<div class="p">'+money(p.precio)+'<div class="c" style="text-align:right">/'+esc(p.unidad)+'</div></div></div>';
   });
-  $("m_lista").innerHTML = n? h : '<div class="empty">Sin resultados.</div>';
+  $("m_lista").innerHTML = n? h : '<div class="empty">Sin resultados. Prueba con otra etapa o palabra.</div>';
 }
 function addPartida(cod){
   var p=null; catalogo.forEach(function(x){ if(x.codigo===cod) p=x; });
   if(!p) return;
-  q.items.push({codigo:p.codigo,descripcion:p.descripcion,unidad:p.unidad,cantidad:1,precio:p.precio,
-                capitulo:p.capitulo,mat:p.mat,incl:p.incl,no:p.no});
+  q.items.push(itemDesdeCatalogo(p,1));
   cerrarModal(); pintarItems(); calc();
-  aviso("Partida agregada. Ajusta la cantidad con las medidas de la obra.","ok");
+  aviso("Partida agregada. Ajusta la cantidad y revisa los materiales en la pestaña Materiales.","ok");
 }
 function agregarLibre(){
   abrirModal('<h2>Partida libre</h2>'
@@ -1453,16 +1688,23 @@ function guardarLibre(){
   cerrarModal(); pintarItems(); calc();
 }
 function formPartida(cod){
-  var p = cod? catalogo.filter(function(x){return x.codigo===cod;})[0] : {codigo:"",descripcion:"",unidad:"unidad",precio:0,capitulo:filtroCat==="Todas"?"Otras":filtroCat};
-  var mo=reparto(p, emp.gestion).manoObra;
+  var p = cod? catalogo.filter(function(x){return x.codigo===cod;})[0] : {codigo:"",descripcion:"",unidad:"unidad",precio:0,capitulo:"Otras",etapa:(ORDEN_ETAPA_COT[filtroCat]!==undefined?filtroCat:"acabados"),subcapitulo:""};
+  var rp=reparto(p, emp.gestion);
+  var etq=(p.etapa||etapaDeCatalogo(p)||"acabados");
+  var opts=""; ETAPAS_COT.forEach(function(e){ opts+='<option value="'+e.clave+'"'+(e.clave===etq?" selected":"")+'>'+esc(e.nombre)+'</option>'; });
+  opts+='<option value="insumos"'+(etq==="insumos"?" selected":"")+'>Insumos (materiales y mano de obra)</option>';
+  var subVal=p.subcapitulo||(cod?subcapituloDeCatalogo(p):"");
   abrirModal('<h2>'+(cod?"Editar partida":"Nueva partida del catálogo")+'</h2>'
    +'<label>Código</label><input id="p_c" value="'+esc(p.codigo)+'">'
    +'<label>Descripción</label><input id="p_d" value="'+esc(p.descripcion)+'">'
    +'<div class="row"><div><label>Unidad</label><input id="p_u" value="'+esc(p.unidad)+'"></div>'
    +'<div><label>Precio (USD)</label><input id="p_p" type="number" step="0.01" value="'+p.precio+'"></div></div>'
-   +'<label>Capítulo</label><input id="p_k" value="'+esc(p.capitulo)+'">'
-   +'<div class="row"><div><label>Material incluido (USD)</label><input id="p_m" type="number" step="0.01" value="'+(esMaterial(p)?p.precio:(p.mat||0))+'" '+(esMaterial(p)?'readonly':'')+'></div>'
-   +'<div><label>Mano de obra + gestión (calculado)</label><input id="p_mo" value="'+mo.toFixed(2)+'" readonly></div></div>'
+   +'<div class="row"><div><label>Etapa de la obra</label><select id="p_e">'+opts+'</select></div>'
+   +'<div><label>Subcapítulo</label><input id="p_s" value="'+esc(subVal)+'" placeholder="Ej.: Instalaciones eléctricas"></div></div>'
+   +'<label>Capítulo del catálogo</label><input id="p_k" value="'+esc(p.capitulo)+'">'
+   +'<div class="row"><div><label>Material incluido (USD)</label><input id="p_m" type="number" step="0.01" value="'+(esMaterial(p)?p.precio:(p.mat||0))+'"'+(esMaterial(p)?' readonly':'')+'></div>'
+   +'<div><label>Mano de obra (calculado)</label><input id="p_mo" value="'+rp.manoObra.toFixed(2)+'" readonly></div></div>'
+   +(rp.terceros>0? '<p class="hint">Servicios de terceros incluidos en el precio: <b>'+money(rp.terceros)+'</b> por '+esc(p.unidad)+'.</p>' : '')
    +(esReferido(p)? '<label>Costo de terciarización (INTERNO, no sale en la cotización)</label><input id="p_ref" type="number" step="0.01" value="'+costoRef(p.codigo)+'"><p class="hint">Tu margen por referido: <b>$'+margenRef(p)+' ('+margenRefPct(p)+'%)</b>. Este dato es solo para ti.</p>' : '')
    +'<label>Lo que INCLUYE (se imprime en la cotización)</label><textarea id="p_i" rows="2">'+esc(p.incl||"")+'</textarea>'
    +'<label>Lo que NO incluye</label><textarea id="p_n" rows="2">'+esc(p.no||"")+'</textarea>'
@@ -1471,10 +1713,18 @@ function formPartida(cod){
    +(cod?'<button class="btn rojo full" style="margin-top:8px" onclick="borrarPartida(\''+cod+'\')">Eliminar del catálogo</button>':''));
 }
 function guardarPartida(orig){
-  var o={codigo:$("p_c").value.trim(),descripcion:$("p_d").value.trim(),unidad:$("p_u").value.trim()||"unidad",
+  var old = orig? catalogo.filter(function(x){ return x.codigo===orig; })[0] : null;
+  var cod=$("p_c").value.trim();
+  if(cod && cod!==orig && catalogo.some(function(x){ return x.codigo===cod; })){ aviso("Ya existe una partida con ese código.","err"); return; }
+  var o=Object.assign({}, old||{}, {codigo:cod,descripcion:$("p_d").value.trim(),unidad:$("p_u").value.trim()||"unidad",
          precio:Number($("p_p").value)||0,capitulo:$("p_k").value.trim()||"Otras",
-         mat:Number($("p_m").value)||0, incl:$("p_i").value.trim(), no:$("p_n").value.trim(), v:CATALOGO_VERSION};
-  var eraRef = orig ? esReferido(catalogo.filter(function(x){ return x.codigo===orig; })[0]) : false;
+         mat:Number($("p_m").value)||0, incl:$("p_i").value.trim(), no:$("p_n").value.trim(), v:CATALOGO_VERSION});
+  o.etapa=$("p_e").value || etapaDeCatalogo(o);
+  o.subcapitulo=$("p_s").value.trim() || subcapituloDeCatalogo(o);
+  if(o.ter===undefined) o.ter=0;
+  o.ter=Math.min(Math.max(0,Number(o.ter)||0), Math.max(0,(Number(o.precio)||0)-(Number(o.mat)||0)));
+  if(!o.receta){ var rec=recetaDe(old||o); if(rec) o.receta=copiaJSON(rec); }
+  var eraRef = old ? esReferido(old) : false;
   if(eraRef && $("p_ref")) guardarCostoRef(o.codigo, $("p_ref").value);
   if(!o.descripcion){ aviso("La descripción es obligatoria.","err"); return; }
   if(orig){ catalogo = catalogo.map(function(x){ return x.codigo===orig? o : x; }); }
@@ -1554,7 +1804,7 @@ function pintarHistorial(){
   $("h_lista").innerHTML=h;
 }
 function cargarCotizacion(id){
-  cotizaciones.forEach(function(c){ if(c.id===id) q=JSON.parse(JSON.stringify(c)); });
+  cotizaciones.forEach(function(c){ if(c.id===id) q=Object.assign({materialesCliente:false,anexoMateriales:false}, JSON.parse(JSON.stringify(c))); });
   pintarCotizacion(); tab("nueva",document.querySelector('.tabs button'));
 }
 function waGuardada(id){
@@ -1592,10 +1842,11 @@ function borrarCliente(id){ if(!confirm("¿Borrar este cliente?")) return;
 function pintarCatalogo(){
   var s=($("k_buscar").value||"").toLowerCase(), h="", n=0;
   catalogo.forEach(function(p){
-    if(s && (p.descripcion+" "+p.codigo+" "+p.capitulo).toLowerCase().indexOf(s)<0) return; n++;
+    var etq=nombreEtapaCot(etapaDeCatalogo(p)), sc=p.subcapitulo||subcapituloDeCatalogo(p);
+    if(s && (p.descripcion+" "+p.codigo+" "+p.capitulo+" "+sc+" "+etq).toLowerCase().indexOf(s)<0) return; n++;
     var ref=esReferido(p) ? '<div class="c" style="color:var(--verde);font-weight:600">referido · tu margen $'+margenRef(p)+' ('+margenRefPct(p)+'%)</div>' : '';
     h+='<div class="li" style="display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-bottom:1px solid var(--borde)">'
-      +'<div><div class="d">'+esc(p.descripcion)+'</div><div class="c">'+esc(p.codigo)+' · '+esc(p.capitulo)+'</div>'+ref+'</div>'
+      +'<div><div class="d">'+esc(p.descripcion)+(p.tecnica?' <span class="pill">técnica</span>':'')+'</div><div class="c">'+esc(p.codigo)+' · '+esc(etq)+' · '+esc(sc)+'</div>'+ref+'</div>'
       +'<div style="text-align:right"><div class="p">'+money(p.precio)+'</div><div class="c">/'+esc(p.unidad)+'</div>'
       +'<button class="btn gris sm" style="margin-top:4px" onclick="formPartida(\''+p.codigo+'\')">Editar</button></div></div>';
   });
@@ -1664,18 +1915,110 @@ function enviarWhatsApp(){
   window.open(url,"_blank");
 }
 function imprimir(){ calc(); pintarPrint(); window.print(); }
+/* ---------- Agrupación y listas de materiales (pantalla e impresión) ---------- */
+function fmtCantMat(q){
+  q=Number(q)||0; if(Math.abs(q-Math.round(q))<1e-9) return String(Math.round(q));
+  return (Math.round(q*100)/100).toFixed(2).replace(".",",");
+}
+function _gruposCotizacion(items){
+  var mapa={};
+  (items||[]).forEach(function(it,idx){
+    var k=etapaDeCatalogo(it); if(ORDEN_ETAPA_COT[k]===undefined) k="acabados";
+    if(!mapa[k]) mapa[k]={clave:k,nombre:nombreEtapaCot(k),items:[],total:0};
+    mapa[k].items.push({it:it,idx:idx}); mapa[k].total=r2(mapa[k].total+(Number(it.cantidad)||0)*(Number(it.precio)||0));
+  });
+  return Object.keys(mapa).sort(function(a,b){ return ORDEN_ETAPA_COT[a]-ORDEN_ETAPA_COT[b]; }).map(function(k){ return mapa[k]; });
+}
+function _tablaMaterialesHTML(g){
+  if(!g || !g.materiales || !g.materiales.length) return "";
+  var h='<div class="mat-tab"><table><thead><tr><th>Material</th><th>Unidad</th><th class="n">Cantidad estimada</th><th class="n">A comprar</th></tr></thead><tbody>';
+  g.materiales.forEach(function(m){ h+='<tr><td>'+esc(m.n)+'</td><td>'+esc(m.u)+'</td><td class="n">'+fmtCantMat(m.q)+'</td><td class="n"><b>'+fmtCantMat(m.compra)+'</b></td></tr>'; });
+  return h+'</tbody></table></div>';
+}
+function _materialesSeccionesPrint(){
+  var h="";
+  materialesPorEtapa(q.items).forEach(function(g){
+    if(!g.materiales.length) return;
+    var et=g.clave==="insumos" ? "INSUMOS COMPRADOS DIRECTAMENTE" : g.nombre;
+    h+='<h2 class="st">'+esc(et)+'</h2>'+_tablaMaterialesHTML(g);
+  });
+  var sin=partidasSinReceta(q.items);
+  if(sin.length) h+='<p class="tc"><b>Partidas sin receta de materiales:</b> '+sin.map(function(it){ return esc(it.descripcion)+(it.codigo?' ('+esc(it.codigo)+')':''); }).join(" · ")+'. Sus materiales no están incluidos en esta lista.</p>';
+  return h;
+}
+function _cabeceraMaterialesPrint(titulo, subtitulo){
+  return '<div class="ph"><div class="lg">'+logoSVG(52,"#393536","#FFFFFF")+'<div><div class="nm">'+esc(emp.nombre.toUpperCase())+'</div><div class="lm">'+esc(emp.lema)+'</div></div></div>'
+    +'<div class="cx"><b>'+esc(titulo)+'</b><br>'+esc(subtitulo)+(emp.ruc?'<br>RUC: '+esc(emp.ruc):'')+'<br>WhatsApp: +'+esc(emp.tel)+'</div></div>';
+}
+function _anexoMaterialesPrint(){
+  if(!q.anexoMateriales) return "";
+  var secciones=_materialesSeccionesPrint(); if(!secciones) return "";
+  var et=q.materialesCliente ? "MATERIALES A CARGO DEL CLIENTE" : "MATERIALES CONSIDERADOS EN LA OFERTA";
+  return '<div class="anexo"><h1 class="pt">ANEXO — LISTA DE MATERIALES POR ETAPA</h1>'
+    +'<div class="tc" style="margin-top:0">Cotización N.º '+esc(q.numero)+' · '+fLatina(q.fecha)+' · Cliente: '+esc(q.cliente.nombre||"")+' · <b>'+et+'</b></div>'
+    +secciones
+    +'<p class="tc">Cantidades estimadas con recetas de referencia (incluyen desperdicio cuando corresponde). La columna «A comprar» redondea hacia arriba las unidades que se venden enteras. Confirme con el plano y el fabricante antes de comprar.</p>'
+    +'<div class="foot">'+esc(emp.nombre)+' · '+esc(emp.lema)+' · WhatsApp +'+esc(emp.tel)+' · '+esc(emp.mail)+'</div></div>';
+}
+function pintarPrintMateriales(){
+  var secciones=_materialesSeccionesPrint();
+  var et=q.materialesCliente ? "LISTA DE MATERIALES A CARGO DEL CLIENTE" : "LISTA DE MATERIALES PARA COMPRA DEL CONTRATISTA";
+  var para=q.materialesCliente ? "Para que el cliente adquiera los materiales. Verifique que el precio de la oferta no los incluya o aplique el descuento correspondiente." : "Materiales incluidos en la oferta para compra del contratista.";
+  var html=_cabeceraMaterialesPrint("MATERIALES DE OBRA","Cotización N.º "+(q.numero||"")+" · "+fLatina(q.fecha||hoyISO()));
+  html+='<h1 class="pt">'+et+'</h1>';
+  html+='<div class="grid2"><div class="box"><b>OBRA / CLIENTE</b><br>'+esc(q.cliente.nombre||"")+'<br>'+(q.cliente.direccion?esc(q.cliente.direccion)+'<br>':'')+(q.cliente.telefono?'Tel: '+esc(q.cliente.telefono):'')+'</div><div class="box"><b>ALCANCE</b><br>'+esc(para)+'</div></div>';
+  html+= (secciones || '<div class="empty">La cotización no tiene partidas con receta de materiales.</div>');
+  html+='<p class="tc">Lista calculada automáticamente con las partidas de la cotización. Las cantidades son estimadas: incluyen desperdicio cuando la receta lo indica y no reemplazan la verificación en obra.</p>';
+  html+='<div class="foot">'+esc(emp.nombre)+' · '+esc(emp.lema)+' · WhatsApp +'+esc(emp.tel)+' · '+esc(emp.mail)+'</div>';
+  $("print").innerHTML=html;
+}
+function imprimirMateriales(){ calc(); pintarPrintMateriales(); window.print(); }
+function textoMaterialesWhatsApp(){
+  var L=[], hay=false; var grupos=materialesPorEtapa(q.items), sin=partidasSinReceta(q.items);
+  L.push("*"+emp.nombre.toUpperCase()+"*");
+  L.push("Materiales de obra · Cotización "+(q.numero||""));
+  if(q.cliente.nombre) L.push("Cliente: "+q.cliente.nombre);
+  if(q.cliente.direccion) L.push("Obra: "+q.cliente.direccion);
+  L.push(q.materialesCliente ? "Materiales a cargo del CLIENTE" : "Materiales para compra del contratista");
+  grupos.forEach(function(g){
+    if(!g.materiales.length) return; hay=true;
+    L.push(""); L.push("*"+(g.clave==="insumos"?"INSUMOS COMPRADOS DIRECTAMENTE":g.nombre)+"*");
+    g.materiales.forEach(function(m){ L.push("• "+m.n+": "+fmtCantMat(m.compra)+" "+m.u); });
+  });
+  if(sin.length){ L.push(""); L.push("Sin receta de materiales: "+sin.map(function(it){ return it.descripcion; }).join("; ")+"."); }
+  if(!hay && !sin.length) return "";
+  L.push(""); L.push("Cantidades estimadas; confirme con el plano antes de comprar.");
+  return L.join("\n");
+}
+function enviarMaterialesWhatsApp(){
+  calc(); var txt=textoMaterialesWhatsApp();
+  if(!txt){ aviso("La cotización actual no tiene materiales con receta para enviar.","warn"); return; }
+  var tel=(q.cliente.telefono||"").replace(/[^0-9]/g,"");
+  window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(txt),"_blank");
+}
+function setMaterialesModo(v){ q.materialesCliente=(v==="cliente"); pintarMateriales(); }
+function setAnexoMateriales(v){ q.anexoMateriales=!!v; }
 function pintarPrint(){
   var t=calcTotales(q.items,q.descuento,q.iva,q.anticipo);
   var rp=repartoCotizacion(q.items, emp.gestion);
-  var anio=new Date().getFullYear();
-  var filas="";
-  q.items.forEach(function(it,i){
-    filas+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(it.descripcion)+(it.detalle?' <i>('+esc(it.detalle)+')</i>':'')
-      +(emp.incluye && it.incl? '<div class="pinc"><b>Incluye:</b> '+esc(it.incl)+'</div>':'')
-      +(emp.incluye && it.no? '<div class="pexc"><b>No incluye:</b> '+esc(it.no)+'</div>':'')
-      +'</td>'
-      +'<td class="c">'+esc(it.unidad)+'</td><td class="n">'+it.cantidad+'</td>'
-      +'<td class="n">'+money(it.precio)+'</td><td class="n">'+money((Number(it.cantidad)||0)*(Number(it.precio)||0))+'</td></tr>';
+  var filas="", nItem=0;
+  _gruposCotizacion(q.items).forEach(function(g){
+    filas+='<tr class="etapa-row"><td colspan="4">'+esc(g.nombre)+'</td><td colspan="2" class="n">Subtotal '+money(g.total)+'</td></tr>';
+    g.items.forEach(function(x){
+      var it=x.it; nItem++;
+      var rpu=reparto(it, emp.gestion), comp=[];
+      if(rpu.material>0) comp.push("Materiales "+money(rpu.material));
+      if(rpu.manoObra>0) comp.push("Mano de obra "+money(rpu.manoObra));
+      if(rpu.terceros>0) comp.push("Servicios de terceros "+money(rpu.terceros));
+      if(rpu.gestion>0) comp.push("Gestión "+money(rpu.gestion));
+      var pdes=(emp.desglose && comp.length>1)? '<div class="pdes">Precio unitario compuesto: '+comp.join(" + ")+'</div>' : '';
+      filas+='<tr><td class="c">'+nItem+'</td><td>'+esc(it.descripcion)+(it.detalle?' <i>('+esc(it.detalle)+')</i>':'')
+        +(emp.incluye && it.incl? '<div class="pinc"><b>Incluye:</b> '+esc(it.incl)+'</div>':'')
+        +(emp.incluye && it.no? '<div class="pexc"><b>No incluye:</b> '+esc(it.no)+'</div>':'')
+        +pdes
+        +'</td><td class="c">'+esc(it.unidad)+'</td><td class="n">'+it.cantidad+'</td>'
+        +'<td class="n">'+money(it.precio)+'</td><td class="n">'+money((Number(it.cantidad)||0)*(Number(it.precio)||0))+'</td></tr>';
+    });
   });
   var cond=(emp.cond||[]).map(function(c,i){ return "<div>"+(i+1)+". "+esc(c)+"</div>"; }).join("");
   var html=''
@@ -1697,6 +2040,7 @@ function pintarPrint(){
    +(emp.desglose ? (
         '<tr><td class="dg">Materiales</td><td class="n dg">'+money(rp.material)+'</td></tr>'
       + '<tr><td class="dg">Mano de obra</td><td class="n dg">'+money(rp.manoObra)+'</td></tr>'
+      + (rp.terceros>0? '<tr><td class="dg">Servicios de terceros</td><td class="n dg">'+money(rp.terceros)+'</td></tr>' : '')
       + '<tr><td class="dg">Gestión, garantía y respaldo</td><td class="n dg">'+money(rp.gestion)+'</td></tr>'
       + '<tr><td colspan="2" style="border-top:1px solid #C9C4BE"></td></tr>') : '')
    +'<tr><td>SUBTOTAL</td><td class="n">'+money(t.subtotal)+'</td></tr>'
@@ -1715,10 +2059,10 @@ function pintarPrint(){
    +'pruebas de funcionamiento, <b>garantía escrita de '+(emp.garantia||12)+' meses en mano de obra</b> y factura electrónica.</div></div>'
    +'<div class="firma"><div>Firma del cliente<br>Nombre: ______________________<br>CI: __________________________</div>'
    +'<div>Por '+esc(emp.nombre)+'<br>Nelson Patricio Ojeda Pantoja<br>CI: 1002170775</div></div>'
-   +'<div class="foot">'+esc(emp.nombre)+' · '+esc(emp.lema)+' · WhatsApp +'+esc(emp.tel)+' · '+esc(emp.mail)+'</div>';
+   +'<div class="foot">'+esc(emp.nombre)+' · '+esc(emp.lema)+' · WhatsApp +'+esc(emp.tel)+' · '+esc(emp.mail)+'</div>'
+   +_anexoMaterialesPrint();
   $("print").innerHTML=html;
 }
-
 /* ---------------- Materiales ---------------- */
 function calcAguaMat(){
   var af=Number($("m_af").value)||0, ac=Number($("m_ac").value)||0;
@@ -1742,27 +2086,30 @@ function usarPuntosAgua(n){
   if(!n||n<=0) return;
   var p=catalogo.filter(function(x){ return x.codigo==="AGU-03"; })[0];
   if(!p) return;
-  q.items.push({codigo:p.codigo,descripcion:p.descripcion,unidad:p.unidad,cantidad:n,precio:p.precio,capitulo:p.capitulo,mat:p.mat,incl:p.incl,no:p.no});
-  pintarItems(); calc();
-  aviso("Se agregaron "+n+" puntos de agua (AGU-03) a la cotización.","ok");
+  q.items.push(itemDesdeCatalogo(p,n));
+  pintarItems(); calc(); pintarMateriales();
+  aviso("Se agregaron "+n+" puntos de agua (AGU-03) a la cotización. Los materiales ya se recalcularon.","ok");
 }
 function pintarMateriales(){
   calcAguaMat();
-  var rep=reporteMateriales(q.items), claves=Object.keys(rep), h="";
-  if(!claves.length){
-    h='<div class="empty">La cotización actual no tiene partidas con receta de materiales.<br>Agrega puntos de agua con termofusión o usa la calculadora de arriba.</div>';
-  } else {
-    h='<div class="mat-list">';
-    claves.forEach(function(k){
-      var r=rep[k];
-      var v = r.u==="m" ? (Math.round(r.q*10)/10)+" m" : Math.ceil(r.q)+" "+r.u;
-      h+='<div class="mat-row"><span>'+esc(k)+'</span><b>'+v+'</b></div>';
-    });
-    h+='</div><p class="hint">Cantidades estimadas por partida (ajusta según el plano). No incluye grifería ni accesorios de salida.</p>';
-  }
+  var grupos=materialesPorEtapa(q.items), sin=partidasSinReceta(q.items);
+  var hay=grupos.some(function(g){ return g.materiales.length>0; });
+  var h="";
+  h+='<div class="mat-et" style="background:var(--arena)">'
+    +'<label style="margin-top:0">¿Quién compra los materiales?</label>'
+    +'<select id="m_resp" onchange="setMaterialesModo(this.value)"><option value="contratista"'+(!q.materialesCliente?" selected":"")+'>El contratista (incluidos en la oferta)</option><option value="cliente"'+(q.materialesCliente?" selected":"")+'>El cliente (lista de compras)</option></select>'
+    +'<label class="chk"><input type="checkbox" id="m_anexo"'+(q.anexoMateriales?" checked":"")+' onchange="setAnexoMateriales(this.checked)"> Incluir la lista como anexo en la cotización impresa (PDF)</label>'
+    +'<p class="hint" style="margin-top:2px">'+(q.materialesCliente? "Lista para que <b>el cliente</b> compre los materiales. Ajusta los precios de la oferta o acuerda el descuento por materiales." : "Materiales que <b>tú</b> compras y que están considerados en la oferta.")+'</p></div>';
+  if(!hay && !sin.length) h+='<div class="empty">La cotización actual no tiene partidas con receta de materiales.<br>Agrega partidas del catálogo (por ejemplo, de las obras por etapa) y la lista aparecerá automáticamente.</div>';
+  grupos.forEach(function(g){
+    if(!g.materiales.length) return;
+    var et=g.clave==="insumos" ? "INSUMOS COMPRADOS DIRECTAMENTE" : g.nombre;
+    h+='<div class="mat-et"><h4>'+esc(et)+'<span>'+g.materiales.length+' material(es) · '+g.conReceta+' partida(s) con receta'+(g.directos?' · '+g.directos+' compra(s) directa(s)':'')+'</span></h4>'+_tablaMaterialesHTML(g)+'</div>';
+  });
+  if(sin.length) h+='<div class="warn"><b>Partidas sin receta de materiales:</b> '+sin.map(function(it){ return esc(it.descripcion)+(it.codigo?' ('+esc(it.codigo)+')':''); }).join(" · ")+'. Sus materiales no están en la lista; agrégalos a mano o usa partidas técnicas del catálogo.</div>';
+  if(hay) h+='<p class="hint">Cantidades estimadas con recetas de referencia (incluyen desperdicio cuando corresponde). La columna «A comprar» redondea hacia arriba las unidades que se venden enteras. Confirma con el plano y el fabricante antes de comprar.</p>';
   $("m_reporte").innerHTML=h;
 }
-
 /* ---------------- Arranque ---------------- */
 /* Recoge la partida que envían la calculadora de materiales o el despiece */
 function leerPendiente(){
@@ -1786,10 +2133,10 @@ function leerPendiente(){
 function init(){
   $("hdrlogo").innerHTML=logoSVG(34,"#FFB000","#393538");
   var borr=LS.get("borrador",null);
-  if(borr && borr.items){ q=borr; } else { nuevaCotizacion(); }
+  if(borr && borr.items){ q=Object.assign({materialesCliente:false,anexoMateriales:false}, borr); } else { nuevaCotizacion(); }
   pintarCotizacion();
   if(nuevasPartidas.length || preciosActualizados.length){
-    var caps=[]; nuevasPartidas.forEach(function(p){ if(caps.indexOf(p.capitulo)<0) caps.push(p.capitulo); });
+    var caps=[]; nuevasPartidas.forEach(function(p){ var lab=nombreEtapaCot(etapaDeCatalogo(p)); if(caps.indexOf(lab)<0) caps.push(lab); });
     var m="";
     if(nuevasPartidas.length) m+="Se agregaron <b>"+nuevasPartidas.length+"</b> partidas nuevas al catálogo ("+caps.join(", ")+"). ";
     if(preciosActualizados.length) m+="Se actualizaron <b>"+preciosActualizados.length+"</b> precios de materiales con la lista de referencia. ";

@@ -14,15 +14,16 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 | Herramienta | Qué hace |
 |---|---|
 | 🏠 **Inicio** (`index.html`) | Pantalla de entrada con el acceso a las cinco aplicaciones |
-| 📄 **Cotizador** (`cotizador.html`) | Cotiza en minutos y envía por **WhatsApp** o **PDF**. Desglose transparente de **material + mano de obra + gestión y garantía**, lista de "incluye" y "no incluye", IVA, anticipo y **plazo estimado de obra** con imprevistos |
-| 🏗️ **Gestión de obra** (`obras.html`) | Controla la obra **después de contratarla**: etapas (excavación, cimentación, estructura, mampostería, acabados), avance con fotos, **caja independiente por obra**, ingresos y gastos, **subcontratos a precio cerrado**, contratos con **firmas autenticadas ante notario** y **acta de entrega final**. Cada viernes genera el **informe para el cliente** (PDF o WhatsApp) en versión cliente o interna |
+| 📄 **Cotizador** (`cotizador.html`) | Cotiza en minutos y envía por **WhatsApp** o **PDF**. Catálogo de **304 partidas** (41 técnicas por etapa), selector por etapa y subcapítulo, desglose de **material + mano de obra + servicios de terceros + gestión y garantía**, **lista automática de materiales por etapa**, lista de "incluye" y "no incluye", IVA, anticipo y **plazo estimado de obra** con imprevistos |
+| 🏗️ **Gestión de obra** (`obras.html`) | Controla la obra **después de contratarla**: etapas (excavación, cimentación, estructura, mampostería, acabados), avance con fotos, **caja independiente por obra**, ingresos y gastos, **subcontratos a precio cerrado**, contratos con **firmas autenticadas ante notario** y **acta de entrega final**. Agrega las partidas que faltan **desde el catálogo del Cotizador** (con buscador y filtro por etapa), calcula la **lista de materiales por etapa** y los costos con terceros. Cada viernes genera el **informe para el cliente** (PDF o WhatsApp) en versión cliente o interna |
 | 🧮 **Calculadora de materiales** (`calculadora_materiales.html`) | 25 actividades en 6 rubros: obra gris, acabados, carpintería, **estructura metálica**, instalaciones y herramientas. Calcula cuánto comprar antes de empezar |
 | ✂️ **Despiece y corte** (`despiece_melamina.html`) | Optimiza el corte de tableros de melamina: reparte las piezas con el menor sobrante |
 | 📊 **Precios de mercado** (`encuesta_precios.html`) | Encuesta telefónica a proveedores, con análisis por **mediana** y exportación a Excel |
 
-> El catálogo del cotizador incluye **263 partidas** organizadas por rubro (agua, luz, metal,
-> diseño, madera, color, gypsum, albañilería con **concreto armado**, materiales, mano de obra y
-> servicios), y **107 materiales** con precio de referencia del mercado ecuatoriano.
+> El catálogo del cotizador incluye **304 partidas**: las **263 comerciales** por rubro (agua, luz,
+> metal, diseño, madera, color, gypsum, albañilería con **concreto armado**, materiales, mano de obra
+> y servicios) y **41 partidas técnicas de obra** por etapa, más **63 recetas de materiales**. Hay
+> **107 materiales** con precio de referencia del mercado ecuatoriano.
 
 ---
 
@@ -36,8 +37,13 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
   dinero de otra y permite registrar transferencias entre obras.
 - **El cliente deja de perseguirte.** El **informe del viernes** muestra avance por etapa, fotos y
   valores; la versión para el cliente no enseña los costos internos ni la utilidad.
-- **Cotización transparente de tres líneas**: el cliente ve cuánto es material, cuánto mano de
-  obra y cuánto gestión y garantía. Así se vende por *resultados* y no por "precio por hora".
+- **Cotización transparente por componentes**: el cliente ve cuánto es material, cuánto mano de
+  obra, cuánto **servicios de terceros** (cuando la partida los usa) y cuánto gestión y garantía. Así se
+  vende por *resultados* y no por "precio por hora".
+- **Presupuesto técnico por etapas y lista de compras automática:** las partidas se agrupan como en la
+  obra (excavación, cimentación, estructura, mampostería, acabados), el PDF imprime subtotales por etapa
+  y un anexo opcional con los materiales. En Gestión de obra, la lista de materiales se calcula por
+  etapa a partir de las recetas y se puede imprimir o enviar por WhatsApp.
 - **Con base normativa ecuatoriana**: las partidas de estructura metálica citan la **NEC-SE-AC**,
   **NEC-SE-DS** y **AWS D1.1**; las de concreto armado citan la **NEC-SE-HM**, el **ACI 318** y la
   **NEC-SE-GC**. La soldadura se ofrece con soldador calificado y la garantía escrita de **12 meses**
@@ -56,10 +62,10 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 3. Para usarla **sin internet**, usa "Agregar a la pantalla de inicio" del navegador: cada
    herramienta queda instalada con su propio ícono.
 
-**Flujo recomendado:** cotiza y guarda en el Cotizador → pulsa **Gestionar obra** → revisa las etapas
-y costos → registra ingresos y gastos → cada viernes crea el **informe** con fotos → al terminar,
-registra el **acta de entrega final** y marca la obra como entregada. Respalda en **Datos** una vez por
-semana.
+**Flujo recomendado:** cotiza y guarda en el Cotizador → pulsa **Gestionar obra** → revisa las etapas,
+agrega las partidas que falten desde el catálogo y revisa la **lista de materiales** → registra ingresos
+y gastos → cada viernes crea el **informe** con fotos → al terminar, registra el **acta de entrega final**
+y marca la obra como entregada. Respalda en **Datos** una vez por semana.
 
 ---
 
@@ -114,13 +120,16 @@ node _herramientas/pruebas/test_calculadora.js
 node _herramientas/pruebas/test_despiece.js
 node _herramientas/pruebas/test_encuesta.js
 node _herramientas/pruebas/test_obras.js
+node _herramientas/pruebas/test_catalogo_tecnico.js
 node _herramientas/pruebas/revisar_aplicaciones.js
 node _herramientas/pruebas/probar_obras_navegador.js    # necesita Edge o Chrome
+node _herramientas/pruebas/probar_catalogo_tecnico_navegador.js    # necesita Edge o Chrome
 ```
 
-**Total: 637 comprobaciones de lógica y cálculo** (184 cotizador · 167 calculadora · 68 despiece ·
-78 encuesta · 140 Gestión de obra), **298 referencias de cableado** en las seis páginas y **71
-comprobaciones en navegador real** para Gestión de obra, todas en verde.
+**Total: 680 comprobaciones de lógica y cálculo** (184 cotizador · 167 calculadora · 68 despiece ·
+78 encuesta · 140 Gestión de obra · 43 catálogo técnico), **314 referencias de cableado** en las seis
+páginas y **104 comprobaciones en navegador real** (71 Gestión de obra + 33 catálogo/materiales), todas
+en verde.
 
 ---
 
