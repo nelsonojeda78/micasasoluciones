@@ -16,7 +16,7 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 | 🏠 **Inicio** (`index.html`) | Pantalla de entrada con el acceso a las cinco aplicaciones |
 | 📄 **Cotizador** (`cotizador.html`) | Cotiza en minutos y envía por **WhatsApp** o **PDF**. Catálogo de **305 partidas** (42 técnicas por etapa), selector por etapa y subcapítulo que bloquea duplicados, medidas de volumen m³ con espesor, desglose de **material + mano de obra + servicios de terceros + gestión y garantía**, **lista automática de materiales por etapa**, lista de "incluye" y "no incluye", IVA, anticipo y **plazo estimado de obra** con imprevistos |
 | 🏗️ **Gestión de obra** (`obras.html`) | Controla la obra **después de contratarla**: etapas (excavación, cimentación, estructura, mampostería, acabados), avance con fotos, **caja independiente por obra**, ingresos y gastos, **subcontratos a precio cerrado**, contratos con **firmas autenticadas ante notario** y **acta de entrega final**. Agrega las partidas que faltan **desde el catálogo del Cotizador** (con buscador y filtro por etapa, sin permitir duplicados), calcula la **lista de materiales por etapa** y los costos con terceros. Cada viernes genera el **informe para el cliente** (PDF o WhatsApp) en versión cliente o interna |
-| 🧮 **Calculadora de materiales** (`calculadora_materiales.html`) | 25 actividades en 6 rubros: obra gris, acabados, carpintería, **Metal**, instalaciones y herramientas. Calcula cuánto comprar antes de empezar y envía cada cálculo al Cotizador con la partida del catálogo equivalente (precio total, receta, mano de obra, terceros e incluye/no incluye). Los envíos se acumulan en un borrador que se conserva al cambiar de herramienta |
+| 🧮 **Calculadora de materiales** (`calculadora_materiales.html`) | 24 actividades en 6 rubros: obra gris, acabados, carpintería, **Metal**, instalaciones y herramientas. Calcula cuánto comprar antes de empezar y envía cada cálculo al Cotizador con la partida del catálogo equivalente (precio total, receta, mano de obra, terceros e incluye/no incluye). Los envíos se acumulan en un borrador que se conserva al cambiar de herramienta; **Eléctrico integra la canalización**, los diámetros muestran mm y pulgadas, y los accesorios de agua y desagüe se separan por diámetro |
 | ✂️ **Despiece y corte** (`despiece_melamina.html`) | Optimiza el corte de tableros de melamina: reparte las piezas con el menor sobrante |
 | 📊 **Precios de mercado** (`encuesta_precios.html`) | Encuesta telefónica a proveedores, con análisis por **mediana** y exportación a Excel |
 
@@ -35,10 +35,12 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 >
 > **v1.4.3:** el rubro Mi Casa Metal de la calculadora pasa a llamarse **Metal**; la calculadora envía
 > la partida del catálogo equivalente con su precio y receta, suma los cálculos en una sola cotización
-> en borrador y muestra una memoria temporal; 4 actividades sin equivalente no se envían y explican el
+> en borrador y muestra una memoria temporal; las actividades sin equivalente no se envían y explican el
 > motivo. El plan comercial del kit de lanzamiento quedó actualizado en la documentación.
 >
 > **v1.4.4:** corrige el cálculo de Acero. Los valores de los menús con comillas (3/8") perdían la comilla y devolvían 0; ahora se escapan bien, calculan el peso y se envían como ALB-12. Cálculo de materiales v2.1.
+>
+> **v1.4.5:** Acero muestra mm y su equivalente en pulgadas; Gypsum muestra la separación en metros y pulgadas; Melamina tiene 7 tableros comerciales en orden; agua y desagüe detallan accesorios por diámetro; y **Eléctrico integra Canalización** (24 actividades: 21 con partida y 3 sin partida). Cálculo de materiales v2.2.
 
 ---
 
@@ -142,9 +144,9 @@ node _herramientas/pruebas/probar_obras_navegador.js    # necesita Edge o Chrome
 node _herramientas/pruebas/probar_catalogo_tecnico_navegador.js    # necesita Edge o Chrome
 ```
 
-**Total: 707 comprobaciones de lógica y cálculo** (190 cotizador · 176 calculadora · 68 despiece ·
+**Total: 714 comprobaciones de lógica y cálculo** (190 cotizador · 183 calculadora · 68 despiece ·
 78 encuesta · 144 Gestión de obra · 51 catálogo técnico), **318 referencias de cableado** en las seis
-páginas y **125 comprobaciones en navegador real** (72 Gestión de obra + 53 catálogo/materiales/calculadora), todas
+páginas y **131 comprobaciones en navegador real** (72 Gestión de obra + 59 catálogo/materiales/calculadora), todas
 en verde.
 
 ---

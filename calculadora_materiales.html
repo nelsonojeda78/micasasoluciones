@@ -79,7 +79,7 @@ td,th{overflow-wrap:anywhere}
 </head>
 <body>
 <div class="hdr"><a class="marca" href="index.html" title="Ir a la pantalla principal de las herramientas"><span><svg width="34" height="34" viewBox="47 128 119 119" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#FFB000" d="M 79.09375 132.964844 C 64.039062 132.964844 51.832031 145.171875 51.832031 160.226562 L 51.832031 214.75 C 51.832031 229.804688 64.039062 242.007812 79.09375 242.007812 L 133.617188 242.007812 C 148.671875 242.007812 160.878906 229.804688 160.878906 214.75 L 160.878906 160.226562 C 160.878906 145.171875 148.671875 132.964844 133.617188 132.964844 Z M 79.09375 132.964844"/><path fill="#393538" d="M 152.566406 171.191406 L 110.160156 140.382812 C 107.867188 138.71875 104.703125 138.734375 102.460938 140.425781 L 60.113281 171.191406 C 57.214844 173.300781 56.566406 177.375 58.667969 180.273438 C 59.6875 181.683594 61.195312 182.609375 62.914062 182.882812 C 64.628906 183.152344 66.347656 182.742188 67.753906 181.722656 L 71.042969 179.332031 L 71.042969 221.601562 C 71.042969 224.6875 73.554688 227.199219 76.640625 227.199219 L 93.195312 227.199219 L 105.445312 236.003906 C 105.710938 236.195312 106.027344 236.292969 106.339844 236.292969 C 106.652344 236.292969 106.96875 236.195312 107.234375 236.003906 L 119.484375 227.199219 L 136.035156 227.199219 C 139.125 227.199219 141.636719 224.6875 141.636719 221.601562 L 141.636719 179.332031 L 144.925781 181.722656 C 146.046875 182.535156 147.367188 182.964844 148.730469 182.964844 C 149.074219 182.964844 149.421875 182.9375 149.765625 182.882812 C 151.484375 182.609375 152.992188 181.683594 154.011719 180.273438 C 156.113281 177.375 155.464844 173.300781 152.566406 171.191406 Z M 94.660156 217.859375 C 90.6875 215.003906 88.671875 211.078125 88.671875 206.183594 L 88.671875 188.996094 C 101.9375 181.839844 110.742188 181.839844 124.007812 188.996094 L 124.007812 206.183594 C 124.007812 211.078125 121.992188 215.003906 118.019531 217.859375 L 106.339844 226.253906 Z M 138.566406 221.601562 C 138.566406 222.996094 137.429688 224.132812 136.035156 224.132812 L 123.71875 224.132812 C 129.429688 219.695312 132.445312 213.511719 132.445312 206.183594 L 132.445312 184.976562 C 132.445312 184.433594 132.160156 183.933594 131.695312 183.65625 C 121.796875 177.785156 113.976562 175.167969 106.339844 175.167969 C 98.703125 175.167969 90.882812 177.785156 80.984375 183.65625 C 80.519531 183.933594 80.234375 184.433594 80.234375 184.976562 L 80.234375 206.183594 C 80.234375 213.511719 83.246094 219.699219 88.957031 224.132812 L 76.640625 224.132812 C 75.246094 224.132812 74.113281 222.996094 74.113281 221.601562 L 74.113281 177.101562 L 106.339844 153.6875 L 138.566406 177.101562 Z M 119.546875 197.945312 L 105.164062 212.328125 C 104.308594 213.183594 103.164062 213.652344 101.972656 213.652344 C 101.839844 213.652344 101.707031 213.648438 101.570312 213.636719 C 100.25 213.519531 99.054688 212.835938 98.285156 211.761719 L 92.113281 203.992188 C 91.363281 203.046875 91.023438 201.867188 91.160156 200.667969 C 91.296875 199.472656 91.894531 198.398438 92.839844 197.648438 C 93.78125 196.894531 94.960938 196.558594 96.160156 196.695312 C 97.359375 196.832031 98.433594 197.425781 99.183594 198.371094 L 102.347656 202.355469 L 113.152344 191.550781 C 114.914062 189.789062 117.78125 189.789062 119.546875 191.550781 C 121.308594 193.316406 121.308594 196.183594 119.546875 197.945312 Z M 119.546875 197.945312"/></svg></span>
-<span><span class="t">CALCULADORA DE MATERIALES</span><br><span class="s">Mi Casa Soluciones · metrados y dosificación · v2.1</span></span><span class="ir">⌂ Inicio</span></a></div>
+<span><span class="t">CALCULADORA DE MATERIALES</span><br><span class="s">Mi Casa Soluciones · metrados y dosificación · v2.2</span></span><span class="ir">⌂ Inicio</span></a></div>
 <div class="wrap">
   <div id="memoria"></div>
   <div class="chips rubros" id="rubros"></div>
@@ -120,8 +120,8 @@ function pesoBolsa(t){
   return m? parseFloat(m[1]) : 50;
 }
 /* Pesos nominales del acero de refuerzo por metro, según el diámetro */
-const ACERO = {"6 mm (1/4\")":0.222,"1/4\"":0.25,"8 mm (5/16\")":0.395,"3/8\"":0.56,"12 mm":0.888,"1/2\"":0.994,"5/8\"":1.552,"3/4\"":2.235};
-const ACERO_ORD = ["6 mm (1/4\")","1/4\"","8 mm (5/16\")","3/8\"","12 mm","1/2\"","5/8\"","3/4\""];
+const ACERO = {"6 mm (1/4\")":0.222,"6,35 mm (1/4\")":0.25,"8 mm (5/16\")":0.395,"9,5 mm (3/8\")":0.56,"12 mm (≈1/2\")":0.888,"12,7 mm (1/2\")":0.994,"15,9 mm (5/8\")":1.552,"19,1 mm (3/4\")":2.235};
+const ACERO_ORD = ["6 mm (1/4\")","6,35 mm (1/4\")","8 mm (5/16\")","9,5 mm (3/8\")","12 mm (≈1/2\")","12,7 mm (1/2\")","15,9 mm (5/8\")","19,1 mm (3/4\")"];
 /* Medidas nominales de las piezas de mampostería más usadas */
 const PIEZAS = {
   "King Kong 9x13x24 (arcilla)":{L:0.24,H:0.09,W:0.13},
@@ -141,14 +141,16 @@ const EQ_BUGGIE = 0.085;      /* buggie de 3 pie cubico */
 const EQ_PIE3 = 0.0283;       /* 1 pie cubico (saco/bomba de referencia) */
 
 /* ================== CARPINTERÍA (Mi Casa Madera) ================== */
-/* Tableros que se venden en Ecuador: la plancha estándar es de 1,83 x 2,44 m
-   y también se encuentra la de 2,15 x 2,44 m. El espesor va en milímetros. */
+/* Tableros comerciales en Ecuador: melamina 15 y 18 mm en 1,83 x 2,44 m y 2,15 x 2,44 m;
+   MDF 3, 15 y 18 mm en 1,83 x 2,44 m. El espesor va en milímetros. */
 const TABLEROS = {
-  "Melamina 18 mm (1,83 x 2,44 m)":{l:1.83,a:2.44,e:18},
   "Melamina 15 mm (1,83 x 2,44 m)":{l:1.83,a:2.44,e:15},
-  "MDF 18 mm (1,83 x 2,44 m)":{l:1.83,a:2.44,e:18},
+  "Melamina 15 mm (2,15 x 2,44 m)":{l:2.15,a:2.44,e:15},
+  "Melamina 18 mm (1,83 x 2,44 m)":{l:1.83,a:2.44,e:18},
+  "Melamina 18 mm (2,15 x 2,44 m)":{l:2.15,a:2.44,e:18},
+  "MDF 3 mm (1,83 x 2,44 m)":{l:1.83,a:2.44,e:3},
   "MDF 15 mm (1,83 x 2,44 m)":{l:1.83,a:2.44,e:15},
-  "Melamina 18 mm (2,15 x 2,44 m)":{l:2.15,a:2.44,e:18}
+  "MDF 18 mm (1,83 x 2,44 m)":{l:1.83,a:2.44,e:18}
 };
 const TABLERO_FONDO = {l:1.83,a:2.44};   /* tablero de 4 a 6 mm para fondos y respaldos */
 const PIE_TABLAR = 0.002359737;          /* m³ que tiene un pie tablar (1" x 12" x 12") */
@@ -398,7 +400,7 @@ const ACTIVIDADES = [
 /* ---------------------------------------------------------------- 2 */
 { rubro:"gris", id:"acero", nombre:"Acero", icono:"🔩",
   campos:[
-    {k:"diam",e:"Diámetro de la varilla",t:"sel",v:"3/8\"",op:ACERO_ORD},
+    {k:"diam",e:"Diámetro de la varilla (mm / equivalente en pulgadas)",t:"sel",v:"9,5 mm (3/8\")",op:ACERO_ORD},
     {k:"cant",e:"Cantidad de varillas por elemento",t:"num",v:4},
     {k:"long",e:"Longitud de cada una (m)",t:"num",v:4.4},
     {k:"el",e:"Cantidad de elementos",t:"num",v:8},
@@ -415,7 +417,7 @@ const ACTIVIDADES = [
       ["Varillas comerciales de "+v.lv+" m",arriba(L/v.lv),"varillas"],
       ["Peso total (quintales)",M(kg/45.36,2),"qq"]
     ],
-    nota:"Los pesos por metro son los nominales del acero de refuerzo. El desperdicio incluye ganchos, traslapes y cortes. Si el elemento lleva estribos, repite el cálculo eligiendo el diámetro del estribo y usando su longitud desarrollada.",
+    nota:"Los pesos por metro son los nominales del acero de refuerzo. Los diámetros se muestran en mm con su equivalente en pulgadas; cuando las denominaciones comerciales difieren en el peso (por ejemplo 6 mm y 1/4\"), se listan por separado. El desperdicio incluye ganchos, traslapes y cortes. Si el elemento lleva estribos, repite el cálculo eligiendo el diámetro del estribo y usando su longitud desarrollada.",
     fuente:"Pesos nominales del acero de refuerzo por diámetro y práctica usual de metrado en obra."};
   },
   cotiza:function(v,r){ var L=v.cant*v.long*v.el*(1+v.desp/100); return {descripcion:"Acero de refuerzo "+v.diam+" (cortado y armado)",unidad:"kg",cantidad:n2(L*ACERO[v.diam])}; }
@@ -576,7 +578,7 @@ const ACTIVIDADES = [
   campos:[
     {k:"area",e:"Área a cubrir (m²)",t:"num",v:20},
     {k:"tipo",e:"Tipo de trabajo",t:"sel",v:"Cielo raso plano",op:["Cielo raso plano","Tabique una cara","Tabique doble cara","Cielo raso con diseño"]},
-    {k:"sep",e:"Separación de la estructura (m)",t:"sel",v:0.40,op:[0.30,0.40,0.60]},
+    {k:"sep",e:"Separación de la estructura (m / pulgadas)",t:"sel",v:0.40,op:[0.30,0.40,0.60],et:{0.3:'0,30 m (12")',0.4:'0,40 m (16")',0.6:'0,60 m (24")'}},
     {k:"per",e:"Perímetro del ambiente (m)",t:"num",v:18},
     {k:"desp",e:"Desperdicio (%)",t:"num",v:7}
   ],
@@ -589,7 +591,7 @@ const ACTIVIDADES = [
     return {filas:[
       ["Planchas de gypsum 1,20 × 2,40 m (2,88 m²)",pl,"planchas"],
       ["Área de plancha comprada",M(m2pl,2),"m²"],
-      ["Parales o perfiles (cada "+M(v.sep*100,0)+" cm)",M(est,1),"m lineales"],
+      ["Parales o perfiles (cada "+M(v.sep*100,0)+" cm ≈ "+Math.round(v.sep/0.0254)+" pulg)",M(est,1),"m lineales"],
       ["Canal o riel perimetral",M(v.per*(caras===2?2:1),1),"m lineales"],
       ["Tornillos (30 por m² y por cara)",torn,"unidades"],
       ["Cinta para juntas (1,2 m por m²)",M(v.area*1.2*caras,1),"m"],
@@ -666,7 +668,7 @@ const ACTIVIDADES = [
       ["Cola blanca para madera (0,15 kg por m²)",M(area18*0.15,2),"kg"]
     ],
     nota:"Cuenta las piezas de un mueble recto: 2 laterales, base y techo, plinto, entrepaños, divisiones, puertas, frentes y cajas de cajón. La plancha estándar en Ecuador mide 1,83 x 2,44 m (4,47 m²); el fondo de 4 mm se pide aparte. El desperdicio del 18 % es lo normal porque las piezas no calzan exactas en la plancha: para el despiece optimizado usa la aplicación Despiece y Corte, que reparte las piezas con el menor sobrante.",
-    fuente:"Medidas comerciales de los tableros de melamina y MDF en Ecuador (plancha 1,83 x 2,44 m), espesores de 15 y 18 mm, y práctica del oficio para el armado de muebles"};  },
+    fuente:"Tableros comerciales: melamina 15 y 18 mm en 1,83 x 2,44 m y en 2,15 x 2,44 m; MDF 3, 15 y 18 mm en 1,83 x 2,44 m. Práctica del oficio para el armado de muebles"};  },
   cotiza:function(v,r){ return {descripcion:"Fabricación de "+v.tipo.toLowerCase()+" en melamina de "+tableroDe(v.tab).e+" mm ("+v.l+" x "+v.h+" x "+v.p+" m)",unidad:"unidad",cantidad:1}; }
 },
 /* ---------------------------------------------------------------- */
@@ -1082,33 +1084,46 @@ const ACTIVIDADES = [
     {k:"llaves",e:"Llaves de paso",t:"num",v:3},
     {k:"codos",e:"Codos por punto (estimado)",t:"num",v:3},
     {k:"tees",e:"Tees por punto (estimado)",t:"num",v:1},
+    {k:"codosm",e:"Codos en matriz o acometida (estimado)",t:"num",v:2},
+    {k:"teesm",e:"Tees en matriz o acometida (estimado)",t:"num",v:1},
     {k:"unica",e:"Una unión universal cada X m",t:"num",v:6},
     {k:"desp",e:"Desperdicio (%)",t:"num",v:10}
   ],
   calc:function(v){
     var f=1+v.desp/100;
     var Lr=v.puntos*v.rec*f, Lm=v.mat*f, L=Lr+Lm;
-    var codos=arriba(v.puntos*v.codos), tees=arriba(v.puntos*v.tees), uni=arriba(L/v.unica);
-    var totalUni=codos+tees+uni+(Number(v.llaves)||0);
+    var codR=arriba(v.puntos*v.codos), teeR=arriba(v.puntos*v.tees), uniR=arriba(Lr/v.unica);
+    var codM=Math.max(0,Math.round(Number(v.codosm)||0)), teeM=Math.max(0,Math.round(Number(v.teesm)||0)), uniM=arriba(Lm/v.unica);
+    var totalUni=codR+teeR+uniR+codM+teeM+uniM+(Number(v.llaves)||0);
     var pegada=/PVC|CPVC/.test(v.tipo);
     var pegamento=pegada? arriba(totalUni/25) : 0;
     var teflon=arriba(((Number(v.llaves)||0)+v.puntos)/10);
-    return {filas:[
+    var acc={};
+    function addAcc(d,c,t,u){ if(!acc[d]) acc[d]={c:0,t:0,u:0}; acc[d].c+=c; acc[d].t+=t; acc[d].u+=u; }
+    addAcc(v.dr,codR,teeR,uniR);
+    addAcc(v.dm,codM,teeM,uniM);
+    var filas=[
       ["Tubería de ramales "+v.dr,M(Lr,1),"m"],
       ["Tubería de matriz "+v.dm,M(Lm,1),"m"],
-      ["TOTAL de tubería de agua",M(L,1),"m"],
-      ["Codos "+v.dr,codos,"unidades"],
-      ["Tees "+v.dr,tees,"unidades"],
-      ["Uniones universales "+v.dr,uni,"unidades"],
+      ["TOTAL de tubería de agua",M(L,1),"m"]
+    ];
+    Object.keys(acc).forEach(function(d){
+      var a=acc[d];
+      if(a.c>0) filas.push(["Codos "+d,a.c,"unidades"]);
+      if(a.t>0) filas.push(["Tees "+d,a.t,"unidades"]);
+      if(a.u>0) filas.push(["Uniones universales "+d,a.u,"unidades"]);
+    });
+    filas.push(
       ["Llaves de paso",v.llaves,"unidades"],
       ["Total de conexiones",totalUni,"unidades"],
       ["Pegamento PVC (envase de 125 cc)",pegamento,pegada?"envases (≈25 uniones cada uno)":"no aplica: la termofusión no usa pegamento"],
       ["Teflón (rollo)",teflon,"rollos"],
       ["Cinta de fibra o sellador para roscas",1,"unidad"],
       ["Prueba de presión y purga",1,"servicio"]
-    ],
-    nota:"Método por punto y por recorrido. Las conexiones son una ESTIMACIÓN con factores que puedes ajustar (codos por punto, tees por punto, una unión universal cada X m): cámbialos según como instalas tú. El recorrido promedio sirve para cotizar antes de medir en obra. La PRUEBA DE PRESIÓN es obligatoria antes de cerrar paredes: es lo que respalda la garantía.",
-    fuente:"Práctica estándar de instalación de agua potable en vivienda. Las cantidades de conexiones son estimaciones ajustables."};
+    );
+    return {filas:filas,
+    nota:"Método por punto y por recorrido. Los accesorios se muestran separados por diámetro: ramales con "+v.dr+" y matriz con "+v.dm+". Los codos y tees de la matriz se toman de los campos de matriz; las uniones universales se calculan para cada tramo según su longitud. Las conexiones son una ESTIMACIÓN con factores que puedes ajustar (codos por punto, tees por punto, una unión universal cada X m). El recorrido promedio sirve para cotizar antes de medir en obra. La PRUEBA DE PRESIÓN es obligatoria antes de cerrar paredes: es lo que respalda la garantía.",
+    fuente:"Práctica estándar de instalación de agua potable en vivienda. Las cantidades de conexiones son estimaciones ajustables por diámetro de ramal y de matriz."};
   },
   cotiza:function(v,r){ return {descripcion:"Instalación de agua potable en "+v.tipo+" ("+v.puntos+" salidas, ramales "+v.dr+")",unidad:"punto",cantidad:Number(v.puntos)||1}; }
 },
@@ -1132,7 +1147,9 @@ const ACTIVIDADES = [
     var n=(Number(v.n2)||0)+(Number(v.n3)||0)+(Number(v.n4)||0);
     var L2=v.n2*v.rec*f, L3=v.n3*v.rec*f, L4=((Number(v.n4)||0)*v.rec+Number(v.lcolector))*f;
     var L=L2+L3+L4;
-    var codos=arriba(n*v.codos), yees=arriba(n*v.yees), trampas=Number(v.n2)||0;
+    var cod2=arriba((Number(v.n2)||0)*v.codos), cod3=arriba((Number(v.n3)||0)*v.codos), cod4=arriba((Number(v.n4)||0)*v.codos);
+    var y2=arriba((Number(v.n2)||0)*v.yees), y3=arriba((Number(v.n3)||0)*v.yees), y4=arriba((Number(v.n4)||0)*v.yees);
+    var codos=cod2+cod3+cod4, yees=y2+y3+y4, trampas=Number(v.n2)||0;
     var pegamento=arriba((codos+yees+trampas+(Number(v.cajas)||0))/20);
     var desnivel=Number(v.lcolector)*v.pend;
     return {filas:[
@@ -1140,8 +1157,12 @@ const ACTIVIDADES = [
       ['Tubería PVC 3 pulg',M(L3,1),"m"],
       ['Tubería PVC 4 pulg',M(L4,1),"m"],
       ["TOTAL de tubería de desagüe",M(L,1),"m"],
-      ["Codos PVC (90 y 45 grados)",codos,"unidades"],
-      ["Yees PVC",yees,"unidades"],
+      ["Codos PVC 2 pulg",cod2,"unidades"],
+      ["Yees PVC 2 pulg",y2,"unidades"],
+      ["Codos PVC 3 pulg",cod3,"unidades"],
+      ["Yees PVC 3 pulg",y3,"unidades"],
+      ["Codos PVC 4 pulg",cod4,"unidades"],
+      ["Yees PVC 4 pulg",y4,"unidades"],
       ['Trampas o sifones (salidas de 2 pulg)',trampas,"unidades"],
       ["Cajas de revisión",v.cajas,"unidades"],
       ['Tubería de ventilación 2 pulg',M(v.vent,1),"m"],
@@ -1149,48 +1170,13 @@ const ACTIVIDADES = [
       ["Reducciones y adaptadores",arriba(n),"unidades"],
       ["Desnivel del colector al "+v.pend+" %",M(desnivel,1),"cm de caída en "+v.lcolector+" m"]
     ],
-    nota:"Pendiente mínima: 1 % para 4 pulg, 1,5 % para 3 pulg y 2 % para 2 pulg. Cada salida lleva su trampa o sifón (el inodoro ya la trae incorporada). Las conexiones son estimación con factores ajustables. Antes de tapar se prueba con agua: si no drena, se corrige la pendiente.",
-    fuente:"Práctica estándar de instalación sanitaria en vivienda, con las pendientes mínimas recomendadas. Cantidades estimadas y ajustables."};
+    nota:"Pendiente mínima: 1 % para 4 pulg, 1,5 % para 3 pulg y 2 % para 2 pulg. Cada salida lleva su trampa o sifón (el inodoro ya la trae incorporada). Los codos y yees se separan por diámetro (2, 3 y 4 pulg) según las salidas de cada medida. Las conexiones son una estimación con factores ajustables. Antes de tapar se prueba con agua: si no drena, se corrige la pendiente.",
+    fuente:"Práctica estándar de instalación sanitaria en vivienda, con las pendientes mínimas recomendadas. Cantidades estimadas y ajustables por diámetro."};
   },
   cotiza:function(v,r){ var n=(Number(v.n2)||0)+(Number(v.n3)||0)+(Number(v.n4)||0);
     return {descripcion:"Instalación de desagüe sanitario ("+n+" salidas y colector de "+v.lcolector+" m)",unidad:"punto",cantidad:n||1}; }
 },
-/* ---------------------------------------------------------------- 11 */
-{ rubro:"inst", id:"canalizacion", nombre:"Canalización", icono:"🔌",
-  campos:[
-    {k:"tipo",e:"Tipo de canalización",t:"sel",v:"PVC conduit (eléctrico)",op:["PVC conduit (eléctrico)","EMT (metálico)","Corrugado plástico","Bandeja portacables"]},
-    {k:"puntos",e:"Salidas o puntos totales",t:"num",v:19},
-    {k:"rec",e:"Recorrido promedio por punto (m)",t:"num",v:10},
-    {k:"diam",e:"Diámetro de la tubería",t:"sel",v:'3/4" (20 mm)',op:['1/2" (16 mm)','3/4" (20 mm)','1" (25 mm)']},
-    {k:"cocto",e:"Cajas octogonales (alumbrado)",t:"num",v:8},
-    {k:"crect",e:"Cajas rectangulares (tomas e interruptores)",t:"num",v:11},
-    {k:"curv",e:"Curvas por punto (estimado)",t:"num",v:2},
-    {k:"abraz",e:"Abrazaderas por metro",t:"num",v:1},
-    {k:"desp",e:"Desperdicio (%)",t:"num",v:10}
-  ],
-  calc:function(v){
-    var rec=v.puntos*v.rec*(1+v.desp/100);
-    var L=rec*1.05;
-    var curvas=arriba(v.puntos*v.curv), uniones=arriba(L/3), abraz=arriba(L*v.abraz);
-    var cajas=(Number(v.cocto)||0)+(Number(v.crect)||0);
-    return {filas:[
-      ["Recorrido total de canalización",M(rec,1),"m"],
-      ["Tubería "+v.diam+" — "+v.tipo,M(L,1),"m (incluye 5 % por curvas)"],
-      ["Curvas o codos",curvas,"unidades"],
-      ["Uniones o coplas (una cada 3 m)",uniones,"unidades"],
-      ["Cajas octogonales",v.cocto,"unidades"],
-      ["Cajas rectangulares",v.crect,"unidades"],
-      ["TOTAL de cajas",cajas,"unidades"],
-      ["Abrazaderas o amarres",abraz,"unidades"],
-      ["Cable aproximado (2 conductores + tierra)",M(rec*3,0),"m  — el detalle está en la pestaña Eléctrico"],
-      ["Cinta aislante y varios",1,"global"]
-    ],
-    nota:"La canalización se mide por el recorrido real de los ductos: el recorrido promedio por punto sirve para cotizar antes de medir. Se agrega 5 % por las curvas y el desperdicio. Las cajas se cuentan una por salida (octogonal para alumbrado, rectangular para tomas e interruptores). El CABLEADO se calcula en la pestaña Eléctrico: usa las dos juntas.",
-    fuente:"Método de metrado por punto, de uso corriente en instalaciones eléctricas residenciales, ampliado con los materiales de canalización."};
-  },
-  cotiza:function(v,r){ return {descripcion:"Canalización eléctrica en "+v.tipo+" "+v.diam+" ("+v.puntos+" puntos)",unidad:"punto",cantidad:Number(v.puntos)||1}; }
-},
-/* ---------------------------------------------------------------- 12 */
+/* ---------------------------------------------------------------- 11-12 */
 { rubro:"inst", id:"electrico", nombre:"Eléctrico", icono:"💡",
   campos:[
     {k:"alum",e:"Puntos de alumbrado",t:"num",v:8},
@@ -1198,23 +1184,35 @@ const ACTIVIDADES = [
     {k:"inte",e:"Puntos de interruptor",t:"num",v:5},
     {k:"rec",e:"Recorrido promedio por punto (m)",t:"num",v:10},
     {k:"circ",e:"Cantidad de circuitos",t:"num",v:3},
+    {k:"tipo",e:"Tipo de canalización",t:"sel",v:"PVC conduit (eléctrico)",op:["PVC conduit (eléctrico)","EMT (metálico)","Corrugado plástico","Bandeja portacables"]},
+    {k:"diam",e:"Diámetro de la tubería",t:"sel",v:'3/4" (20 mm)',op:['1/2" (16 mm)','3/4" (20 mm)','1" (25 mm)']},
+    {k:"curv",e:"Curvas por punto (estimado)",t:"num",v:2},
+    {k:"abraz",e:"Abrazaderas por metro",t:"num",v:1},
     {k:"desp",e:"Desperdicio (%)",t:"num",v:10}
   ],
   calc:function(v){
-    var P=(Number(v.alum)||0)+(Number(v.toma)||0)+(Number(v.inte)||0);
-    var L=(P*v.rec)*(1+v.desp/100);
+    var al=Number(v.alum)||0, to=Number(v.toma)||0, ie=Number(v.inte)||0;
+    var P=al+to+ie, L=P*v.rec*(1+v.desp/100), Ld=L*1.05;
+    var curvas=arriba(P*v.curv), uniones=arriba(Ld/3), abraz=arriba(Ld*v.abraz);
+    var cajasOct=arriba(al), cajasRect=arriba(to+ie);
     return {filas:[
       ["TOTAL de puntos eléctricos",P,"puntos"],
+      ["Recorrido total de canalización",M(L,1),"m"],
+      ["Tubería "+v.diam+" — "+v.tipo,M(Ld,1),"m (incluye 5 % por curvas)"],
       ["Cable de fase (fase + neutro, 2 conductores)",M(L*2,1),"m"],
       ["Cable de tierra (THHN verde)",M(L,1),"m"],
-      ["Tubería o ducto (PVC o corrugado)",M(L*1.05,1),"m"],
-      ["Cajas octogonales y rectangulares",P,"unidades"],
-      ["Curvas, uniones y amarres",arriba(P*1.5),"unidades"],
+      ["Curvas o codos",curvas,"unidades"],
+      ["Uniones o coplas (una cada 3 m)",uniones,"unidades"],
+      ["Cajas octogonales (alumbrado)",cajasOct,"unidades"],
+      ["Cajas rectangulares (tomas e interruptores)",cajasRect,"unidades"],
+      ["TOTAL de cajas",cajasOct+cajasRect,"unidades"],
+      ["Abrazaderas o amarres",abraz,"unidades"],
       ["Breakers (1 por circuito + 1 de reserva)",(Number(v.circ)||0)+1,"unidades"],
-      ["Tablero de distribución",1,"unidad"]
+      ["Tablero de distribución",1,"unidad"],
+      ["Cinta aislante y varios",1,"global"]
     ],
-    nota:"Método de metrado por punto, de uso corriente en instalaciones eléctricas residenciales. El recorrido promedio se mide en obra; si no se puede, en vivienda unifamiliar usa de 8 a 12 m por punto. Este cálculo es de CANTIDADES para cotizar, no un diseño eléctrico: el calibre del cable y el breaker se definen según la carga real de cada circuito.",
-    fuente:"Método de metrado por punto, de uso corriente en instalaciones eléctricas residenciales."};
+    nota:"Incluye canalización, cableado, cajas, tablero y protección. Es un metrado por punto (recorrido promedio editable), no un diseño eléctrico: el calibre del cable y el breaker se definen según la carga real de cada circuito. Las cajas se calculan como una por punto: octogonal en alumbrado y rectangular en tomas e interruptores; las curvas y abrazaderas se estiman por punto o por metro. Confirma los consumos con el fabricante.",
+    fuente:"Método de metrado por punto, de uso corriente en instalaciones eléctricas residenciales: canalización, cableado, cajas, tablero y protección."};
   },
   cotiza:function(v,r){ var P=(Number(v.alum)||0)+(Number(v.toma)||0)+(Number(v.inte)||0); return {descripcion:"Instalación eléctrica: "+P+" punto(s) y "+(v.circ||0)+" circuito(s)",unidad:"punto",cantidad:P}; }
 },
@@ -1427,7 +1425,7 @@ function pintarSecciones(){
       f+='<div><label>'+esc(c.e)+'</label>';
       if(c.t==="sel"){
         f+='<select id="'+a.id+'_'+c.k+'" onchange="calcular('+i+')">';
-        c.op.forEach(function(o){ f+='<option value="'+esc(o)+'"'+(String(o)===String(c.v)?" selected":"")+'>'+esc(o)+'</option>'; });
+        c.op.forEach(function(o){ var rot=((c.et && c.et[o]!=null) ? c.et[o] : o); f+='<option value="'+esc(o)+'"'+(String(o)===String(c.v)?" selected":"")+'>'+esc(rot)+'</option>'; });
         f+='</select>';
       } else {
         f+='<input id="'+a.id+'_'+c.k+'" type="number" step="any" value="'+c.v+'" oninput="calcular('+i+')">';
@@ -1469,7 +1467,6 @@ function calcular(i){
   }catch(e){ $("res_"+a.id).innerHTML='<div class="nota">Revisa los datos ingresados.</div>'; }
 }
 var SIN_PARTIDA_MOTIVO={
-  canalizacion:"Esta actividad calcula solo canalización y cajas. El Cotizador cobra el punto eléctrico completo en la actividad Eléctrico (ACA-07, ACA-08 y ACA-09); no se envía para no duplicar cableado ni dispositivos.",
   soldadura:"No hay una partida del catálogo cobrada por metro de cordón (MET-16 se cobra por punto y MET-09 por hora). No se envía para no usar una unidad equivocada.",
   equivalencias:"Es una utilidad de conversión de volumen, no una partida de obra.",
   ratios:"Es una estimación por ratios de estructura, no una partida de obra."
