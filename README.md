@@ -37,6 +37,8 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 > la partida del catálogo equivalente con su precio y receta, suma los cálculos en una sola cotización
 > en borrador y muestra una memoria temporal; 4 actividades sin equivalente no se envían y explican el
 > motivo. El plan comercial del kit de lanzamiento quedó actualizado en la documentación.
+>
+> **v1.4.4:** corrige el cálculo de Acero. Los valores de los menús con comillas (3/8") perdían la comilla y devolvían 0; ahora se escapan bien, calculan el peso y se envían como ALB-12. Cálculo de materiales v2.1.
 
 ---
 
@@ -142,7 +144,7 @@ node _herramientas/pruebas/probar_catalogo_tecnico_navegador.js    # necesita Ed
 
 **Total: 707 comprobaciones de lógica y cálculo** (190 cotizador · 176 calculadora · 68 despiece ·
 78 encuesta · 144 Gestión de obra · 51 catálogo técnico), **318 referencias de cableado** en las seis
-páginas y **123 comprobaciones en navegador real** (72 Gestión de obra + 51 catálogo/materiales/calculadora), todas
+páginas y **125 comprobaciones en navegador real** (72 Gestión de obra + 53 catálogo/materiales/calculadora), todas
 en verde.
 
 ---
