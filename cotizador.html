@@ -173,7 +173,7 @@ code{background:var(--arena);padding:1px 5px;border-radius:5px;font-size:13px}
 <body>
 <div class="hdr"><a class="marca" href="index.html" title="Ir a la pantalla principal de las herramientas">
   <span id="hdrlogo"></span>
-  <span><span class="t">COTIZADOR</span><br><span class="s">Mi Casa Soluciones · v2.8</span></span>
+  <span><span class="t">COTIZADOR</span><br><span class="s">Mi Casa Soluciones · v2.9</span></span>
 <span class="ir">⌂ Inicio</span></a></div>
 
 <div class="wrap">
@@ -1189,6 +1189,61 @@ function notaRecetaDe(p){
   if(typeof NOTAS_RECETA_TECNICA!=="undefined" && NOTAS_RECETA_TECNICA && NOTAS_RECETA_TECNICA[p.codigo]) return NOTAS_RECETA_TECNICA[p.codigo];
   return "";
 }
+
+/* Pasa una partida del catálogo a la cotización, conservando etapa, receta y composición de costos. */
+function copiaJSON(x){ return x? JSON.parse(JSON.stringify(x)) : x; }
+function itemDesdeCatalogo(p, cantidad){
+  var it={codigo:p.codigo,descripcion:p.descripcion,unidad:p.unidad,cantidad:(cantidad===undefined?1:cantidad),precio:p.precio,
+    capitulo:p.capitulo,mat:p.mat,incl:p.incl,no:p.no,etapa:p.etapa||etapaDeCatalogo(p),
+    subcapitulo:p.subcapitulo||subcapituloDeCatalogo(p),ter:(p.ter!==undefined?p.ter:0),tecnica:p.tecnica||0,notaReceta:p.notaReceta||"",v:CATALOGO_VERSION};
+  if(p.mo!==undefined) it.mo=p.mo;
+  var rec=recetaDe(p); if(rec) it.receta=copiaJSON(rec);
+  if(p.mano) it.mano=copiaJSON(p.mano);
+  if(p.terceros) it.terceros=copiaJSON(p.terceros);
+  return it;
+}
+/* Agrega al borrador una partida que llega de la calculadora o del despiece. */
+function agregarPendienteACotizacion(q, p, catalogo, emp){
+  if(!p) return {ok:false, motivo:"Partida vacía"};
+  if(p.codigo){
+    var cat=null; (catalogo||[]).forEach(function(x){ if(x.codigo===p.codigo) cat=x; });
+    if(!cat) return {ok:false, motivo:"Código no encontrado en el catálogo: "+p.codigo};
+    var cant=Number(p.cantidad)||0;
+    if(!(cant>0)) return {ok:false, motivo:"Cantidad inválida para "+p.codigo};
+    var it=itemDesdeCatalogo(cat, cant);
+    it.detalle="calculado en la calculadora"+(p.detalle? ": "+p.detalle : "");
+    var ex=null; (q.items||[]).forEach(function(x){ if(x.codigo===p.codigo && ex===null) ex=x; });
+    if(ex){
+      ex.cantidad=r2((Number(ex.cantidad)||0)+cant);
+      if(p.detalle && (ex.detalle||"").indexOf(p.detalle)<0) ex.detalle=(ex.detalle? ex.detalle+" · " : "")+p.detalle;
+    } else {
+      q.items.push(it);
+    }
+    return {ok:true, fusionada:!!ex, codigo:p.codigo};
+  }
+  /* Compatibilidad: partida libre del despiece o de una versión anterior de la calculadora. */
+  var item={codigo:"",descripcion:p.descripcion||"Partida calculada",
+            unidad:p.unidad||"global",cantidad:Number(p.cantidad)||1,
+            precio:Number(p.precio)||0,capitulo:"Otras",
+            detalle:"calculado en "+(p.origen||"la calculadora")};
+  if(p.mat!==undefined){
+    item.mat=Number(p.mat)||0;
+    item.mo=(p.mo!==undefined)? (Number(p.mo)||0) : 0;
+    if(p.origen==="despiece") item.precio=precioConGestion(item.mat, item.mo, emp.gestion);
+  }
+  q.items.push(item);
+  return {ok:true, fusionada:false};
+}
+function fusionarPendientes(q, pendientes, catalogo, emp){
+  var res={agregadas:0, fusionadas:0, ignoradas:[]};
+  (pendientes||[]).forEach(function(p){
+    var r=agregarPendienteACotizacion(q, p, catalogo, emp);
+    if(r.ok){ res.agregadas++; if(r.fusionada) res.fusionadas++; }
+    else res.ignoradas.push(r.motivo||"Partida inválida");
+  });
+  return res;
+}
+
 /* Unidades que se compran enteras (sacos, cajas, rollos...). */
 function unidadEntera(u){
   var s=sinAcentosCot(String(u||"").toLowerCase()).trim();
@@ -1616,6 +1671,9 @@ function calc(){
       + '<div class="hint" style="margin-top:4px">El total no cambia: solo se muestra de qué está hecho el precio.</div>'
     ) : '';
   }
+  /* Borrador persistente: las partidas enviadas desde la calculadora o el despiece
+     se conservan al cambiar de herramienta y se suman con los nuevos cálculos. */
+  LS.set("borrador", q);
 }
 
 /* ---------------- Modales ---------------- */
@@ -1631,18 +1689,7 @@ var SUB_ORDEN_COT = {
   insumos:["Insumos de materiales","Insumos de mano de obra","Insumos"]
 };
 var ORDEN_ETAPA_COT = {excavacion:0, cimentacion:1, estructura:2, mamposteria:3, acabados:4, insumos:5};
-function copiaJSON(x){ return x? JSON.parse(JSON.stringify(x)) : x; }
-/* Pasa una partida del catálogo a la cotización, conservando etapa, receta y composición de costos. */
-function itemDesdeCatalogo(p, cantidad){
-  var it={codigo:p.codigo,descripcion:p.descripcion,unidad:p.unidad,cantidad:(cantidad===undefined?1:cantidad),precio:p.precio,
-    capitulo:p.capitulo,mat:p.mat,incl:p.incl,no:p.no,etapa:p.etapa||etapaDeCatalogo(p),
-    subcapitulo:p.subcapitulo||subcapituloDeCatalogo(p),ter:(p.ter!==undefined?p.ter:0),tecnica:p.tecnica||0,notaReceta:p.notaReceta||"",v:CATALOGO_VERSION};
-  if(p.mo!==undefined) it.mo=p.mo;
-  var rec=recetaDe(p); if(rec) it.receta=copiaJSON(rec);
-  if(p.mano) it.mano=copiaJSON(p.mano);
-  if(p.terceros) it.terceros=copiaJSON(p.terceros);
-  return it;
-}
+/* itemDesdeCatalogo y las funciones de fusión están en el motor de cálculo (arriba). */
 function _itemDuplicadoCot(codigo){ var f=null; (q.items||[]).forEach(function(it){ if(it.codigo===codigo) f=it; }); return f; }
 function _alertaDuplicadoCot(codigo, item){
   var msg="La partida "+codigo+(item&&item.descripcion? " — "+item.descripcion:"")+" ya se encuentra en la cotización. Ajusta su cantidad en la línea existente en vez de agregarla de nuevo.";
@@ -1830,6 +1877,7 @@ function guardarCotizacion(){
   LS.set("borrador",null);
   aviso("Cotización "+q.numero+" guardada.","ok");
   nuevaCotizacion();
+  LS.set("borrador", null);
 }
 function pintarHistorial(){
   var h="";
@@ -2155,24 +2203,28 @@ function pintarMateriales(){
   $("m_reporte").innerHTML=h;
 }
 /* ---------------- Arranque ---------------- */
-/* Recoge la partida que envían la calculadora de materiales o el despiece */
+/* Recoge las partidas que envían la calculadora de materiales (cola) o el despiece (clave anterior). */
 function leerPendiente(){
-  var p=LS.get("pendiente",null);
-  if(!p) return;
-  LS.set("pendiente",null);
+  var pend=[];
+  var cola=LS.get("pendientes", null);
+  if(Array.isArray(cola)) pend=pend.concat(cola);
+  else if(cola) pend.push(cola);
+  var uno=LS.get("pendiente", null);
+  if(uno) pend.push(uno);
+  if(!pend.length) return;
   if(!q) nuevaCotizacion();
-  var it={codigo:"",descripcion:p.descripcion||"Partida calculada",
-          unidad:p.unidad||"global",cantidad:Number(p.cantidad)||1,
-          precio:Number(p.precio)||0,capitulo:"Otras",
-          detalle:"calculado en "+(p.origen||"la calculadora")};
-  if(p.mat!==undefined){
-    it.mat=Number(p.mat)||0;
-    it.mo=(p.mo!==undefined)? (Number(p.mo)||0) : 0;
-    if(p.origen==="despiece") it.precio=precioConGestion(it.mat, it.mo, emp.gestion);
+  var res=fusionarPendientes(q, pend, catalogo, emp);
+  LS.set("pendientes", []);
+  LS.set("pendiente", null);
+  if(res.agregadas){
+    pintarItems(); calc();
+    var msg="Se agregaron "+res.agregadas+" partida(s) de la calculadora al borrador. Puedes volver y sumar más cálculos.";
+    if(res.fusionadas) msg+=" Se sumaron cantidades en "+res.fusionadas+" partida(s) existente(s).";
+    if(res.ignoradas.length) msg+=" No se pudieron importar: "+res.ignoradas.join(" · ");
+    setTimeout(function(){ aviso(msg, res.ignoradas.length?"err":"ok"); },500);
+  } else if(res.ignoradas.length){
+    setTimeout(function(){ aviso("No se pudieron importar: "+res.ignoradas.join(" · "),"err"); },500);
   }
-  q.items.push(it);
-  pintarItems(); calc();
-  setTimeout(function(){ aviso("Se agregó la partida calculada (cantidad "+(Number(p.cantidad)||1)+" "+(p.unidad||"")+"). Revisa el precio y el resto de partidas.","ok"); },500);
 }
 function init(){
   $("hdrlogo").innerHTML=logoSVG(34,"#FFB000","#393538");

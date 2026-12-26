@@ -79,8 +79,9 @@ td,th{overflow-wrap:anywhere}
 </head>
 <body>
 <div class="hdr"><a class="marca" href="index.html" title="Ir a la pantalla principal de las herramientas"><span><svg width="34" height="34" viewBox="47 128 119 119" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#FFB000" d="M 79.09375 132.964844 C 64.039062 132.964844 51.832031 145.171875 51.832031 160.226562 L 51.832031 214.75 C 51.832031 229.804688 64.039062 242.007812 79.09375 242.007812 L 133.617188 242.007812 C 148.671875 242.007812 160.878906 229.804688 160.878906 214.75 L 160.878906 160.226562 C 160.878906 145.171875 148.671875 132.964844 133.617188 132.964844 Z M 79.09375 132.964844"/><path fill="#393538" d="M 152.566406 171.191406 L 110.160156 140.382812 C 107.867188 138.71875 104.703125 138.734375 102.460938 140.425781 L 60.113281 171.191406 C 57.214844 173.300781 56.566406 177.375 58.667969 180.273438 C 59.6875 181.683594 61.195312 182.609375 62.914062 182.882812 C 64.628906 183.152344 66.347656 182.742188 67.753906 181.722656 L 71.042969 179.332031 L 71.042969 221.601562 C 71.042969 224.6875 73.554688 227.199219 76.640625 227.199219 L 93.195312 227.199219 L 105.445312 236.003906 C 105.710938 236.195312 106.027344 236.292969 106.339844 236.292969 C 106.652344 236.292969 106.96875 236.195312 107.234375 236.003906 L 119.484375 227.199219 L 136.035156 227.199219 C 139.125 227.199219 141.636719 224.6875 141.636719 221.601562 L 141.636719 179.332031 L 144.925781 181.722656 C 146.046875 182.535156 147.367188 182.964844 148.730469 182.964844 C 149.074219 182.964844 149.421875 182.9375 149.765625 182.882812 C 151.484375 182.609375 152.992188 181.683594 154.011719 180.273438 C 156.113281 177.375 155.464844 173.300781 152.566406 171.191406 Z M 94.660156 217.859375 C 90.6875 215.003906 88.671875 211.078125 88.671875 206.183594 L 88.671875 188.996094 C 101.9375 181.839844 110.742188 181.839844 124.007812 188.996094 L 124.007812 206.183594 C 124.007812 211.078125 121.992188 215.003906 118.019531 217.859375 L 106.339844 226.253906 Z M 138.566406 221.601562 C 138.566406 222.996094 137.429688 224.132812 136.035156 224.132812 L 123.71875 224.132812 C 129.429688 219.695312 132.445312 213.511719 132.445312 206.183594 L 132.445312 184.976562 C 132.445312 184.433594 132.160156 183.933594 131.695312 183.65625 C 121.796875 177.785156 113.976562 175.167969 106.339844 175.167969 C 98.703125 175.167969 90.882812 177.785156 80.984375 183.65625 C 80.519531 183.933594 80.234375 184.433594 80.234375 184.976562 L 80.234375 206.183594 C 80.234375 213.511719 83.246094 219.699219 88.957031 224.132812 L 76.640625 224.132812 C 75.246094 224.132812 74.113281 222.996094 74.113281 221.601562 L 74.113281 177.101562 L 106.339844 153.6875 L 138.566406 177.101562 Z M 119.546875 197.945312 L 105.164062 212.328125 C 104.308594 213.183594 103.164062 213.652344 101.972656 213.652344 C 101.839844 213.652344 101.707031 213.648438 101.570312 213.636719 C 100.25 213.519531 99.054688 212.835938 98.285156 211.761719 L 92.113281 203.992188 C 91.363281 203.046875 91.023438 201.867188 91.160156 200.667969 C 91.296875 199.472656 91.894531 198.398438 92.839844 197.648438 C 93.78125 196.894531 94.960938 196.558594 96.160156 196.695312 C 97.359375 196.832031 98.433594 197.425781 99.183594 198.371094 L 102.347656 202.355469 L 113.152344 191.550781 C 114.914062 189.789062 117.78125 189.789062 119.546875 191.550781 C 121.308594 193.316406 121.308594 196.183594 119.546875 197.945312 Z M 119.546875 197.945312"/></svg></span>
-<span><span class="t">CALCULADORA DE MATERIALES</span><br><span class="s">Mi Casa Soluciones · metrados y dosificación · v1.9</span></span><span class="ir">⌂ Inicio</span></a></div>
+<span><span class="t">CALCULADORA DE MATERIALES</span><br><span class="s">Mi Casa Soluciones · metrados y dosificación · v2.0</span></span><span class="ir">⌂ Inicio</span></a></div>
 <div class="wrap">
+  <div id="memoria"></div>
   <div class="chips rubros" id="rubros"></div>
   <div class="chips" id="chips"></div>
   <div id="secciones"></div>
@@ -179,7 +180,7 @@ const RUBROS = [
   {id:"gris",    nombre:"Obra gris",     icono:"🏗"},
   {id:"acabado", nombre:"Acabados",      icono:"🎨"},
   {id:"madera",  nombre:"Carpintería",   icono:"🗄"},
-  {id:"metal",   nombre:"Mi Casa Metal", icono:"⚙"},
+  {id:"metal",   nombre:"Metal",          icono:"⚙"},
   {id:"inst",    nombre:"Instalaciones", icono:"🔧"},
   {id:"util",    nombre:"Herramientas",  icono:"🧮"}
 ];
@@ -978,8 +979,8 @@ const ACTIVIDADES = [
       ["Carga sobre la correa",M(wCorrea,1),"kg/m"]
     ],
     nota:avisoFilete(eMin)+"Sirve para presupuestar la estructura: cuánto acero, cuánta soldadura y cuánta pintura. Además trae dos comprobaciones de norma: la ESBELTEZ de las columnas (KL/r no debe pasar de 200, AISC 360 / NEC-SE-AC) y la FLECHA de las correas (L/240 en cubierta y L/360 en entrepiso). La flecha se calcula como viga simplemente apoyada con carga repartida: 5wL⁴/(384EI), con E=200.000 N/mm², y se revisa con el EJE FUERTE si la correa va con el alma vertical (que es como se coloca encima de la viga); si va acostada, cambia a eje débil y la flecha empeora. Si alguna NO cumple, hay que subir el perfil, acortar la luz o separar más las correas.",
-    fuente:"NEC-SE-AC (estructuras de acero) y AISC 360 para esbeltez y flecha; AWS D1.1 tabla J2.4 para el filete mínimo; densidad del acero 7.850 kg/m³ y E=200.000 N/mm²"};  },
-  cotiza:function(v,r){ return {descripcion:"Estructura metálica: "+v.nc+" columnas y "+v.nv+" vigas de "+v.hc+" m",unidad:"kg",cantidad:1}; }
+    fuente:"NEC-SE-AC (estructuras de acero) y AISC 360 para esbeltez y flecha; AWS D1.1 tabla J2.4 para el filete mínimo; densidad del acero 7.850 kg/m³ y E=200.000 N/mm²", kgTotal:kgT};  },
+  cotiza:function(v,r){ return {descripcion:"Estructura metálica: "+v.nc+" columnas y "+v.nv+" vigas de "+v.hc+" m",unidad:"kg",cantidad:n2(r.kgTotal)}; }
 },
 /* ---------------------------------------------------------------- */
 { rubro:"metal", id:"reja_porton", corto:"Reja o portón", nombre:"Reja, puerta o portón", icono:"🚧",
@@ -1295,6 +1296,89 @@ const ACTIVIDADES = [
   cotiza:function(v,r){ return {descripcion:"Estimación por ratios de estructura para "+M(v.area*v.pisos,0)+" m² construidos",unidad:"global",cantidad:1}; }
 }
 ];
+
+var COTIZA_PARTIDA = {
+  concreto: function(v,r,b){ return [cotPart("ALB-10", b.cantidad, b.descripcion)]; },
+  acero: function(v,r,b){ return [cotPart("ALB-12", b.cantidad, b.descripcion)]; },
+  encofrado: function(v,r,b){ return [cotPart("ALB-11", b.cantidad, b.descripcion)]; },
+  muros: function(v,r,b){ var cod=/^Bloque 20x20x40/.test(String(v.tipo||"")) ? "MAM-01" : "ALB-06"; return [cotPart(cod, b.cantidad, b.descripcion)]; },
+  tarrajeo: function(v,r,b){ return [cotPart("ALB-07", b.cantidad, b.descripcion)]; },
+  pintura: function(v,r,b){
+    var out=[], aw=n2((Number(v.paredes)||0)*(Number(v.alt)||0)), at=n2(v.techo);
+    if(aw>0) out.push(cotPart("COL-01", aw, b.descripcion+" · paredes"));
+    if(at>0) out.push(cotPart("COL-04", at, b.descripcion+" · techo"));
+    return out;
+  },
+  pisos: function(v,r,b){
+    var out=[], cod=/60\s*[×x]\s*60/.test(String(v.pieza||"")) ? "ACA-02" : "ACA-01";
+    out.push(cotPart(cod, b.cantidad, b.descripcion));
+    if(Number(v.zoc)>0) out.push(cotPart("ACA-03", Number(v.zoc), "Zócalo calculado en Pisos"));
+    return out;
+  },
+  gypsum: function(v,r,b){
+    var t=String(v.tipo||""), cod="GYP-01";
+    if(t.indexOf("Tabique una cara")===0) cod="GYP-03";
+    else if(t.indexOf("Tabique doble cara")===0) cod="GYP-04";
+    else if(t.indexOf("Cielo raso con diseño")===0) cod="GYP-02";
+    return [cotPart(cod, b.cantidad, b.descripcion)];
+  },
+  melamina: function(v,r,b){
+    var t=String(v.tipo||"");
+    if(t.indexOf("Closet")===0) return [cotPart("DIS-04", v.l, b.descripcion)];
+    if(t.indexOf("Mueble de cocina")===0) return [cotPart("DIS-05", v.l, b.descripcion)];
+    if(t.indexOf("Vanity")===0) return [cotPart("CAR-15", v.l, b.descripcion)];
+    if(t.indexOf("Escritorio")===0) return [cotPart("CAR-17", 1, b.descripcion)];
+    if(t.indexOf("Centro de entretenimiento")===0) return [cotPart("CAR-16", 1, b.descripcion)];
+    return [];
+  },
+  puerta: function(v,r,b){ return [cotPart(/^Tambor/.test(String(v.tipo||"")) ? "CAR-06":"CAR-05", b.cantidad, b.descripcion)]; },
+  ventana: function(v,r,b){ var n=Math.max(1,Math.floor(Number(v.n)||1)); return [cotPart("CAR-07", (Number(v.an)||0)*(Number(v.al)||0)*n, b.descripcion)]; },
+  duela: function(v,r,b){ return [cotPart(/Cielo raso/i.test(String(v.que||"")) ? "CAR-24":"CAR-25", b.cantidad, b.descripcion)]; },
+  pergola: function(v,r,b){ return [cotPart("CAR-23", b.cantidad, b.descripcion)]; },
+  acabado_madera: function(v,r,b){ return [cotPart("CAR-09", b.cantidad, b.descripcion)]; },
+  perfil_metal: function(v,r,b){ return [cotPart("MET-10", b.cantidad, b.descripcion)]; },
+  estructura_metal: function(v,r,b){ return [cotPart("MET-10", r.kgTotal, b.descripcion)]; },
+  reja_porton: function(v,r,b){
+    var t=String(v.tipo||""), n=Math.max(1,Math.floor(Number(v.n)||1));
+    if(t.indexOf("Reja o ventana de hierro")===0) return [cotPart("MET-02", (Number(v.an)||0)*(Number(v.al)||0)*n, b.descripcion)];
+    if(t.indexOf("Puerta metálica")===0) return [cotPart("MET-03", n, b.descripcion)];
+    if(t.indexOf("Portón corredizo")===0 || t.indexOf("Portón abatible")===0) return [cotPart("MET-06", n, b.descripcion)];
+    if(t.indexOf("Baranda")===0 || t.indexOf("pasamanos")===0) return [cotPart("MET-04", (Number(v.al)||0)*n, b.descripcion)];
+    return [];
+  },
+  agua: function(v,r,b){
+    var out=[], cod=(String(v.dr||"").indexOf("3/4")>=0 ? "AGU-04":"AGU-03");
+    out.push(cotPart(cod, b.cantidad, b.descripcion));
+    if(Number(v.mat)>0) out.push(cotPart("CIM-08", (Number(v.mat)||0)/8, "Matriz o acometida de "+v.mat+" m (referencia de 8 m por servicio)"));
+    return out;
+  },
+  desague: function(v,r,b){
+    var out=[], n2p=Number(v.n2)||0, n3p=Number(v.n3)||0, n4p=Number(v.n4)||0, col=Number(v.lcolector)||0, vent=Number(v.vent)||0, caj=Number(v.cajas)||0;
+    if(n2p>0) out.push(cotPart("ACA-11", n2p, b.descripcion+" · salidas de 2 pulgadas"));
+    if(n3p+n4p>0) out.push(cotPart("ACA-12", n3p+n4p, b.descripcion+" · salidas de 3 y 4 pulgadas"));
+    if(col>0) out.push(cotPart("ACA-13", col, b.descripcion+" · colector"));
+    if(vent>0) out.push(cotPart("ACA-13", vent, b.descripcion+" · ventilación"));
+    if(caj>0) out.push(cotPart("ACA-14", caj, b.descripcion+" · cajas de revisión"));
+    return out;
+  },
+  electrico: function(v,r,b){
+    var out=[], a=Number(v.alum)||0, t=Number(v.toma)||0, i=Number(v.inte)||0, c=Number(v.circ)||0;
+    if(a>0) out.push(cotPart("ACA-07", a, b.descripcion+" · alumbrado"));
+    if(t>0) out.push(cotPart("ACA-08", t, b.descripcion+" · tomacorrientes"));
+    if(i>0) out.push(cotPart("ACA-09", i, b.descripcion+" · interruptores"));
+    if(c>0) out.push(cotPart("ACA-10", 1, b.descripcion+" · tablero"));
+    return out;
+  },
+  movtierra: function(v,r,b){ return [cotPart("ALB-01", b.cantidad, b.descripcion)]; }
+};
+function cotPart(codigo,cantidad,detalle){ return {codigo:codigo,cantidad:n2(cantidad),detalle:detalle||""}; }
+function partidasCotizador(a,v,r){
+  var b=(a && a.cotiza) ? a.cotiza(v,r) : {descripcion:a.nombre,unidad:"global",cantidad:1};
+  var f=COTIZA_PARTIDA[a.id];
+  if(!f) return [];
+  return f(v,r,b).filter(function(x){ return x && x.codigo && Number(x.cantidad)>0; });
+}
+
 //==ENGINE-END==
 
 /* ===================== INTERFAZ ===================== */
@@ -1316,6 +1400,13 @@ function pintarRubros(){
   $("rubros").innerHTML=h;
 }
 /* Solo las actividades del rubro elegido */
+function pintarMemoria(){
+  var el=document.getElementById("memoria"); if(!el) return;
+  var b=null; try{ b=JSON.parse(localStorage.getItem("mcs_borrador")||"null"); }catch(e){}
+  var n=(b && b.items)? b.items.length : 0;
+  if(!n){ el.innerHTML=""; return; }
+  el.innerHTML='<div class="card" style="padding:8px 10px;margin:0 0 8px"><div class="row" style="align-items:center;justify-content:space-between;gap:8px;margin:0"><span class="small"><b>Memoria temporal:</b> '+n+' partida(s) en el borrador del Cotizador</span><button class="btn gris sm" onclick="window.location.href=\'cotizador.html\'">Ver cotización</button></div></div>';
+}
 function pintarChips(){
   var r=rubroDe(actual), h="";
   ACTIVIDADES.forEach(function(a,i){
@@ -1361,12 +1452,28 @@ function calcular(i){
     h+='</tbody></table>';
     if(r.nota) h+='<div class="nota">'+esc(r.nota)+'</div>';
     if(r.fuente) h+='<div class="fuente">Base del cálculo: '+esc(r.fuente)+'</div>';
-    h+='<div class="row acciones" style="margin-top:10px"><button class="btn ambar" onclick="enviar('+i+')">Enviar esta cantidad al cotizador</button>'
-      +'<button class="btn gris" onclick="window.print()">Imprimir</button></div>';
+    var partes=partidasCotizador(a,v,r);
+    h+='<div class="row acciones" style="margin-top:10px">';
+    if(partes.length) h+='<button class="btn ambar" onclick="enviar('+i+')">Enviar esta cantidad al cotizador</button>';
+    h+='<button class="btn gris" onclick="window.print()">Imprimir</button></div>';
+    if(partes.length){
+      h+='<div class="fuente">Se enviará al Cotizador como: '+esc(partes.map(function(x){ return x.codigo; }).join(" · "))+'. Precio, receta, mano de obra, terceros e incluye/no incluye salen de la partida del catálogo.</div>';
+      h+='<div class="fuente">Cada envío se suma a tu cotización en borrador; puedes volver a la calculadora y seguir agregando.</div>';
+    } else if(COTIZA_PARTIDA[a.id]) {
+      h+='<div class="nota">Ingresa cantidades mayores a cero para enviar esta actividad.</div>';
+    } else {
+      h+='<div class="nota">'+esc(SIN_PARTIDA_MOTIVO[a.id]||"Esta actividad no tiene una partida equivalente en el Cotizador.")+'</div>';
+    }
     $("res_"+a.id).innerHTML=h;
     window.__ult={i:i,v:v,r:r};
   }catch(e){ $("res_"+a.id).innerHTML='<div class="nota">Revisa los datos ingresados.</div>'; }
 }
+var SIN_PARTIDA_MOTIVO={
+  canalizacion:"Esta actividad calcula solo canalización y cajas. El Cotizador cobra el punto eléctrico completo en la actividad Eléctrico (ACA-07, ACA-08 y ACA-09); no se envía para no duplicar cableado ni dispositivos.",
+  soldadura:"No hay una partida del catálogo cobrada por metro de cordón (MET-16 se cobra por punto y MET-09 por hora). No se envía para no usar una unidad equivocada.",
+  equivalencias:"Es una utilidad de conversión de volumen, no una partida de obra.",
+  ratios:"Es una estimación por ratios de estructura, no una partida de obra."
+};
 function irA(d,btn){
   if(d===-1) actual=(actual-1+ACTIVIDADES.length)%ACTIVIDADES.length;
   else if(d===1) actual=(actual+1)%ACTIVIDADES.length;
@@ -1377,12 +1484,17 @@ function irA(d,btn){
 function enviar(i){
   var idx=(i===undefined)? actual : i;
   var a=ACTIVIDADES[idx], v=leer(a), r=a.calc(v);
-  var item = a.cotiza? a.cotiza(v,r) : {descripcion:a.nombre,unidad:"global",cantidad:1};
-  item.precio=0;
-  try{ localStorage.setItem("mcs_pendiente", JSON.stringify(item)); }catch(e){}
+  var partes=partidasCotizador(a,v,r);
+  if(!partes.length){ window.location.href="cotizador.html"; return; }
+  var cola=[];
+  try{ var raw=localStorage.getItem("mcs_pendientes"); if(raw){ cola=JSON.parse(raw); if(!Array.isArray(cola)) cola=[cola]; } }catch(e){ cola=[]; }
+  partes.forEach(function(x){
+    cola.push({codigo:x.codigo, cantidad:x.cantidad, detalle:x.detalle||a.nombre, descripcion:a.nombre, origen:"calculadora"});
+  });
+  try{ localStorage.setItem("mcs_pendientes", JSON.stringify(cola)); }catch(e){}
   window.location.href="cotizador.html";
 }
-pintarSecciones(); pintarRubros(); pintarChips(); calcular(0);
+pintarSecciones(); pintarRubros(); pintarChips(); pintarMemoria(); calcular(0);
 </script>
 <script>
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("sw.js").catch(function(){}); }

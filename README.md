@@ -16,7 +16,7 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 | 🏠 **Inicio** (`index.html`) | Pantalla de entrada con el acceso a las cinco aplicaciones |
 | 📄 **Cotizador** (`cotizador.html`) | Cotiza en minutos y envía por **WhatsApp** o **PDF**. Catálogo de **305 partidas** (42 técnicas por etapa), selector por etapa y subcapítulo que bloquea duplicados, medidas de volumen m³ con espesor, desglose de **material + mano de obra + servicios de terceros + gestión y garantía**, **lista automática de materiales por etapa**, lista de "incluye" y "no incluye", IVA, anticipo y **plazo estimado de obra** con imprevistos |
 | 🏗️ **Gestión de obra** (`obras.html`) | Controla la obra **después de contratarla**: etapas (excavación, cimentación, estructura, mampostería, acabados), avance con fotos, **caja independiente por obra**, ingresos y gastos, **subcontratos a precio cerrado**, contratos con **firmas autenticadas ante notario** y **acta de entrega final**. Agrega las partidas que faltan **desde el catálogo del Cotizador** (con buscador y filtro por etapa, sin permitir duplicados), calcula la **lista de materiales por etapa** y los costos con terceros. Cada viernes genera el **informe para el cliente** (PDF o WhatsApp) en versión cliente o interna |
-| 🧮 **Calculadora de materiales** (`calculadora_materiales.html`) | 25 actividades en 6 rubros: obra gris, acabados, carpintería, **estructura metálica**, instalaciones y herramientas. Calcula cuánto comprar antes de empezar |
+| 🧮 **Calculadora de materiales** (`calculadora_materiales.html`) | 25 actividades en 6 rubros: obra gris, acabados, carpintería, **Metal**, instalaciones y herramientas. Calcula cuánto comprar antes de empezar y envía cada cálculo al Cotizador con la partida del catálogo equivalente (precio total, receta, mano de obra, terceros e incluye/no incluye). Los envíos se acumulan en un borrador que se conserva al cambiar de herramienta |
 | ✂️ **Despiece y corte** (`despiece_melamina.html`) | Optimiza el corte de tableros de melamina: reparte las piezas con el menor sobrante |
 | 📊 **Precios de mercado** (`encuesta_precios.html`) | Encuesta telefónica a proveedores, con análisis por **mediana** y exportación a Excel |
 
@@ -32,6 +32,11 @@ obra, y necesitan vender, ejecutar y cobrar con orden.
 > del catálogo con sus recetas, materiales por etapa, instalaciones tempranas, costos de terceros y
 > mampostería subcontratada. Se puede editar o usar como guía para una obra propia. Si ya tenías
 > cargado el ejemplo anterior, la app ofrece reemplazarlo con confirmación.
+>
+> **v1.4.3:** el rubro Mi Casa Metal de la calculadora pasa a llamarse **Metal**; la calculadora envía
+> la partida del catálogo equivalente con su precio y receta, suma los cálculos en una sola cotización
+> en borrador y muestra una memoria temporal; 4 actividades sin equivalente no se envían y explican el
+> motivo. El plan comercial del kit de lanzamiento quedó actualizado en la documentación.
 
 ---
 
@@ -135,9 +140,9 @@ node _herramientas/pruebas/probar_obras_navegador.js    # necesita Edge o Chrome
 node _herramientas/pruebas/probar_catalogo_tecnico_navegador.js    # necesita Edge o Chrome
 ```
 
-**Total: 694 comprobaciones de lógica y cálculo** (186 cotizador · 167 calculadora · 68 despiece ·
-78 encuesta · 144 Gestión de obra · 51 catálogo técnico), **317 referencias de cableado** en las seis
-páginas y **113 comprobaciones en navegador real** (72 Gestión de obra + 41 catálogo/materiales), todas
+**Total: 707 comprobaciones de lógica y cálculo** (190 cotizador · 176 calculadora · 68 despiece ·
+78 encuesta · 144 Gestión de obra · 51 catálogo técnico), **318 referencias de cableado** en las seis
+páginas y **123 comprobaciones en navegador real** (72 Gestión de obra + 51 catálogo/materiales/calculadora), todas
 en verde.
 
 ---
